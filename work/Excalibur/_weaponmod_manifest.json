@@ -1,0 +1,60 @@
+{
+  "format": "MHGU ARC",
+  "version": 17,
+  "entries": [
+    {
+      "path": "weapon\\w07\\swo025\\swo025_BM",
+      "type_hash": 606035435,
+      "flags": 2,
+      "file": "weapon/w07/swo025/swo025_BM.tex"
+    },
+    {
+      "path": "weapon\\common\\env_w002_BM",
+      "type_hash": 606035435,
+      "flags": 2,
+      "file": "weapon/common/env_w002_BM.tex"
+    },
+    {
+      "path": "weapon\\w07\\swo025\\swo025_BM+A",
+      "type_hash": 606035435,
+      "flags": 2,
+      "file": "weapon/w07/swo025/swo025_BM+A.tex"
+    },
+    {
+      "path": "weapon\\common\\env_w010_BM",
+      "type_hash": 606035435,
+      "flags": 2,
+      "file": "weapon/common/env_w010_BM.tex"
+    },
+    {
+      "path": "weapon\\common\\env_w033_BM",
+      "type_hash": 606035435,
+      "flags": 2,
+      "file": "weapon/common/env_w033_BM.tex"
+    },
+    {
+      "path": "weapon\\w07\\swo025\\ken025",
+      "type_hash": 659146920,
+      "flags": 2,
+      "file": "weapon/w07/swo025/ken025.mrl"
+    },
+    {
+      "path": "weapon\\w07\\swo025\\ken025",
+      "type_hash": 1486968918,
+      "flags": 2,
+      "file": "weapon/w07/swo025/ken025.mod"
+    },
+    {
+      "path": "weapon\\w07\\swo025\\saya025",
+      "type_hash": 659146920,
+      "flags": 2,
+      "file": "weapon/w07/swo025/saya025.mrl"
+    },
+    {
+      "path": "weapon\\w07\\swo025\\saya025",
+      "type_hash": 1486968918,
+      "flags": 2,
+      "file": "weapon/w07/swo025/saya025.mod"
+    }
+  ]
+}

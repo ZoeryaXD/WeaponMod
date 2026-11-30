@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source_json": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\generated\\swo025_ken025_source.json",
+  "target_template": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\weapon\\w07\\swo025\\ken025.mod",
+  "mapping": [
+    {
+      "source_index": 0,
+      "source_name": "body",
+      "target_index": 0
+    }
+  ]
+}

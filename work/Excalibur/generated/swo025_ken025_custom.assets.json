@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "archive_mrl_path": "weapon/w07/swo025/ken025",
+  "mrl_output": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\generated\\swo025_ken025_custom_custom.mrl",
+  "added_textures": [],
+  "replaced_textures": [
+    {
+      "archive_path": "weapon/w07/swo025/swo025_BM",
+      "file": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\generated\\ken025_custom_tex_00_replacement.tex"
+    },
+    {
+      "archive_path": "weapon/w07/swo025/swo025_BM+A",
+      "file": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\generated\\ken025_custom_tex_01_replacement.tex"
+    }
+  ],
+  "texture_binding": "reuse",
+  "texture_count": 2,
+  "mod_texture_count": 0,
+  "mask_mode": "keep",
+  "material_selection": "state",
+  "texture_compression": "auto",
+  "texture_max_size": null,
+  "mrl_texture_table_count": 5,
+  "charge_aura_mesh_offsets": {},
+  "material_plan": [
+    {
+      "name": "WP_0001_T02_sword",
+      "target_index": 0,
+      "mrl_material_index": 0,
+      "mod_material_index": 1,
+      "albedo_image": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\source_packages\\Excalibur_39d96aadea41\\WP_0001_T02_sword.png",
+      "class": "opaque",
+      "class_reason": "gambar tanpa alpha",
+      "target_class": "opaque",
+      "class_fallback": false,
+      "mask": {
+        "source": "keep"
+      },
+      "mrl_albedo_slot": 1
+    },
+    {
+      "name": "_a_WP_0001_T02_rune_a",
+      "target_index": 1,
+      "mrl_material_index": 1,
+      "mod_material_index": 3,
+      "albedo_image": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\source_packages\\Excalibur_39d96aadea41\\WP_0001_T02_rune.png",
+      "class": "opaque",
+      "class_reason": "gambar tanpa alpha",
+      "target_class": "opaque",
+      "class_fallback": false,
+      "mask": {
+        "source": "keep"
+      },
+      "mrl_albedo_slot": 3
+    }
+  ],
+  "warnings": []
+}

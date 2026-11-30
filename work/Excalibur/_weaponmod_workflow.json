@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "source_arc": "D:\\Project\\mod\\WeaponMod\\arc\\w07\\025.arc",
+  "variant": "w07",
+  "charge_aura_meshes": [],
+  "charge_aura_offsets": {
+    "ken_base_geo_0": 0.5,
+    "ken_base_geo_1": 0.5,
+    "ken_base_geo_2": 0.5,
+    "rune_geo": 0.5
+  },
+  "selected_mod": "weapon/w07/swo025/saya025",
+  "built_mod": {
+    "template": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\weapon\\w07\\swo025\\saya025.mod",
+    "output": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\generated\\swo025_saya025_custom.mod"
+  },
+  "built_mods": [
+    {
+      "archive_path": "weapon/w07/swo025/ken025",
+      "template": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\weapon\\w07\\swo025\\ken025.mod",
+      "output": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\generated\\swo025_ken025_custom.mod"
+    },
+    {
+      "archive_path": "weapon/w07/swo025/saya025",
+      "template": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\weapon\\w07\\swo025\\saya025.mod",
+      "output": "D:\\Project\\mod\\WeaponMod\\work\\Excalibur\\generated\\swo025_saya025_custom.mod"
+    }
+  ],
+  "texture_overrides": [],
+  "mrl_overrides": []
+}
