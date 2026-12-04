@@ -1,0 +1,542 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Bone Shooter"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Dual Threat"
+  },
+  {
+    "id": "004",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Agnaboom"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Chaos Wing"
+  },
+  {
+    "id": "006",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Gravios Howl"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Queen's Longfire"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Power Stinger"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Pressurized Plaser"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Teostra's Artillery"
+  },
+  {
+    "id": "013",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Daora's Delphinidae"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Vor Cannon"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Tigrex Howl"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Akantor Cannon"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Despot Quarcus"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Arzuros Gun"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Straw Drumcannon"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Ner Bustergun"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Bite Blaster"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Todlicher Abzug"
+  },
+  {
+    "id": "038",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Kamaeleon"
+  },
+  {
+    "id": "039",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Sayyad Cannon"
+  },
+  {
+    "id": "041",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Seditious Cannon"
+  },
+  {
+    "id": "042",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Le Desastre"
+  },
+  {
+    "id": "043",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Verrat/Foi"
+  },
+  {
+    "id": "044",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Lightbreak Cannon"
+  },
+  {
+    "id": "050",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Fatalis Enslaver"
+  },
+  {
+    "id": "051",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Agna Magnum"
+  },
+  {
+    "id": "055",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Dios Cannon"
+  },
+  {
+    "id": "056",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Demolition Cannon"
+  },
+  {
+    "id": "058",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Ukanlos Cannon"
+  },
+  {
+    "id": "059",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Crab Buster"
+  },
+  {
+    "id": "061",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Destiny's Hand"
+  },
+  {
+    "id": "073",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Petrified Cannon"
+  },
+  {
+    "id": "074",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Obsidian Cannon"
+  },
+  {
+    "id": "075",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Binary Blaster"
+  },
+  {
+    "id": "076",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Burning Igna"
+  },
+  {
+    "id": "077",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Skeletal Cannon"
+  },
+  {
+    "id": "078",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Cosmic Cannon"
+  },
+  {
+    "id": "079",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Wyvern Blaster"
+  },
+  {
+    "id": "080",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Giant's Cannon"
+  },
+  {
+    "id": "081",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Cirrus Blaster"
+  },
+  {
+    "id": "082",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Crimson Bowgun"
+  },
+  {
+    "id": "083",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Eeostopen Burst"
+  },
+  {
+    "id": "084",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Demonic Cannon"
+  },
+  {
+    "id": "085",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Stonefist Buster"
+  },
+  {
+    "id": "086",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Dreadqueen Shot"
+  },
+  {
+    "id": "087",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Cahoe Shot"
+  },
+  {
+    "id": "088",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Rudra's Howl"
+  },
+  {
+    "id": "089",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Silverwind Sniper"
+  },
+  {
+    "id": "090",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Lord's Shot"
+  },
+  {
+    "id": "091",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Ashen Blaster"
+  },
+  {
+    "id": "092",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Grobo Shot"
+  },
+  {
+    "id": "093",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Marino Burst"
+  },
+  {
+    "id": "094",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Anteka Burst"
+  },
+  {
+    "id": "095",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Carom Shot"
+  },
+  {
+    "id": "096",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Monteverde"
+  },
+  {
+    "id": "097",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Gluttonous Cannon"
+  },
+  {
+    "id": "098",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Griffin's Charge"
+  },
+  {
+    "id": "099",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Striker's Bowgun"
+  },
+  {
+    "id": "100",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Moofire Cannon"
+  },
+  {
+    "id": "101",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Felyne Bowgun"
+  },
+  {
+    "id": "102",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Lunastra's Zeal"
+  },
+  {
+    "id": "103",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Endless Famine"
+  },
+  {
+    "id": "104",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Arbalest"
+  },
+  {
+    "id": "104",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Alva Red"
+  },
+  {
+    "id": "105",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Meteor Bazooka"
+  },
+  {
+    "id": "106",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Aquamatic 'Needler'"
+  },
+  {
+    "id": "107",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Meteor Buster"
+  },
+  {
+    "id": "108",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Shooting Star"
+  },
+  {
+    "id": "109",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Yukumo Bowgun"
+  },
+  {
+    "id": "109",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Yukumo Puregun"
+  },
+  {
+    "id": "110",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Ladybug Cannon"
+  },
+  {
+    "id": "111",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Carrozza Bazooka"
+  },
+  {
+    "id": "112",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Rapidcaster"
+  },
+  {
+    "id": "113",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Injector Cannon"
+  },
+  {
+    "id": "114",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Flechette Gun"
+  },
+  {
+    "id": "115",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Sand Diver"
+  },
+  {
+    "id": "116",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Yian Kut-Ku Cannon"
+  },
+  {
+    "id": "117",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Tankmage"
+  },
+  {
+    "id": "118",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Spheniscine Slayer"
+  },
+  {
+    "id": "119",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Type 46 Gunflage"
+  },
+  {
+    "id": "120",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Super Trench Snarfer"
+  },
+  {
+    "id": "121",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Hidden Gambit"
+  },
+  {
+    "id": "122",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Piercing Crab"
+  },
+  {
+    "id": "123",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Icethrower"
+  },
+  {
+    "id": "124",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Raven Heirloom"
+  },
+  {
+    "id": "125",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Lagia Blitz"
+  },
+  {
+    "id": "126",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Usurper's Tremor"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Quickcaster"
+  },
+  {
+    "id": "128",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Ill Omen"
+  },
+  {
+    "id": "129",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Black Cannon"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Hero Blaster"
+  },
+  {
+    "id": "131",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Pirate Cannon J"
+  },
+  {
+    "id": "132",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Silverwing Cannon"
+  },
+  {
+    "id": "133",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Jewelled Cannon"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Zephyr Shot"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Akikaza Kiyoshi"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Frostpeak Cannon"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Massarce Threat"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Shredclaw Shot"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Wolverkra"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Unsolved Cannon"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Eldra Cannon"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Amore Anello"
+  },
+  {
+    "id": "143",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Lao-Shan Lung Cannon"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Rock Eater"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Guerrilla Cannon"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Heavy Bowgun",
+    "english_name": "Elder Cannon"
+  }
+]

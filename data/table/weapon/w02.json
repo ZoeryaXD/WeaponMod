@@ -1,0 +1,657 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Hammer",
+    "english_name": "Iron Hammer"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Hammer",
+    "english_name": "War Hammer"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Hammer",
+    "english_name": "Iron Striker"
+  },
+  {
+    "id": "004",
+    "weapon_type": "Hammer",
+    "english_name": "Bone Hammer"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Hammer",
+    "english_name": "Bone Bludgeon"
+  },
+  {
+    "id": "006",
+    "weapon_type": "Hammer",
+    "english_name": "Fist of Fury"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Hammer",
+    "english_name": "Red Bludgeon"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Hammer",
+    "english_name": "Striped Striker"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Hammer",
+    "english_name": "Bag o' Horrors"
+  },
+  {
+    "id": "011",
+    "weapon_type": "Hammer",
+    "english_name": "Carapace Hammer"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Hammer",
+    "english_name": "Devil's Due"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Hammer",
+    "english_name": "Kut-Ku Pick"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Hammer",
+    "english_name": "Gaiarch"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Hammer",
+    "english_name": "Venom Monster"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Hammer",
+    "english_name": "Rusted Hammer"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Hammer",
+    "english_name": "Worn Hammer"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Hammer",
+    "english_name": "Breath Core Hammer"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Hammer",
+    "english_name": "Pulsating Core"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Hammer",
+    "english_name": "Icesteel Hammer"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Hammer",
+    "english_name": "Black Hammer"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Hammer",
+    "english_name": "Gun Hammer"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Hammer",
+    "english_name": "Hidden Breaker"
+  },
+  {
+    "id": "024",
+    "weapon_type": "Hammer",
+    "english_name": "Basarios Blow"
+  },
+  {
+    "id": "025",
+    "weapon_type": "Hammer",
+    "english_name": "Usurper's Thunder"
+  },
+  {
+    "id": "027",
+    "weapon_type": "Hammer",
+    "english_name": "Binding Bludgeon"
+  },
+  {
+    "id": "028",
+    "weapon_type": "Hammer",
+    "english_name": "Black Kitty Stamp"
+  },
+  {
+    "id": "032",
+    "weapon_type": "Hammer",
+    "english_name": "Leonid Starcrusher"
+  },
+  {
+    "id": "033",
+    "weapon_type": "Hammer",
+    "english_name": "Frozen Core"
+  },
+  {
+    "id": "034",
+    "weapon_type": "Hammer",
+    "english_name": "Dios Tailhammer"
+  },
+  {
+    "id": "035",
+    "weapon_type": "Hammer",
+    "english_name": "Fatalis Buster"
+  },
+  {
+    "id": "036",
+    "weapon_type": "Hammer",
+    "english_name": "White Kitty Stamp"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Hammer",
+    "english_name": "Teostra Cratermaker"
+  },
+  {
+    "id": "038",
+    "weapon_type": "Hammer",
+    "english_name": "Nitro Boost Hammer"
+  },
+  {
+    "id": "039",
+    "weapon_type": "Hammer",
+    "english_name": "Shot Crusher"
+  },
+  {
+    "id": "041",
+    "weapon_type": "Hammer",
+    "english_name": "Accelerated Hammer"
+  },
+  {
+    "id": "042",
+    "weapon_type": "Hammer",
+    "english_name": "Cluster Hammer"
+  },
+  {
+    "id": "044",
+    "weapon_type": "Hammer",
+    "english_name": "Demolition Hammer"
+  },
+  {
+    "id": "048",
+    "weapon_type": "Hammer",
+    "english_name": "Devil Masher"
+  },
+  {
+    "id": "049",
+    "weapon_type": "Hammer",
+    "english_name": "War Stamp"
+  },
+  {
+    "id": "050",
+    "weapon_type": "Hammer",
+    "english_name": "Gigaton Hammer"
+  },
+  {
+    "id": "051",
+    "weapon_type": "Hammer",
+    "english_name": "Raven Torrent"
+  },
+  {
+    "id": "052",
+    "weapon_type": "Hammer",
+    "english_name": "Shell Hammer"
+  },
+  {
+    "id": "053",
+    "weapon_type": "Hammer",
+    "english_name": "Cluster Musterer"
+  },
+  {
+    "id": "054",
+    "weapon_type": "Hammer",
+    "english_name": "Meaty Smash"
+  },
+  {
+    "id": "055",
+    "weapon_type": "Hammer",
+    "english_name": "Meaty Press"
+  },
+  {
+    "id": "056",
+    "weapon_type": "Hammer",
+    "english_name": "Wuchtblick"
+  },
+  {
+    "id": "057",
+    "weapon_type": "Hammer",
+    "english_name": "Le Jugement"
+  },
+  {
+    "id": "058",
+    "weapon_type": "Hammer",
+    "english_name": "Mane Malice"
+  },
+  {
+    "id": "061",
+    "weapon_type": "Hammer",
+    "english_name": "Consummate Hammer"
+  },
+  {
+    "id": "095",
+    "weapon_type": "Hammer",
+    "english_name": "Thunder Works"
+  },
+  {
+    "id": "096",
+    "weapon_type": "Hammer",
+    "english_name": "Demon Visage"
+  },
+  {
+    "id": "097",
+    "weapon_type": "Hammer",
+    "english_name": "Genie's Expanse"
+  },
+  {
+    "id": "098",
+    "weapon_type": "Hammer",
+    "english_name": "Matraca Hammer"
+  },
+  {
+    "id": "100",
+    "weapon_type": "Hammer",
+    "english_name": "Seditious Hammer"
+  },
+  {
+    "id": "101",
+    "weapon_type": "Hammer",
+    "english_name": "Vile Torrent"
+  },
+  {
+    "id": "102",
+    "weapon_type": "Hammer",
+    "english_name": "Sourire/Eblouir"
+  },
+  {
+    "id": "103",
+    "weapon_type": "Hammer",
+    "english_name": "Lightbreak Hammer"
+  },
+  {
+    "id": "104",
+    "weapon_type": "Hammer",
+    "english_name": "Demonlord Hammer"
+  },
+  {
+    "id": "110",
+    "weapon_type": "Hammer",
+    "english_name": "Barroth Mallet"
+  },
+  {
+    "id": "111",
+    "weapon_type": "Hammer",
+    "english_name": "Ukanlos Trampler"
+  },
+  {
+    "id": "112",
+    "weapon_type": "Hammer",
+    "english_name": "Ceanataur Head Axe"
+  },
+  {
+    "id": "124",
+    "weapon_type": "Hammer",
+    "english_name": "Arluq Whammer"
+  },
+  {
+    "id": "125",
+    "weapon_type": "Hammer",
+    "english_name": "Pride of Harth"
+  },
+  {
+    "id": "126",
+    "weapon_type": "Hammer",
+    "english_name": "Black Belt Hammer"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Hammer",
+    "english_name": "Portsmark"
+  },
+  {
+    "id": "128",
+    "weapon_type": "Hammer",
+    "english_name": "Teddybear"
+  },
+  {
+    "id": "129",
+    "weapon_type": "Hammer",
+    "english_name": "Enormous Ham"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Hammer",
+    "english_name": "Petrified Hammer"
+  },
+  {
+    "id": "131",
+    "weapon_type": "Hammer",
+    "english_name": "Obsidian Hammer"
+  },
+  {
+    "id": "132",
+    "weapon_type": "Hammer",
+    "english_name": "Feather Hammer"
+  },
+  {
+    "id": "133",
+    "weapon_type": "Hammer",
+    "english_name": "Scorching Isshata"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Hammer",
+    "english_name": "Skeletal Hammer"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Hammer",
+    "english_name": "Polaris Hammer"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Hammer",
+    "english_name": "Emerald Beater"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Hammer",
+    "english_name": "Giant's Hammer"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Hammer",
+    "english_name": "Purity Hammer"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Hammer",
+    "english_name": "Pincher Hammer"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Hammer",
+    "english_name": "Hardened Hammer"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Hammer",
+    "english_name": "Tomb Hammer"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Hammer",
+    "english_name": "Seize Hammer"
+  },
+  {
+    "id": "143",
+    "weapon_type": "Hammer",
+    "english_name": "Nightfall Hammer"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Hammer",
+    "english_name": "Raiden Hammer"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Hammer",
+    "english_name": "Magma Hammer"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Hammer",
+    "english_name": "Geode Hammer"
+  },
+  {
+    "id": "147",
+    "weapon_type": "Hammer",
+    "english_name": "Calamitous Portent"
+  },
+  {
+    "id": "148",
+    "weapon_type": "Hammer",
+    "english_name": "Type 42 Shellbuster"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Hammer",
+    "english_name": "Airship Hammer"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Hammer",
+    "english_name": "Graceful Death"
+  },
+  {
+    "id": "151",
+    "weapon_type": "Hammer",
+    "english_name": "Revenge Hammer"
+  },
+  {
+    "id": "152",
+    "weapon_type": "Hammer",
+    "english_name": "Spiked Hammer"
+  },
+  {
+    "id": "153",
+    "weapon_type": "Hammer",
+    "english_name": "Anvil Hammer"
+  },
+  {
+    "id": "154",
+    "weapon_type": "Hammer",
+    "english_name": "Great Nova"
+  },
+  {
+    "id": "155",
+    "weapon_type": "Hammer",
+    "english_name": "Blacksmith"
+  },
+  {
+    "id": "156",
+    "weapon_type": "Hammer",
+    "english_name": "Cyclo-Hammer"
+  },
+  {
+    "id": "157",
+    "weapon_type": "Hammer",
+    "english_name": "Skullcrusher"
+  },
+  {
+    "id": "158",
+    "weapon_type": "Hammer",
+    "english_name": "Yukumo Mallet"
+  },
+  {
+    "id": "158",
+    "weapon_type": "Hammer",
+    "english_name": "Yukumo Purehammer"
+  },
+  {
+    "id": "159",
+    "weapon_type": "Hammer",
+    "english_name": "Anchor Hammer"
+  },
+  {
+    "id": "160",
+    "weapon_type": "Hammer",
+    "english_name": "Lobstrosity"
+  },
+  {
+    "id": "161",
+    "weapon_type": "Hammer",
+    "english_name": "Cactus Creamer"
+  },
+  {
+    "id": "162",
+    "weapon_type": "Hammer",
+    "english_name": "Black Frying Pan"
+  },
+  {
+    "id": "163",
+    "weapon_type": "Hammer",
+    "english_name": "One Star Silver Pot"
+  },
+  {
+    "id": "164",
+    "weapon_type": "Hammer",
+    "english_name": "Pumpking"
+  },
+  {
+    "id": "165",
+    "weapon_type": "Hammer",
+    "english_name": "Expert Hammer"
+  },
+  {
+    "id": "166",
+    "weapon_type": "Hammer",
+    "english_name": "Egg Hammer"
+  },
+  {
+    "id": "167",
+    "weapon_type": "Hammer",
+    "english_name": "Bull Head Hammer"
+  },
+  {
+    "id": "168",
+    "weapon_type": "Hammer",
+    "english_name": "Ludroth Bone Mace"
+  },
+  {
+    "id": "169",
+    "weapon_type": "Hammer",
+    "english_name": "Ludroth Splashhammer"
+  },
+  {
+    "id": "170",
+    "weapon_type": "Hammer",
+    "english_name": "Dragonhead Hammer"
+  },
+  {
+    "id": "171",
+    "weapon_type": "Hammer",
+    "english_name": "Conehead Hammer"
+  },
+  {
+    "id": "172",
+    "weapon_type": "Hammer",
+    "english_name": "Vortex Hammer"
+  },
+  {
+    "id": "173",
+    "weapon_type": "Hammer",
+    "english_name": "Vortical Hammer"
+  },
+  {
+    "id": "174",
+    "weapon_type": "Hammer",
+    "english_name": "Brazenclout"
+  },
+  {
+    "id": "175",
+    "weapon_type": "Hammer",
+    "english_name": "Plesioth Head"
+  },
+  {
+    "id": "176",
+    "weapon_type": "Hammer",
+    "english_name": "Jupiter's Sphere"
+  },
+  {
+    "id": "177",
+    "weapon_type": "Hammer",
+    "english_name": "Archambra Fellmace"
+  },
+  {
+    "id": "178",
+    "weapon_type": "Hammer",
+    "english_name": "Alatreon Hammer"
+  },
+  {
+    "id": "179",
+    "weapon_type": "Hammer",
+    "english_name": "Incubus Hammer"
+  },
+  {
+    "id": "180",
+    "weapon_type": "Hammer",
+    "english_name": "Silverwing Hammer"
+  },
+  {
+    "id": "181",
+    "weapon_type": "Hammer",
+    "english_name": "Jewelled Hammer"
+  },
+  {
+    "id": "182",
+    "weapon_type": "Hammer",
+    "english_name": "Zephyr Beat"
+  },
+  {
+    "id": "183",
+    "weapon_type": "Hammer",
+    "english_name": "Kojorakugetsu"
+  },
+  {
+    "id": "184",
+    "weapon_type": "Hammer",
+    "english_name": "Frostpeak Hammer"
+  },
+  {
+    "id": "185",
+    "weapon_type": "Hammer",
+    "english_name": "Shredclaw Hammer"
+  },
+  {
+    "id": "186",
+    "weapon_type": "Hammer",
+    "english_name": "Vulcan Buster"
+  },
+  {
+    "id": "187",
+    "weapon_type": "Hammer",
+    "english_name": "Unsolved Hammer"
+  },
+  {
+    "id": "188",
+    "weapon_type": "Hammer",
+    "english_name": "Volare Commemorative"
+  },
+  {
+    "id": "189",
+    "weapon_type": "Hammer",
+    "english_name": "Dragon Destroyer"
+  },
+  {
+    "id": "190",
+    "weapon_type": "Hammer",
+    "english_name": "Jail Hammer"
+  },
+  {
+    "id": "191",
+    "weapon_type": "Hammer",
+    "english_name": "Elder Hammer"
+  },
+  {
+    "id": "192",
+    "weapon_type": "Hammer",
+    "english_name": "Crystal Rock"
+  }
+]

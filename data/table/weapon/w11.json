@@ -1,0 +1,627 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Dual Blades",
+    "english_name": "Rex Slicers"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Dual Blades",
+    "english_name": "Twin Daggers"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Dual Blades",
+    "english_name": "Hi Twin Daggers"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Dual Blades",
+    "english_name": "Usurper's Fulgur"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Dual Blades",
+    "english_name": "Dual Battleaxes"
+  },
+  {
+    "id": "006",
+    "weapon_type": "Dual Blades",
+    "english_name": "Snow Slicers"
+  },
+  {
+    "id": "007",
+    "weapon_type": "Dual Blades",
+    "english_name": "Vprey Claws"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Dual Blades",
+    "english_name": "Kut-Ku Pair"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Dual Blades",
+    "english_name": "Raven Tessen"
+  },
+  {
+    "id": "011",
+    "weapon_type": "Dual Blades",
+    "english_name": "Twin Nails"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Dual Blades",
+    "english_name": "Wrath & Rancor"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Dual Blades",
+    "english_name": "Ultimus Celestials"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Dual Blades",
+    "english_name": "Plesioth Cutlasses"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Dual Blades",
+    "english_name": "Sworn Rapiers"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Dual Blades",
+    "english_name": "Hurricane"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Dual Blades",
+    "english_name": "Dual Hatchets"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Dual Blades",
+    "english_name": "Twin Chainsaws"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Dual Blades",
+    "english_name": "Twin Flames"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Dual Blades",
+    "english_name": "Wyvern Strife"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Dual Blades",
+    "english_name": "Worn Blades"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Dual Blades",
+    "english_name": "Enduring Schism"
+  },
+  {
+    "id": "024",
+    "weapon_type": "Dual Blades",
+    "english_name": "Dios Slicers"
+  },
+  {
+    "id": "025",
+    "weapon_type": "Dual Blades",
+    "english_name": "Felyne and Melynx"
+  },
+  {
+    "id": "026",
+    "weapon_type": "Dual Blades",
+    "english_name": "Rouge Flames"
+  },
+  {
+    "id": "027",
+    "weapon_type": "Dual Blades",
+    "english_name": "Monarch"
+  },
+  {
+    "id": "029",
+    "weapon_type": "Dual Blades",
+    "english_name": "Twin Acrus"
+  },
+  {
+    "id": "031",
+    "weapon_type": "Dual Blades",
+    "english_name": "Glutton's Tools"
+  },
+  {
+    "id": "033",
+    "weapon_type": "Dual Blades",
+    "english_name": "Verdant Slashers"
+  },
+  {
+    "id": "034",
+    "weapon_type": "Dual Blades",
+    "english_name": "Demolition Blades"
+  },
+  {
+    "id": "035",
+    "weapon_type": "Dual Blades",
+    "english_name": "Pink Maracas"
+  },
+  {
+    "id": "036",
+    "weapon_type": "Dual Blades",
+    "english_name": "Akantor Blades"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Dual Blades",
+    "english_name": "Maulagombs"
+  },
+  {
+    "id": "038",
+    "weapon_type": "Dual Blades",
+    "english_name": "Cool Cleavers"
+  },
+  {
+    "id": "039",
+    "weapon_type": "Dual Blades",
+    "english_name": "Fledderklauen"
+  },
+  {
+    "id": "042",
+    "weapon_type": "Dual Blades",
+    "english_name": "Cleaving Jaws"
+  },
+  {
+    "id": "043",
+    "weapon_type": "Dual Blades",
+    "english_name": "Guild Knight Sabers"
+  },
+  {
+    "id": "044",
+    "weapon_type": "Dual Blades",
+    "english_name": "Les Apotres"
+  },
+  {
+    "id": "045",
+    "weapon_type": "Dual Blades",
+    "english_name": "Insecticutters"
+  },
+  {
+    "id": "046",
+    "weapon_type": "Dual Blades",
+    "english_name": "Insectiscythes"
+  },
+  {
+    "id": "047",
+    "weapon_type": "Dual Blades",
+    "english_name": "Bone Scythes"
+  },
+  {
+    "id": "048",
+    "weapon_type": "Dual Blades",
+    "english_name": "Whirlitorture"
+  },
+  {
+    "id": "049",
+    "weapon_type": "Dual Blades",
+    "english_name": "Whirlitwists"
+  },
+  {
+    "id": "052",
+    "weapon_type": "Dual Blades",
+    "english_name": "Consummate Pair"
+  },
+  {
+    "id": "055",
+    "weapon_type": "Dual Blades",
+    "english_name": "Ebonblood Twindrakes"
+  },
+  {
+    "id": "082",
+    "weapon_type": "Dual Blades",
+    "english_name": "Exploding Blades"
+  },
+  {
+    "id": "083",
+    "weapon_type": "Dual Blades",
+    "english_name": "Pirate Edges J"
+  },
+  {
+    "id": "085",
+    "weapon_type": "Dual Blades",
+    "english_name": "Suzuka Takamaru"
+  },
+  {
+    "id": "086",
+    "weapon_type": "Dual Blades",
+    "english_name": "Zakun Twins"
+  },
+  {
+    "id": "088",
+    "weapon_type": "Dual Blades",
+    "english_name": "Seditious Talons"
+  },
+  {
+    "id": "089",
+    "weapon_type": "Dual Blades",
+    "english_name": "Wicked Tessen"
+  },
+  {
+    "id": "090",
+    "weapon_type": "Dual Blades",
+    "english_name": "Apptre/Sorciere"
+  },
+  {
+    "id": "091",
+    "weapon_type": "Dual Blades",
+    "english_name": "Lightbreak Twins"
+  },
+  {
+    "id": "092",
+    "weapon_type": "Dual Blades",
+    "english_name": "Gelid Mind"
+  },
+  {
+    "id": "099",
+    "weapon_type": "Dual Blades",
+    "english_name": "Diablos Bashers"
+  },
+  {
+    "id": "102",
+    "weapon_type": "Dual Blades",
+    "english_name": "Tornado Hatchets"
+  },
+  {
+    "id": "103",
+    "weapon_type": "Dual Blades",
+    "english_name": "Ukanlos Ruinblades"
+  },
+  {
+    "id": "104",
+    "weapon_type": "Dual Blades",
+    "english_name": null
+  },
+  {
+    "id": "105",
+    "weapon_type": "Dual Blades",
+    "english_name": "Flamestorm"
+  },
+  {
+    "id": "106",
+    "weapon_type": "Dual Blades",
+    "english_name": "Ignis Noire"
+  },
+  {
+    "id": "117",
+    "weapon_type": "Dual Blades",
+    "english_name": "Shaka Scarecrows"
+  },
+  {
+    "id": "118",
+    "weapon_type": "Dual Blades",
+    "english_name": "Baki Combat Jutsu"
+  },
+  {
+    "id": "119",
+    "weapon_type": "Dual Blades",
+    "english_name": "Fan Club Fans"
+  },
+  {
+    "id": "120",
+    "weapon_type": "Dual Blades",
+    "english_name": "Petrified Daggers"
+  },
+  {
+    "id": "121",
+    "weapon_type": "Dual Blades",
+    "english_name": "Obsidian Daggers"
+  },
+  {
+    "id": "122",
+    "weapon_type": "Dual Blades",
+    "english_name": "Dual Piercers"
+  },
+  {
+    "id": "123",
+    "weapon_type": "Dual Blades",
+    "english_name": "Smoldering Cities"
+  },
+  {
+    "id": "124",
+    "weapon_type": "Dual Blades",
+    "english_name": "Chasm Blades"
+  },
+  {
+    "id": "125",
+    "weapon_type": "Dual Blades",
+    "english_name": "Astral Gemini"
+  },
+  {
+    "id": "126",
+    "weapon_type": "Dual Blades",
+    "english_name": "Twin Bolts"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Dual Blades",
+    "english_name": "Giant's Daggers"
+  },
+  {
+    "id": "128",
+    "weapon_type": "Dual Blades",
+    "english_name": "Morning Dawn"
+  },
+  {
+    "id": "129",
+    "weapon_type": "Dual Blades",
+    "english_name": "Crimson Daggers"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Dual Blades",
+    "english_name": "Blackhare Daggers"
+  },
+  {
+    "id": "131",
+    "weapon_type": "Dual Blades",
+    "english_name": "Pincher Daggers"
+  },
+  {
+    "id": "132",
+    "weapon_type": "Dual Blades",
+    "english_name": "Royal Daggers"
+  },
+  {
+    "id": "133",
+    "weapon_type": "Dual Blades",
+    "english_name": "Hardened Daggers"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Dual Blades",
+    "english_name": "Seize Slicers"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Dual Blades",
+    "english_name": "Nightfall Daggers"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Dual Blades",
+    "english_name": "Raiden Daggers"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Dual Blades",
+    "english_name": "Enflamed Slicers"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Dual Blades",
+    "english_name": "Cerulean Axes"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Dual Blades",
+    "english_name": "Khezu Daggers"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Dual Blades",
+    "english_name": "Talon Carvers"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Dual Blades",
+    "english_name": "Blazeblades"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Dual Blades",
+    "english_name": "Felyne Claws"
+  },
+  {
+    "id": "143",
+    "weapon_type": "Dual Blades",
+    "english_name": "Wycademy Blades"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Dual Blades",
+    "english_name": "Crab Horns"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Dual Blades",
+    "english_name": "Daora Blades"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Dual Blades",
+    "english_name": "Bladed Pincers"
+  },
+  {
+    "id": "147",
+    "weapon_type": "Dual Blades",
+    "english_name": "Roving Saws"
+  },
+  {
+    "id": "148",
+    "weapon_type": "Dual Blades",
+    "english_name": "Heroic Twins"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Dual Blades",
+    "english_name": "Yukumo Duo"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Dual Blades",
+    "english_name": "Pure Yukumo Duo"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Dual Blades",
+    "english_name": "White Dango"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Dual Blades",
+    "english_name": "Spicy Dango"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Dual Blades",
+    "english_name": "Tengu Dango"
+  },
+  {
+    "id": "151",
+    "weapon_type": "Dual Blades",
+    "english_name": "Stewbry Stirfoils"
+  },
+  {
+    "id": "152",
+    "weapon_type": "Dual Blades",
+    "english_name": "Qornu Waga"
+  },
+  {
+    "id": "153",
+    "weapon_type": "Dual Blades",
+    "english_name": "Ludroth Pair"
+  },
+  {
+    "id": "154",
+    "weapon_type": "Dual Blades",
+    "english_name": "Type 51 Macerators"
+  },
+  {
+    "id": "155",
+    "weapon_type": "Dual Blades",
+    "english_name": "Snow Venom"
+  },
+  {
+    "id": "156",
+    "weapon_type": "Dual Blades",
+    "english_name": "Hidden Gemini"
+  },
+  {
+    "id": "157",
+    "weapon_type": "Dual Blades",
+    "english_name": "Bladed Edges"
+  },
+  {
+    "id": "158",
+    "weapon_type": "Dual Blades",
+    "english_name": "Firestorm"
+  },
+  {
+    "id": "159",
+    "weapon_type": "Dual Blades",
+    "english_name": "Stormwind Fans"
+  },
+  {
+    "id": "160",
+    "weapon_type": "Dual Blades",
+    "english_name": "Black Twin Daggers"
+  },
+  {
+    "id": "161",
+    "weapon_type": "Dual Blades",
+    "english_name": "Addled Beers"
+  },
+  {
+    "id": "162",
+    "weapon_type": "Dual Blades",
+    "english_name": "Pokke Mittens"
+  },
+  {
+    "id": "164",
+    "weapon_type": "Dual Blades",
+    "english_name": "Light Sword Cypher"
+  },
+  {
+    "id": "165",
+    "weapon_type": "Dual Blades",
+    "english_name": "Silverwing Blades"
+  },
+  {
+    "id": "166",
+    "weapon_type": "Dual Blades",
+    "english_name": "Jewelled Blades"
+  },
+  {
+    "id": "167",
+    "weapon_type": "Dual Blades",
+    "english_name": "Twin Revolt"
+  },
+  {
+    "id": "168",
+    "weapon_type": "Dual Blades",
+    "english_name": "Shikisokuzeku"
+  },
+  {
+    "id": "169",
+    "weapon_type": "Dual Blades",
+    "english_name": "Frostpeak Blades"
+  },
+  {
+    "id": "170",
+    "weapon_type": "Dual Blades",
+    "english_name": "Massacre Spine"
+  },
+  {
+    "id": "171",
+    "weapon_type": "Dual Blades",
+    "english_name": "Shredclaw Ripper"
+  },
+  {
+    "id": "173",
+    "weapon_type": "Dual Blades",
+    "english_name": "Unsolved Blades"
+  },
+  {
+    "id": "174",
+    "weapon_type": "Dual Blades",
+    "english_name": "Tareache Lucatore"
+  },
+  {
+    "id": "175",
+    "weapon_type": "Dual Blades",
+    "english_name": "That's All"
+  },
+  {
+    "id": "176",
+    "weapon_type": "Dual Blades",
+    "english_name": "Luzo-Soulo"
+  },
+  {
+    "id": "177",
+    "weapon_type": "Dual Blades",
+    "english_name": "Flaming Pair"
+  },
+  {
+    "id": "178",
+    "weapon_type": "Dual Blades",
+    "english_name": "Giaprey Claws"
+  },
+  {
+    "id": "179",
+    "weapon_type": "Dual Blades",
+    "english_name": "Blizzarioths"
+  },
+  {
+    "id": "180",
+    "weapon_type": "Dual Blades",
+    "english_name": "Elder Dagger"
+  },
+  {
+    "id": "181",
+    "weapon_type": "Dual Blades",
+    "english_name": "Thunderclap Works"
+  }
+]

@@ -1,0 +1,682 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Great Sword",
+    "english_name": "Jawblade"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Great Sword",
+    "english_name": "Ravager Blade"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Great Sword",
+    "english_name": "Iron Sword"
+  },
+  {
+    "id": "004",
+    "weapon_type": "Great Sword",
+    "english_name": "Buster Sword"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Great Sword",
+    "english_name": "Bone Cleaver"
+  },
+  {
+    "id": "006",
+    "weapon_type": "Great Sword",
+    "english_name": "Golem Blade"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Great Sword",
+    "english_name": "Icesteel Edge"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Great Sword",
+    "english_name": "Ludroth Bone Sword"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Great Sword",
+    "english_name": "Tiger Jawblade"
+  },
+  {
+    "id": "011",
+    "weapon_type": "Great Sword",
+    "english_name": "Spartacus Blade"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Great Sword",
+    "english_name": "Valkyrie Blade"
+  },
+  {
+    "id": "013",
+    "weapon_type": "Great Sword",
+    "english_name": "Red Wing"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Great Sword",
+    "english_name": "Berserker Sword"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Great Sword",
+    "english_name": "Demon Rod"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Great Sword",
+    "english_name": "Black Blade"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Great Sword",
+    "english_name": "Vulcanis"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Great Sword",
+    "english_name": "Lagia Lightning"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Great Sword",
+    "english_name": "Rusted Great Sword"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Great Sword",
+    "english_name": "Worn Great Sword"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Great Sword",
+    "english_name": "Ancient Blade"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Great Sword",
+    "english_name": "Epitaph Blade"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Great Sword",
+    "english_name": "Teostra Blade"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Great Sword",
+    "english_name": "Kirin Thundersword"
+  },
+  {
+    "id": "024",
+    "weapon_type": "Great Sword",
+    "english_name": "Cataclysm Sword"
+  },
+  {
+    "id": "026",
+    "weapon_type": "Great Sword",
+    "english_name": "Brazenwall"
+  },
+  {
+    "id": "027",
+    "weapon_type": "Great Sword",
+    "english_name": "Hidden Blade"
+  },
+  {
+    "id": "028",
+    "weapon_type": "Great Sword",
+    "english_name": "Usurper's Storm"
+  },
+  {
+    "id": "029",
+    "weapon_type": "Great Sword",
+    "english_name": "Type 41 Wyvernator"
+  },
+  {
+    "id": "030",
+    "weapon_type": "Great Sword",
+    "english_name": "Azure Serpentblade"
+  },
+  {
+    "id": "031",
+    "weapon_type": "Great Sword",
+    "english_name": "Deadly Serpentblade"
+  },
+  {
+    "id": "032",
+    "weapon_type": "Great Sword",
+    "english_name": "Rathalos Gleamsword"
+  },
+  {
+    "id": "033",
+    "weapon_type": "Great Sword",
+    "english_name": "Sentoryu Raven"
+  },
+  {
+    "id": "034",
+    "weapon_type": "Great Sword",
+    "english_name": "Plesioth Watercutter"
+  },
+  {
+    "id": "036",
+    "weapon_type": "Great Sword",
+    "english_name": "Dios Blade"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Great Sword",
+    "english_name": "Akantor Broadsword"
+  },
+  {
+    "id": "039",
+    "weapon_type": "Great Sword",
+    "english_name": "Thrash Sword"
+  },
+  {
+    "id": "040",
+    "weapon_type": "Great Sword",
+    "english_name": "Fatalis Blade"
+  },
+  {
+    "id": "043",
+    "weapon_type": "Great Sword",
+    "english_name": "Chicken Decapitator"
+  },
+  {
+    "id": "044",
+    "weapon_type": "Great Sword",
+    "english_name": "Khezu Shock Sword"
+  },
+  {
+    "id": "045",
+    "weapon_type": "Great Sword",
+    "english_name": "Demolition Sword"
+  },
+  {
+    "id": "047",
+    "weapon_type": "Great Sword",
+    "english_name": "Fanged Serpentblade"
+  },
+  {
+    "id": "051",
+    "weapon_type": "Great Sword",
+    "english_name": "Schattenstolz"
+  },
+  {
+    "id": "052",
+    "weapon_type": "Great Sword",
+    "english_name": "Frozen Speartuna"
+  },
+  {
+    "id": "053",
+    "weapon_type": "Great Sword",
+    "english_name": "Chrome Razor"
+  },
+  {
+    "id": "054",
+    "weapon_type": "Great Sword",
+    "english_name": "Lacerator Blade"
+  },
+  {
+    "id": "055",
+    "weapon_type": "Great Sword",
+    "english_name": "Santoku Reaver"
+  },
+  {
+    "id": "056",
+    "weapon_type": "Great Sword",
+    "english_name": "Immane Blade"
+  },
+  {
+    "id": "058",
+    "weapon_type": "Great Sword",
+    "english_name": "L'Apotheose"
+  },
+  {
+    "id": "059",
+    "weapon_type": "Great Sword",
+    "english_name": "Thrash Blade"
+  },
+  {
+    "id": "060",
+    "weapon_type": "Great Sword",
+    "english_name": "Toad Bereaver"
+  },
+  {
+    "id": "061",
+    "weapon_type": "Great Sword",
+    "english_name": "Scylla Blade"
+  },
+  {
+    "id": "063",
+    "weapon_type": "Great Sword",
+    "english_name": "Consummate Blade"
+  },
+  {
+    "id": "091",
+    "weapon_type": "Great Sword",
+    "english_name": "Captain Blade J"
+  },
+  {
+    "id": "094",
+    "weapon_type": "Great Sword",
+    "english_name": "Chivalry"
+  },
+  {
+    "id": "095",
+    "weapon_type": "Great Sword",
+    "english_name": "Grand Shamshir"
+  },
+  {
+    "id": "096",
+    "weapon_type": "Great Sword",
+    "english_name": "Cheda Blade"
+  },
+  {
+    "id": "098",
+    "weapon_type": "Great Sword",
+    "english_name": "Seditious Cleaver"
+  },
+  {
+    "id": "099",
+    "weapon_type": "Great Sword",
+    "english_name": "Sentoryu Bane"
+  },
+  {
+    "id": "100",
+    "weapon_type": "Great Sword",
+    "english_name": "Demonlord Club"
+  },
+  {
+    "id": "101",
+    "weapon_type": "Great Sword",
+    "english_name": "Lumiere/Ombre"
+  },
+  {
+    "id": "102",
+    "weapon_type": "Great Sword",
+    "english_name": "Lightbreak Blade"
+  },
+  {
+    "id": "111",
+    "weapon_type": "Great Sword",
+    "english_name": "Ukanlos Destructor"
+  },
+  {
+    "id": "112",
+    "weapon_type": "Great Sword",
+    "english_name": "Red Pincer"
+  },
+  {
+    "id": "126",
+    "weapon_type": "Great Sword",
+    "english_name": "G Blade"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Great Sword",
+    "english_name": "Black Belt Blade"
+  },
+  {
+    "id": "128",
+    "weapon_type": "Great Sword",
+    "english_name": "Amol Saiqa"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Great Sword",
+    "english_name": "Petrified Blade"
+  },
+  {
+    "id": "131",
+    "weapon_type": "Great Sword",
+    "english_name": "Obsidian Blade"
+  },
+  {
+    "id": "132",
+    "weapon_type": "Great Sword",
+    "english_name": "Nocturnal Falx"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Great Sword",
+    "english_name": "Scorching Blazer"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Great Sword",
+    "english_name": "Skeletal Great Sword"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Great Sword",
+    "english_name": "Astral Leo"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Great Sword",
+    "english_name": "Verdant Wing"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Great Sword",
+    "english_name": "Giant's Slicer"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Great Sword",
+    "english_name": "Hanayako Yohino"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Great Sword",
+    "english_name": "Eostoclad"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Great Sword",
+    "english_name": "Demon Knife"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Great Sword",
+    "english_name": "Stonefist Pincer"
+  },
+  {
+    "id": "143",
+    "weapon_type": "Great Sword",
+    "english_name": "Royal Blade"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Great Sword",
+    "english_name": "Sentoryo Calamity"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Great Sword",
+    "english_name": "Flamelord Wing"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Great Sword",
+    "english_name": "Rudra Jawblade"
+  },
+  {
+    "id": "147",
+    "weapon_type": "Great Sword",
+    "english_name": "Blazing Squall"
+  },
+  {
+    "id": "148",
+    "weapon_type": "Great Sword",
+    "english_name": "Thunderlord Gekirai"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Great Sword",
+    "english_name": "Crisped Blazer"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Great Sword",
+    "english_name": "Grobowall"
+  },
+  {
+    "id": "151",
+    "weapon_type": "Great Sword",
+    "english_name": "Snowclad"
+  },
+  {
+    "id": "152",
+    "weapon_type": "Great Sword",
+    "english_name": "Saffron Fangblade"
+  },
+  {
+    "id": "153",
+    "weapon_type": "Great Sword",
+    "english_name": "Aloe Blade"
+  },
+  {
+    "id": "154",
+    "weapon_type": "Great Sword",
+    "english_name": "El Dora Blade"
+  },
+  {
+    "id": "155",
+    "weapon_type": "Great Sword",
+    "english_name": "Cheese Mixer"
+  },
+  {
+    "id": "156",
+    "weapon_type": "Great Sword",
+    "english_name": "Skraga"
+  },
+  {
+    "id": "157",
+    "weapon_type": "Great Sword",
+    "english_name": "Defender"
+  },
+  {
+    "id": "158",
+    "weapon_type": "Great Sword",
+    "english_name": "Halberd"
+  },
+  {
+    "id": "159",
+    "weapon_type": "Great Sword",
+    "english_name": "Executioner"
+  },
+  {
+    "id": "160",
+    "weapon_type": "Great Sword",
+    "english_name": "Decider"
+  },
+  {
+    "id": "161",
+    "weapon_type": "Great Sword",
+    "english_name": "Wyvern Jawblade"
+  },
+  {
+    "id": "162",
+    "weapon_type": "Great Sword",
+    "english_name": "Barbaroi Blade"
+  },
+  {
+    "id": "163",
+    "weapon_type": "Great Sword",
+    "english_name": "Yukumo Edge"
+  },
+  {
+    "id": "163",
+    "weapon_type": "Great Sword",
+    "english_name": "Yukumo Pure Edge"
+  },
+  {
+    "id": "164",
+    "weapon_type": "Great Sword",
+    "english_name": "Autumn Umbrella"
+  },
+  {
+    "id": "165",
+    "weapon_type": "Great Sword",
+    "english_name": "Wyvern's Perch"
+  },
+  {
+    "id": "166",
+    "weapon_type": "Great Sword",
+    "english_name": "Cat's Soul"
+  },
+  {
+    "id": "167",
+    "weapon_type": "Great Sword",
+    "english_name": "Expert Blade"
+  },
+  {
+    "id": "168",
+    "weapon_type": "Great Sword",
+    "english_name": "White Serpentblade"
+  },
+  {
+    "id": "169",
+    "weapon_type": "Great Sword",
+    "english_name": "Red Stripe"
+  },
+  {
+    "id": "170",
+    "weapon_type": "Great Sword",
+    "english_name": "Ceanataur Blade"
+  },
+  {
+    "id": "171",
+    "weapon_type": "Great Sword",
+    "english_name": "Lagiacrus Blade"
+  },
+  {
+    "id": "172",
+    "weapon_type": "Great Sword",
+    "english_name": "Red Note"
+  },
+  {
+    "id": "173",
+    "weapon_type": "Great Sword",
+    "english_name": "Tactical Blade"
+  },
+  {
+    "id": "174",
+    "weapon_type": "Great Sword",
+    "english_name": "Igneous Blade"
+  },
+  {
+    "id": "175",
+    "weapon_type": "Great Sword",
+    "english_name": "Plesioth Wave Sword"
+  },
+  {
+    "id": "176",
+    "weapon_type": "Great Sword",
+    "english_name": "Alatreon Great Sword"
+  },
+  {
+    "id": "177",
+    "weapon_type": "Great Sword",
+    "english_name": "Roilcloud Sword"
+  },
+  {
+    "id": "178",
+    "weapon_type": "Great Sword",
+    "english_name": "Larisaber"
+  },
+  {
+    "id": "179",
+    "weapon_type": "Great Sword",
+    "english_name": "Fox Blade"
+  },
+  {
+    "id": "180",
+    "weapon_type": "Great Sword",
+    "english_name": "Silverwing Greatsword"
+  },
+  {
+    "id": "181",
+    "weapon_type": "Great Sword",
+    "english_name": "Jewelled Greatsword"
+  },
+  {
+    "id": "182",
+    "weapon_type": "Great Sword",
+    "english_name": "Zephyr Wing"
+  },
+  {
+    "id": "183",
+    "weapon_type": "Great Sword",
+    "english_name": "Kanhana Sokin"
+  },
+  {
+    "id": "184",
+    "weapon_type": "Great Sword",
+    "english_name": "Frostpeak Blade"
+  },
+  {
+    "id": "185",
+    "weapon_type": "Great Sword",
+    "english_name": "Massacre Blade"
+  },
+  {
+    "id": "186",
+    "weapon_type": "Great Sword",
+    "english_name": "Shredclaw Greatsword"
+  },
+  {
+    "id": "187",
+    "weapon_type": "Great Sword",
+    "english_name": "Wolvercrz"
+  },
+  {
+    "id": "188",
+    "weapon_type": "Great Sword",
+    "english_name": "Vulcan Blade"
+  },
+  {
+    "id": "189",
+    "weapon_type": "Great Sword",
+    "english_name": "Unsolved Sword"
+  },
+  {
+    "id": "190",
+    "weapon_type": "Great Sword",
+    "english_name": "Pirit Mazel"
+  },
+  {
+    "id": "191",
+    "weapon_type": "Great Sword",
+    "english_name": "Cleros Blade"
+  },
+  {
+    "id": "192",
+    "weapon_type": "Great Sword",
+    "english_name": "Splintered Horn"
+  },
+  {
+    "id": "193",
+    "weapon_type": "Great Sword",
+    "english_name": "Icicle Fang"
+  },
+  {
+    "id": "194",
+    "weapon_type": "Great Sword",
+    "english_name": "Carapace Sword"
+  },
+  {
+    "id": "195",
+    "weapon_type": "Great Sword",
+    "english_name": "Dragon Killer"
+  },
+  {
+    "id": "196",
+    "weapon_type": "Great Sword",
+    "english_name": "Elder Blade"
+  },
+  {
+    "id": "197",
+    "weapon_type": "Great Sword",
+    "english_name": "Viking Horn"
+  },
+  {
+    "id": "198",
+    "weapon_type": "Great Sword",
+    "english_name": "Drifter's Katana"
+  },
+  {
+    "id": "199",
+    "weapon_type": "Great Sword",
+    "english_name": "Garo Sword"
+  }
+]

@@ -6,23 +6,31 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import struct
+import zlib
+from dataclasses import dataclass
 from pathlib import Path
 from pathlib import PurePosixPath, PureWindowsPath
 import subprocess
 import sys
 import tempfile
 import tkinter as tk
+import zipfile
 from tkinter import filedialog, messagebox, scrolledtext, ttk
-from typing import Callable
+from typing import Callable, TypedDict
 
+import numpy as np
+import mhgu_voice as voice
 import weaponmod_converter as converter
 from source_package import MODEL_SUFFIXES, extract_model_package
 
 
 ROOT = Path(__file__).resolve().parent
 CONVERTER = ROOT / "weaponmod_converter.py"
+VOICE_TOOL = ROOT / "mhgu_voice.py"
 SOURCE_EXPORTER = ROOT / "export_weapon_source.py"
 BLENDER_PREVIEW = ROOT / "weaponmod_blender_preview.py"
+BLENDER_INSPECTOR = ROOT / "weaponmod_blender_inspect.py"
 ARC_TYPES = [("Arsip ARC", "*.arc"), ("Semua file", "*.*")]
 TEX_TYPES = [("Tekstur TEX", "*.tex"), ("Semua file", "*.*")]
 MRL_TYPES = [("Material MRL", "*.mrl"), ("Semua file", "*.*")]
@@ -30,6 +38,7 @@ MOD_TYPES = [("Model MOD", "*.mod"), ("Semua file", "*.*")]
 PNG_TYPES = [("Gambar PNG", "*.png"), ("Semua file", "*.*")]
 JSON_TYPES = [("Data posisi JSON", "*.json"), ("Semua file", "*.*")]
 IMAGE_TYPES = [("Gambar tekstur", "*.png *.tga *.jpg *.jpeg *.bmp"), ("Semua file", "*.*")]
+AUDIO_TYPES = [("Audio WAV/MP3/OGG", "*.wav *.mp3 *.ogg"), ("Semua file", "*.*")]
 SOURCE_MODEL_TYPES = [
     (
         "Model Blender/3D atau paket ZIP",
@@ -39,11 +48,462 @@ SOURCE_MODEL_TYPES = [
 ]
 BLENDER_TYPES = [("Blender", "blender.exe"), ("Program", "*.exe"), ("Semua file", "*.*")]
 WEAPON_VARIANTS = tuple(f"w{index:02d}" for index in range(15))
+SETUP_PATH = ROOT / "setup.json"
+
+
+class WeaponCategory(TypedDict):
+    weapon_type: str
+    names_by_id: dict[str, list[str]]
+
+
+class WorkflowSoundSlot(TypedDict):
+    entry_name: str
+    slot: str
+    payload: bytes
+    duration: float
+
+
+class WorkflowSoundOverride(TypedDict):
+    entry_name: str
+    slot: str
+    audio_file: str
+    source_file: str
+
+
+@dataclass(frozen=True)
+class AppSetup:
+    arc_directory: Path
+    blender_executable: Path
+
+
+def read_replacement_audio(source: Path) -> np.ndarray:
+    if source.suffix.lower() not in {".wav", ".mp3", ".ogg"}:
+        raise ValueError("Format audio pengganti harus WAV, MP3, atau OGG.")
+    if not source.is_file():
+        raise FileNotFoundError(f"File audio pengganti tidak ditemukan: {source}")
+    try:
+        audio = voice.read_audio(str(source))
+    except FileNotFoundError as error:
+        if source.is_file():
+            raise ValueError(
+                "Format audio ini memerlukan ffmpeg yang dapat dijalankan dari PATH."
+            ) from error
+        raise
+    except subprocess.CalledProcessError as error:
+        raise ValueError(f"ffmpeg gagal membaca file audio: {source}") from error
+    if not len(audio):
+        raise ValueError(f"File audio tidak memiliki sample: {source}")
+    return audio
+
+
+def convert_audio_to_wav(samples: np.ndarray, destination: Path) -> Path:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    normalized = voice.loudness(samples.copy())
+    pcm = np.clip(np.rint(normalized), -32768, 32767).astype(np.int16)
+    voice.save_wav(str(destination), pcm)
+    return destination.resolve()
+
+
+def load_weapon_catalog(root: Path) -> dict[str, WeaponCategory]:
+    catalog_dir = root / "data" / "table" / "weapon"
+    if not catalog_dir.is_dir():
+        raise FileNotFoundError(f"Data tipe senjata tidak ditemukan: {catalog_dir}")
+
+    catalog: dict[str, WeaponCategory] = {}
+    for data_path in sorted(catalog_dir.glob("w*.json")):
+        variant = data_path.stem
+        if variant not in WEAPON_VARIANTS:
+            continue
+        records = json.loads(data_path.read_text(encoding="utf-8"))
+        if not isinstance(records, list):
+            raise ValueError(f"Data senjata harus berupa daftar: {data_path}")
+        if not records:
+            continue
+        if any(not isinstance(record, dict) for record in records):
+            raise ValueError(f"Record senjata tidak valid: {data_path}")
+
+        weapon_type = records[0].get("weapon_type")
+        if not isinstance(weapon_type, str) or not weapon_type.strip():
+            raise ValueError(f"Tipe senjata tidak valid: {data_path}")
+        names_by_id: dict[str, list[str]] = {}
+        for record in records:
+            arc_id = record.get("id")
+            english_name = record.get("english_name")
+            if not isinstance(arc_id, str) or not arc_id.isdigit():
+                raise ValueError(f"ID ARC tidak valid: {data_path}")
+            if english_name is not None and not isinstance(english_name, str):
+                raise ValueError(f"Nama senjata tidak valid: {data_path}")
+            names = names_by_id.setdefault(arc_id, [])
+            if english_name and english_name not in names:
+                names.append(english_name)
+        catalog[variant] = {
+            "weapon_type": weapon_type.strip(),
+            "names_by_id": names_by_id,
+        }
+    if not catalog:
+        raise ValueError(f"Tidak ada data kategori senjata di {catalog_dir}")
+    return catalog
+
+
+def list_weapon_arc_options(
+    arc_directory: Path,
+    variant: str,
+    catalog: dict[str, WeaponCategory],
+) -> list[tuple[str, Path]]:
+    category = catalog.get(variant)
+    if category is None:
+        return []
+    names_by_id = category["names_by_id"]
+    arc_dir = arc_directory / variant
+    if not arc_dir.is_dir():
+        return []
+
+    options = []
+    archives = sorted(
+        (path for path in arc_dir.glob("*.arc") if path.stem.isdigit()),
+        key=lambda path: int(path.stem),
+    )
+    for archive in archives:
+        names = names_by_id.get(archive.stem, [])
+        display_name = " / ".join(names) if names else "Nama belum terpetakan"
+        options.append((f"{archive.stem} - {display_name}", archive))
+    return options
+
+
+def list_work_projects(work_directory: Path) -> list[Path]:
+    if not work_directory.is_dir():
+        return []
+    return sorted(
+        (
+            path for path in work_directory.iterdir()
+            if path.is_dir() and (path / "_weaponmod_manifest.json").is_file()
+        ),
+        key=lambda path: path.name.casefold(),
+    )
+
+
+def validate_arc_directory(
+    arc_directory: Path,
+    catalog: dict[str, WeaponCategory],
+) -> Path:
+    arc_directory = Path(arc_directory).expanduser().resolve()
+    if not arc_directory.is_dir():
+        raise FileNotFoundError(f"Folder ARC tidak ditemukan: {arc_directory}")
+    missing = [
+        variant for variant in catalog
+        if not (arc_directory / variant).is_dir()
+    ]
+    if missing:
+        raise ValueError(
+            "Folder ARC harus langsung berisi subfolder kategori: "
+            + ", ".join(missing)
+        )
+    empty = [
+        variant for variant in catalog
+        if not any(
+            path.is_file() and path.stem.isdigit()
+            for path in (arc_directory / variant).glob("*.arc")
+        )
+    ]
+    if empty:
+        raise ValueError(
+            "Tidak ada ARC senjata bernomor di subfolder: " + ", ".join(empty)
+        )
+    return arc_directory
+
+
+def validate_blender_executable(blender_executable: Path) -> Path:
+    blender_executable = Path(blender_executable).expanduser().resolve()
+    if not blender_executable.is_file():
+        raise FileNotFoundError(
+            f"Executable Blender tidak ditemukan: {blender_executable}"
+        )
+    return blender_executable
+
+
+def load_app_setup(
+    setup_path: Path,
+    catalog: dict[str, WeaponCategory],
+) -> AppSetup | None:
+    if not setup_path.exists():
+        return None
+    try:
+        payload = json.loads(setup_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ValueError(f"File setup tidak berisi JSON valid: {setup_path}") from error
+    if (
+        not isinstance(payload, dict)
+        or payload.get("schema_version") != 1
+        or not isinstance(payload.get("arc_directory"), str)
+        or not isinstance(payload.get("blender_executable"), str)
+    ):
+        raise ValueError(f"Format setup tidak didukung: {setup_path}")
+    return AppSetup(
+        arc_directory=validate_arc_directory(
+            Path(payload["arc_directory"]),
+            catalog,
+        ),
+        blender_executable=validate_blender_executable(
+            Path(payload["blender_executable"])
+        ),
+    )
+
+
+def save_app_setup(
+    setup_path: Path,
+    arc_directory: Path,
+    blender_executable: Path,
+    catalog: dict[str, WeaponCategory],
+) -> AppSetup:
+    setup = AppSetup(
+        arc_directory=validate_arc_directory(arc_directory, catalog),
+        blender_executable=validate_blender_executable(blender_executable),
+    )
+    setup_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=setup_path.parent,
+            prefix=".setup-",
+            suffix=".tmp",
+            delete=False,
+        ) as temporary:
+            temporary_path = Path(temporary.name)
+            json.dump(
+                {
+                    "schema_version": 1,
+                    "arc_directory": str(setup.arc_directory),
+                    "blender_executable": str(setup.blender_executable),
+                },
+                temporary,
+                ensure_ascii=False,
+                indent=2,
+            )
+            temporary.write("\n")
+        os.replace(temporary_path, setup_path)
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
+    return setup
+
+
+def validate_project_name(name: str) -> str:
+    name = name.strip()
+    invalid_characters = '<>:"/\\|?*'
+    reserved_names = {
+        "CON", "PRN", "AUX", "NUL",
+        *(f"COM{index}" for index in range(1, 10)),
+        *(f"LPT{index}" for index in range(1, 10)),
+    }
+    if (
+        not name
+        or name in (".", "..")
+        or len(name) > 100
+        or any(character in invalid_characters or ord(character) < 32 for character in name)
+        or name.endswith((" ", "."))
+        or name.split(".", 1)[0].upper() in reserved_names
+        or PureWindowsPath(name).name != name
+    ):
+        raise ValueError(
+            "Nama proyek harus berupa satu nama folder yang valid (maksimal 100 karakter)."
+        )
+    return name
+
+
+def create_project_zip(
+    arc_path: Path,
+    finish_dir: Path,
+    project_name: str,
+    variant: str,
+    sound_arc: Path | None = None,
+) -> Path:
+    project_name = validate_project_name(project_name)
+    if variant not in WEAPON_VARIANTS:
+        raise ValueError(f"Kode kategori senjata tidak valid: {variant}")
+    if not arc_path.is_file():
+        raise FileNotFoundError(f"ARC hasil ekspor tidak ditemukan: {arc_path}")
+    if sound_arc is not None:
+        if not sound_arc.is_file():
+            raise FileNotFoundError(f"Sound ARC hasil ekspor tidak ditemukan: {sound_arc}")
+        if sound_arc.stem != arc_path.stem:
+            raise ValueError("ID sound ARC harus sama dengan ID weapon ARC.")
+
+    finish_dir.mkdir(parents=True, exist_ok=True)
+    destination = finish_dir / f"{project_name}.zip"
+    archive_path = PurePosixPath(
+        project_name,
+        "romfs",
+        "nativeNX",
+        "arc",
+        "weapon",
+        variant,
+        arc_path.name,
+    )
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=finish_dir,
+            prefix=f".{project_name}-",
+            suffix=".zip.tmp",
+            delete=False,
+        ) as temporary:
+            temporary_path = Path(temporary.name)
+        with zipfile.ZipFile(
+            temporary_path,
+            "w",
+            compression=zipfile.ZIP_DEFLATED,
+        ) as package:
+            package.write(arc_path, archive_path.as_posix())
+            if sound_arc is not None:
+                sound_archive_path = PurePosixPath(
+                    project_name,
+                    "romfs",
+                    "nativeNX",
+                    "arc",
+                    "weapon",
+                    variant,
+                    "snd",
+                    sound_arc.name,
+                )
+                package.write(sound_arc, sound_archive_path.as_posix())
+        os.replace(temporary_path, destination)
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
+    return destination
+
+
+class SetupDialog(tk.Toplevel):
+    def __init__(
+        self,
+        root: tk.Tk,
+        catalog: dict[str, WeaponCategory],
+        initial_arc_directory: str = "",
+        initial_blender_executable: str = "",
+        error_message: str | None = None,
+    ) -> None:
+        super().__init__(root)
+        self.title("WeaponMod - Setup awal")
+        self.geometry("760x300")
+        self.resizable(False, False)
+        self.transient(root)
+        self.protocol("WM_DELETE_WINDOW", self._cancel)
+        self.catalog = catalog
+        self.result: AppSetup | None = None
+        self.arc_directory_var = tk.StringVar(value=initial_arc_directory)
+        self.blender_executable_var = tk.StringVar(value=initial_blender_executable)
+
+        content = ttk.Frame(self, padding=18)
+        content.pack(fill="both", expand=True)
+        ttk.Label(
+            content,
+            text="Setup awal WeaponMod",
+            font=("Segoe UI", 13, "bold"),
+        ).pack(anchor="w")
+        ttk.Label(
+            content,
+            text="Pilih folder ARC yang langsung berisi subfolder w00, w01, dan seterusnya, "
+                 "serta executable Blender. Path disimpan di setup.json untuk penggunaan berikutnya.",
+            wraplength=700,
+        ).pack(anchor="w", pady=(5, 14))
+        if error_message:
+            ttk.Label(
+                content,
+                text=f"Setup tersimpan perlu diperbarui: {error_message}",
+                wraplength=700,
+                foreground="#A32121",
+            ).pack(anchor="w", pady=(0, 8))
+
+        arc_row = ttk.Frame(content)
+        arc_row.pack(fill="x", pady=4)
+        ttk.Label(arc_row, text="Folder ARC", width=22).pack(side="left")
+        ttk.Entry(arc_row, textvariable=self.arc_directory_var).pack(
+            side="left", fill="x", expand=True, padx=5
+        )
+        ttk.Button(arc_row, text="Pilih...", command=self._choose_arc_directory).pack(
+            side="right"
+        )
+
+        blender_row = ttk.Frame(content)
+        blender_row.pack(fill="x", pady=4)
+        ttk.Label(blender_row, text="Executable Blender", width=22).pack(side="left")
+        ttk.Entry(blender_row, textvariable=self.blender_executable_var).pack(
+            side="left", fill="x", expand=True, padx=5
+        )
+        ttk.Button(
+            blender_row,
+            text="Pilih...",
+            command=self._choose_blender_executable,
+        ).pack(side="right")
+
+        buttons = ttk.Frame(content)
+        buttons.pack(fill="x", pady=(18, 0))
+        ttk.Button(buttons, text="Batal", command=self._cancel).pack(side="right")
+        ttk.Button(
+            buttons,
+            text="Simpan setup",
+            command=self._save,
+            style="Primary.TButton",
+        ).pack(side="right", padx=(0, 8))
+        self.bind("<Return>", lambda _event: self._save())
+        self.deiconify()
+        self.grab_set()
+        self.focus_set()
+
+    def _choose_arc_directory(self) -> None:
+        current = Path(self.arc_directory_var.get()).expanduser()
+        initial_dir = current if current.is_dir() else ROOT
+        selected = filedialog.askdirectory(
+            title="Pilih folder ARC (berisi w00, w01, ...)",
+            initialdir=str(initial_dir),
+            mustexist=True,
+            parent=self,
+        )
+        if selected:
+            self.arc_directory_var.set(selected)
+
+    def _choose_blender_executable(self) -> None:
+        current = Path(self.blender_executable_var.get()).expanduser()
+        initial_dir = current.parent if current.parent.is_dir() else ROOT
+        selected = filedialog.askopenfilename(
+            title="Pilih executable Blender",
+            initialdir=str(initial_dir),
+            filetypes=BLENDER_TYPES,
+            parent=self,
+        )
+        if selected:
+            self.blender_executable_var.set(selected)
+
+    def _save(self) -> None:
+        try:
+            self.result = save_app_setup(
+                SETUP_PATH,
+                Path(self.arc_directory_var.get()),
+                Path(self.blender_executable_var.get()),
+                self.catalog,
+            )
+        except (OSError, ValueError) as error:
+            messagebox.showerror("Setup tidak valid", str(error), parent=self)
+            return
+        self.destroy()
+
+    def _cancel(self) -> None:
+        self.result = None
+        self.destroy()
 
 
 class WeaponModGUI:
-    def __init__(self, root: tk.Tk) -> None:
+    def __init__(
+        self,
+        root: tk.Tk,
+        setup: AppSetup,
+        weapon_catalog: dict[str, WeaponCategory],
+    ) -> None:
         self.root = root
+        self.arc_directory = setup.arc_directory
+        self.blender_executable = setup.blender_executable
         self.root.title("WeaponMod - MHGU")
         self.root.geometry("1120x700")
         self.root.minsize(900, 620)
@@ -62,99 +522,85 @@ class WeaponModGUI:
         self.workflow_source_arc: Path | None = None
         self.workflow_work_dir: Path | None = None
         self.workflow_variant: str | None = None
+        self.workflow_weapon_catalog = weapon_catalog
+        self.workflow_weapon_type_labels = {
+            f"{variant} - {details['weapon_type']}": variant
+            for variant, details in self.workflow_weapon_catalog.items()
+        }
+        self.workflow_weapon_type_var = tk.StringVar()
+        self.workflow_arc_var = tk.StringVar()
+        self.workflow_arc_paths: dict[str, Path] = {}
+        self.workflow_arc_combobox: ttk.Combobox | None = None
         self.workflow_built_template: Path | None = None
         self.workflow_built_output: Path | None = None
         self.workflow_built_mods: dict[str, dict[str, str]] = {}
         self.workflow_texture_entries: list[dict[str, str]] = []
         self.workflow_texture_overrides: list[dict[str, str]] = []
+        self.workflow_sound_archive_path: Path | None = None
+        self.workflow_sound_output_path: Path | None = None
+        self.workflow_sound_slots: list[WorkflowSoundSlot] = []
+        self.workflow_sound_overrides: dict[str, WorkflowSoundOverride] = {}
+        self.workflow_selected_sound: str | None = None
+        self.workflow_sound_preview_path: Path | None = None
         self.workflow_mrl_entries: list[dict[str, str]] = []
         self.workflow_mrl_overrides: list[dict[str, str]] = []
         self.workflow_texture_list: tk.Listbox | None = None
         self.workflow_texture_override_list: tk.Listbox | None = None
+        self.workflow_sound_list: tk.Listbox | None = None
+        self.workflow_sound_override_list: tk.Listbox | None = None
+        self.workflow_sound_status: tk.StringVar | None = None
+        self.workflow_selected_sound_label: tk.StringVar | None = None
         self.workflow_mrl_override_list: tk.Listbox | None = None
         self.workflow_aura_mesh_container: ttk.Frame | None = None
         self.workflow_aura_mesh_vars: dict[str, tk.BooleanVar] = {}
         self.workflow_aura_offset_vars: dict[str, tk.DoubleVar] = {}
         self.workflow_saved_aura_meshes: list[str] = []
         self.workflow_saved_aura_offsets: dict[str, float] = {}
+        self.workflow_bone_mapping_vars: dict[int, tk.StringVar] = {}
+        self.workflow_bone_mapping_source: list[dict[str, object]] = []
+        self.workflow_target_bone_indices: dict[str, int] = {}
+        self.workflow_bone_mapping_status: tk.StringVar | None = None
+        self.workflow_bone_mapping_container: ttk.Frame | None = None
         self.workflow_selected_texture: dict[str, str] | None = None
         self.workflow_selected_texture_label: tk.StringVar | None = None
         self.workflow_loading_state = False
-        self.workflow_mod_list: tk.Listbox | None = None
+        self.workflow_mod_var = tk.StringVar()
+        self.workflow_mod_combobox: ttk.Combobox | None = None
+        self.workflow_mod_options: dict[str, dict[str, str]] = {}
         self.workflow_built_mod_list: tk.Listbox | None = None
         self.workflow_selected_label: tk.StringVar | None = None
         self.scrollable_step_canvases: dict[tk.Widget, tk.Canvas] = {}
+        self.project_listbox: tk.Listbox | None = None
+        self.project_count_label: tk.StringVar | None = None
+        self.home_navigation_buttons: list[ttk.Button] = []
+        self.workflow_project_subtitle = tk.StringVar(value="Project belum dibuka")
         self.busy = False
 
         main = ttk.Frame(root, padding=(18, 14), style="App.TFrame")
         main.pack(fill="both", expand=True)
-        ttk.Label(
-            main,
-            text="WeaponMod",
-            style="Title.TLabel",
-        ).pack(anchor="w")
-        ttk.Label(
-            main,
-            text="MHGU  /  Kelola model, tekstur, dan arsip senjata",
-            style="Subtitle.TLabel",
-        ).pack(anchor="w", pady=(2, 12))
-
-        notebook = ttk.Notebook(main)
-        notebook.pack(fill="both", expand=True, pady=(0, 8))
-        self._build_workflow_tab(notebook)
-        self._build_arc_tab(notebook)
-        self._build_tex_tab(notebook)
-        self._build_mrl_tab(notebook)
-        self._build_mod_tab(notebook)
-        self._build_model_tab(notebook)
-        self._build_retarget_tab(notebook)
-        self._build_mod_writer_tab(notebook)
-        self.root.bind_all("<MouseWheel>", self._scroll_workflow_step, add="+")
-        blender_default = Path(r"D:\Project\blender-5.2.3-windows-x64\blender.exe")
-        if blender_default.is_file():
-            for key in ("workflow_blender", "source_blender"):
-                if key in self.path_vars:
-                    self.path_vars[key].set(str(blender_default))
-
-        footer = ttk.Frame(main, style="App.TFrame")
-        footer.pack(fill="x", pady=(0, 5))
         self.status = tk.StringVar(value="Siap.")
+        self.footer = ttk.Frame(main, style="App.TFrame")
         ttk.Label(
-            footer,
+            self.footer,
             textvariable=self.status,
             style="Status.TLabel",
         ).pack(side="left", fill="x", expand=True)
         ttk.Button(
-            footer,
+            self.footer,
             text="Bersihkan log",
             command=self._clear_log,
         ).pack(side="right")
+        self.home_frame = ttk.Frame(main, style="App.TFrame")
+        self.workflow_frame = ttk.Frame(main, style="App.TFrame")
+        self._build_project_home(self.home_frame)
+        self._build_workflow_tab(self.workflow_frame)
+        self.home_frame.pack(fill="both", expand=True, pady=(0, 8))
+        self.footer.pack(fill="x", pady=(0, 5))
 
-        log_section = ttk.LabelFrame(
-            main,
-            text="Aktivitas",
-            padding=6,
-            style="Card.TLabelframe",
-        )
-        log_section.pack(fill="x")
-        self.log = scrolledtext.ScrolledText(
-            log_section,
-            height=6,
-            state="disabled",
-            wrap="word",
-            font=("Consolas", 9),
-            background="#FFFFFF",
-            foreground="#233044",
-            insertbackground="#233044",
-            selectbackground="#2D67B2",
-            selectforeground="#FFFFFF",
-            relief="flat",
-            borderwidth=0,
-            highlightthickness=1,
-            highlightbackground="#D9E2EF",
-            highlightcolor="#2D67B2",
-        )
-        self.log.pack(fill="x", expand=False)
+        self.root.bind_all("<MouseWheel>", self._scroll_workflow_step, add="+")
+        for key in ("workflow_blender", "source_blender"):
+            if key in self.path_vars:
+                self.path_vars[key].set(str(self.blender_executable))
         self.root.protocol("WM_DELETE_WINDOW", self._close)
 
     def _configure_styles(self) -> None:
@@ -311,6 +757,17 @@ class WeaponModGUI:
         section.pack(fill="x", pady=5)
         return section
 
+    def _workflow_group(self, parent: ttk.Frame, title: str) -> ttk.Frame:
+        group = ttk.Frame(parent, padding=(0, 7), style="TFrame")
+        group.pack(fill="x")
+        ttk.Label(
+            group,
+            text=title,
+            font=("Segoe UI", 13, "bold"),
+            foreground="#173B67",
+        ).pack(anchor="w", pady=(0, 2))
+        return group
+
     def _help_section(self, parent: ttk.Frame, text: str) -> None:
         section = self._section(parent, "Cara pakai & catatan penting")
         ttk.Label(section, text=text, justify="left", wraplength=700).pack(fill="x")
@@ -456,59 +913,388 @@ class WeaponModGUI:
             widget = getattr(widget, "master", None)
         return None
 
-    def _build_workflow_tab(self, notebook: ttk.Notebook) -> None:
-        tab = ttk.Frame(notebook, padding=8)
-        notebook.add(tab, text="Alur proyek")
-        steps = ttk.Notebook(tab)
-        steps.pack(fill="both", expand=True)
+    def _build_project_home(self, parent: ttk.Frame) -> None:
+        self.text_vars["workflow_project_name"] = tk.StringVar()
+        self.path_vars["workflow_arc"] = tk.StringVar()
+        self.path_vars["workflow_workdir"] = tk.StringVar()
+        self.path_vars["workflow_output_arc"] = tk.StringVar()
+        self.choice_vars["workflow_variant"] = tk.StringVar()
+        self.project_paths: list[Path] = []
 
-        archive_step = self._scrollable_step(steps, "1. ARC & varian")
-        archive = self._section(archive_step, "Pilih varian, ARC asli, dan folder proyek")
-        self._choice_row(
-            archive,
-            "Varian senjata",
-            "workflow_variant",
-            list(WEAPON_VARIANTS),
-            "w01",
+        header = ttk.Frame(parent, style="App.TFrame")
+        header.pack(fill="x", pady=(8, 14))
+        ttk.Label(header, text="Weapon Mod", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(
+            header,
+            text="Buat project baru atau pilih project dari folder work.",
+            style="Subtitle.TLabel",
+        ).pack(anchor="w", pady=(2, 0))
+
+        actions = ttk.Frame(parent, style="App.TFrame")
+        actions.pack(fill="x", pady=(0, 12))
+        create_button = ttk.Button(
+            actions,
+            text="Buat project baru",
+            command=self._open_create_project_dialog,
+            style="Primary.TButton",
         )
-        self._path_row(archive, "ARC asli", "workflow_arc", "open", ARC_TYPES)
-        self._path_row(archive, "Folder proyek", "workflow_workdir", "directory")
-        self._action(
-            archive,
-            "Ekstrak ARC & cari MOD",
-            self._workflow_unpack_arc,
-            primary=True,
+        create_button.pack(side="left")
+        self.home_navigation_buttons.append(create_button)
+        self.project_load_button = ttk.Button(
+            actions,
+            text="Load project",
+            command=lambda: self._invoke(self._open_selected_project),
+            state="disabled",
         )
-        self._action(
-            archive,
-            "Buka / scan proyek yang sudah diekstrak",
-            self._workflow_scan_existing,
+        self.project_load_button.pack(side="left", padx=(8, 0))
+        self.home_navigation_buttons.append(self.project_load_button)
+        scan_button = ttk.Button(
+            actions,
+            text="Scan ulang",
+            command=self._refresh_project_list,
         )
-        model_list = self._section(archive_step, "Pilih file MOD yang akan diganti")
-        list_frame = ttk.Frame(model_list)
+        scan_button.pack(side="right")
+        self.home_navigation_buttons.append(scan_button)
+
+        project_section = self._section(parent, "Project")
+        self.project_count_label = tk.StringVar()
+        ttk.Label(project_section, textvariable=self.project_count_label).pack(
+            anchor="w", pady=(0, 6)
+        )
+        list_frame = ttk.Frame(project_section)
         list_frame.pack(fill="both", expand=True)
         scrollbar = ttk.Scrollbar(list_frame, orient="vertical")
-        self.workflow_mod_list = tk.Listbox(
+        self.project_listbox = tk.Listbox(
             list_frame,
-            height=7,
+            height=18,
             exportselection=False,
             yscrollcommand=scrollbar.set,
         )
-        self._style_listbox(self.workflow_mod_list)
-        self.workflow_mod_list.pack(side="left", fill="both", expand=True)
-        scrollbar.configure(command=self.workflow_mod_list.yview)
+        self._style_listbox(self.project_listbox)
+        self.project_listbox.pack(side="left", fill="both", expand=True)
+        scrollbar.configure(command=self.project_listbox.yview)
         scrollbar.pack(side="right", fill="y")
-        self.workflow_mod_list.bind("<<ListboxSelect>>", self._select_workflow_mod)
-        ttk.Label(
-            archive_step,
-            text="Pilih kode kategori weapon w00 sampai w14 sebelum mengekstrak. "
-                 "Untuk proyek baru gunakan folder kosong. Untuk memakai ulang hasil "
-                 "ekstrak, pilih ARC dan folder yang sama lalu klik Buka / scan proyek; "
-                 "tidak perlu impor model lagi jika source JSON sebelumnya masih ada.",
-            wraplength=700,
-        ).pack(anchor="w", pady=(5, 0))
+        self.project_listbox.bind(
+            "<<ListboxSelect>>",
+            self._project_selection_changed,
+        )
+        self._refresh_project_list()
 
-        model_step = self._scrollable_step(steps, "2. Model & rig")
+    def _refresh_project_list(self) -> None:
+        self.project_paths = list_work_projects(ROOT / "work")
+        if self.project_listbox is not None:
+            self.project_listbox.delete(0, "end")
+            for project in self.project_paths:
+                self.project_listbox.insert("end", project.name)
+        if self.project_count_label is not None:
+            count = len(self.project_paths)
+            self.project_count_label.set(
+                f"{count} project ditemukan di work/"
+                if count else "Belum ada project di folder work."
+            )
+        if hasattr(self, "project_load_button"):
+            self.project_load_button.configure(state="disabled")
+
+    def _project_selection_changed(self, _event=None) -> None:
+        if self.project_listbox is None:
+            return
+        self.project_load_button.configure(
+            state=(
+                "normal"
+                if self.project_listbox.curselection() and not self.busy
+                else "disabled"
+            )
+        )
+
+    def _open_create_project_dialog(self) -> None:
+        self._open_project_setup_dialog()
+
+    def _open_project_setup_dialog(
+        self,
+        project_name: str = "",
+        existing_project: Path | None = None,
+    ) -> None:
+        dialog = tk.Toplevel(self.root)
+        dialog.title("Load project" if existing_project else "Buat project baru")
+        dialog.geometry("720x300")
+        dialog.resizable(False, False)
+        dialog.transient(self.root)
+
+        content = ttk.Frame(dialog, padding=18)
+        content.pack(fill="both", expand=True)
+        heading = "Pilih data project" if existing_project else "Buat project baru"
+        ttk.Label(content, text=heading, font=("Segoe UI", 13, "bold")).pack(
+            anchor="w", pady=(0, 10)
+        )
+
+        type_var = tk.StringVar(value=next(iter(self.workflow_weapon_type_labels)))
+        arc_var = tk.StringVar()
+        name_var = tk.StringVar(value=project_name)
+        type_row = ttk.Frame(content)
+        type_row.pack(fill="x", pady=4)
+        ttk.Label(type_row, text="Tipe senjata", width=22).pack(side="left")
+        type_combo = ttk.Combobox(
+            type_row,
+            textvariable=type_var,
+            values=list(self.workflow_weapon_type_labels),
+            state="readonly",
+        )
+        type_combo.pack(side="left", fill="x", expand=True)
+
+        arc_row = ttk.Frame(content)
+        arc_row.pack(fill="x", pady=4)
+        ttk.Label(arc_row, text="Weapon ARC", width=22).pack(side="left")
+        self.workflow_arc_combobox = ttk.Combobox(
+            arc_row,
+            textvariable=arc_var,
+            state="readonly",
+        )
+        self.workflow_arc_combobox.pack(side="left", fill="x", expand=True)
+        name_row = ttk.Frame(content)
+        name_row.pack(fill="x", pady=4)
+        ttk.Label(name_row, text="Nama project", width=22).pack(side="left")
+        name_entry = ttk.Entry(name_row, textvariable=name_var)
+        name_entry.pack(side="left", fill="x", expand=True)
+        name_entry.configure(state="disabled" if existing_project else "normal")
+        ttk.Label(
+            content,
+            text=(
+                f"Folder project: {existing_project}"
+                if existing_project else "Project akan dibuat di work/<nama project>."
+            ),
+            style="Subtitle.TLabel",
+        ).pack(anchor="w", pady=(4, 8))
+
+        def update_weapon_type(_event=None) -> None:
+            self.workflow_weapon_type_var.set(type_var.get())
+            self._workflow_weapon_type_changed()
+            arc_var.set(self.workflow_arc_var.get())
+
+        type_combo.bind("<<ComboboxSelected>>", update_weapon_type)
+        update_weapon_type()
+
+        def submit() -> None:
+            try:
+                variant = self.workflow_weapon_type_labels.get(type_var.get())
+                source = self.workflow_arc_paths.get(arc_var.get())
+                if variant is None or source is None or not source.is_file():
+                    raise ValueError("Pilih tipe senjata dan weapon ARC yang valid.")
+                name = validate_project_name(name_var.get())
+                self.choice_vars["workflow_variant"].set(variant)
+                self.workflow_weapon_type_var.set(type_var.get())
+                self.workflow_arc_var.set(arc_var.get())
+                self.text_vars["workflow_project_name"].set(name)
+                self.path_vars["workflow_arc"].set(str(source))
+                work_dir = (
+                    existing_project.resolve()
+                    if existing_project is not None
+                    else (ROOT / "work" / name).resolve()
+                )
+                self.path_vars["workflow_workdir"].set(str(work_dir))
+                self.workflow_source_arc = source.resolve()
+                self.workflow_work_dir = work_dir
+                self.workflow_variant = variant
+                if existing_project is None:
+                    self._workflow_unpack_arc()
+                else:
+                    self._workflow_scan_existing()
+                    self._workflow_save_state()
+                    self._show_workflow()
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                messagebox.showerror(
+                    "Project tidak dapat dibuka",
+                    str(error),
+                    parent=dialog,
+                )
+                return
+            dialog.destroy()
+
+        buttons = ttk.Frame(content)
+        buttons.pack(fill="x", pady=(12, 0))
+        ttk.Button(buttons, text="Batal", command=dialog.destroy).pack(side="right")
+        ttk.Button(
+            buttons,
+            text="Load" if existing_project else "Buat project",
+            command=submit,
+            style="Primary.TButton",
+        ).pack(side="right", padx=(0, 8))
+        dialog.bind("<Return>", lambda _event: submit())
+        dialog.deiconify()
+        dialog.grab_set()
+        name_entry.focus_set()
+
+    def _open_selected_project(self) -> None:
+        if self.project_listbox is None:
+            raise ValueError("Daftar project belum siap.")
+        selection = self.project_listbox.curselection()
+        if not selection:
+            raise ValueError("Pilih project yang akan dibuka.")
+        project = self.project_paths[int(selection[0])]
+        state_path = project / "_weaponmod_workflow.json"
+        if not state_path.is_file():
+            self._open_project_setup_dialog(project.name, project)
+            return
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        if not isinstance(state, dict) or state.get("schema_version") != 1:
+            raise ValueError("File status project memiliki format yang tidak didukung.")
+        variant = state.get("variant")
+        source_text = state.get("source_arc")
+        if (
+            not isinstance(variant, str)
+            or variant not in self.workflow_weapon_catalog
+            or not isinstance(source_text, str)
+        ):
+            raise ValueError("Status project tidak menyimpan tipe senjata dan ARC.")
+        saved_source = Path(source_text)
+        if saved_source.suffix.lower() != ".arc" or not saved_source.stem.isdigit():
+            raise ValueError("ARC sumber di status project tidak valid.")
+        source = self.arc_directory / variant / saved_source.name
+        if not source.is_file():
+            raise FileNotFoundError(
+                f"ARC {saved_source.name} tidak ditemukan di setup lokal: "
+                f"{self.arc_directory / variant}"
+            )
+        self._workflow_select_project(project, variant, source)
+        self._workflow_scan_existing()
+        self._show_workflow()
+
+    def _workflow_select_project(
+        self,
+        project: Path,
+        variant: str,
+        source: Path,
+    ) -> None:
+        if variant not in self.workflow_weapon_catalog or not source.is_file():
+            raise ValueError("Folder project atau ARC sumber tidak valid.")
+        options = list_weapon_arc_options(
+            self.arc_directory,
+            variant,
+            self.workflow_weapon_catalog,
+        )
+        matching_label = next(
+            (label for label, path in options if path.resolve() == source.resolve()),
+            None,
+        )
+        if matching_label is None:
+            raise ValueError(
+                f"ARC {source.name} tidak ditemukan pada kategori {variant} di setup lokal."
+            )
+        self.workflow_arc_paths = dict(options)
+        self.workflow_arc_var.set(matching_label)
+        self.workflow_weapon_type_var.set(
+            f"{variant} - {self.workflow_weapon_catalog[variant]['weapon_type']}"
+        )
+        self.choice_vars["workflow_variant"].set(variant)
+        self.path_vars["workflow_arc"].set(str(source.resolve()))
+        self.path_vars["workflow_workdir"].set(str(project.resolve()))
+        self.path_vars["workflow_output_arc"].set("")
+        self.text_vars["workflow_project_name"].set(project.name)
+        self.workflow_source_arc = source.resolve()
+        self.workflow_work_dir = project.resolve()
+        self.workflow_variant = variant
+
+    def _show_workflow(self) -> None:
+        if self.workflow_work_dir is None:
+            raise ValueError("Project belum dipilih.")
+        self.workflow_project_subtitle.set(self.workflow_work_dir.name)
+        self.home_frame.pack_forget()
+        self.workflow_frame.pack(
+            fill="both",
+            expand=True,
+            pady=(0, 8),
+            before=self.footer,
+        )
+
+    def _show_home(self) -> None:
+        if self.busy:
+            messagebox.showwarning(
+                "Operasi sedang berjalan",
+                "Tunggu sampai proses selesai sebelum keluar dari project.",
+                parent=self.root,
+            )
+            return
+        self._workflow_stop_sound_preview()
+        self.workflow_frame.pack_forget()
+        self._refresh_project_list()
+        self.home_frame.pack(fill="both", expand=True, pady=(0, 8), before=self.footer)
+
+    def _build_workflow_tab(self, parent: ttk.Frame) -> None:
+        self.path_vars["workflow_bone_map"] = tk.StringVar()
+        self.path_vars["workflow_map_output"] = tk.StringVar()
+        header = ttk.Frame(parent, style="App.TFrame")
+        header.pack(fill="x", pady=(0, 8))
+        title_block = ttk.Frame(header, style="App.TFrame")
+        title_block.pack(side="left", fill="x", expand=True)
+        ttk.Label(title_block, text="Weapon Mod", style="Title.TLabel").pack(
+            anchor="w"
+        )
+        ttk.Label(
+            title_block,
+            textvariable=self.workflow_project_subtitle,
+            style="Subtitle.TLabel",
+        ).pack(anchor="w", pady=(2, 0))
+        ttk.Button(
+            header,
+            text="Keluar dari project",
+            command=self._show_home,
+        ).pack(side="right", anchor="n")
+
+        mod_section = self._section(parent, "File MOD yang diedit")
+        self.workflow_mod_combobox = ttk.Combobox(
+            mod_section,
+            textvariable=self.workflow_mod_var,
+            state="disabled",
+        )
+        self.workflow_mod_combobox.pack(fill="x")
+        self.workflow_mod_combobox.bind(
+            "<<ComboboxSelected>>",
+            self._select_workflow_mod,
+        )
+        inspect_actions = ttk.Frame(mod_section)
+        inspect_actions.pack(fill="x", pady=(8, 0))
+        structure_button = ttk.Button(
+            inspect_actions,
+            text="Lihat struktur mesh & bone",
+            command=lambda: self._invoke(self._workflow_inspect_structure),
+        )
+        structure_button.pack(side="left")
+        self.action_buttons.append(structure_button)
+        blender_inspect_button = ttk.Button(
+            inspect_actions,
+            text="Buka model asli di Blender",
+            command=lambda: self._invoke(self._workflow_open_original_blender),
+            style="Primary.TButton",
+        )
+        blender_inspect_button.pack(side="left", padx=(8, 0))
+        self.action_buttons.append(blender_inspect_button)
+
+        canvas = tk.Canvas(
+            parent,
+            background=self.palette["page"],
+            borderwidth=0,
+            highlightthickness=0,
+        )
+        scrollbar = ttk.Scrollbar(parent, orient="vertical", command=canvas.yview)
+        canvas.configure(yscrollcommand=scrollbar.set)
+        scrollbar.pack(side="right", fill="y")
+        canvas.pack(side="left", fill="both", expand=True)
+        content = ttk.Frame(canvas, padding=8, style="TFrame")
+        window = canvas.create_window((0, 0), window=content, anchor="nw")
+        self.scrollable_step_canvases[content] = canvas
+        content.bind(
+            "<Configure>",
+            lambda _event, target=canvas: target.configure(
+                scrollregion=target.bbox("all")
+            ),
+        )
+        canvas.bind(
+            "<Configure>",
+            lambda event, target=canvas, item=window: target.itemconfigure(
+                item,
+                width=event.width,
+            ),
+        )
+        model_step = self._workflow_group(content, "Modeling")
         source = self._section(model_step, "Impor model custom")
         self._path_row(
             source, "Model atau paket ZIP", "workflow_model", "open", SOURCE_MODEL_TYPES
@@ -583,13 +1369,56 @@ class WeaponModGUI:
             ["auto-root", "manual"],
             "auto-root",
         )
-        self._path_row(
-            rig, "File bone map", "workflow_bone_map", "open", JSON_TYPES
+        bone_mapping = self._section(rig, "Bone model sumber → bone asli MOD")
+        self.workflow_bone_mapping_status = tk.StringVar(
+            value="Impor model custom untuk menampilkan daftar bone."
         )
-        self._path_row(
-            rig, "Simpan map template", "workflow_map_output", "save", JSON_TYPES, ".json"
+        ttk.Label(
+            bone_mapping,
+            textvariable=self.workflow_bone_mapping_status,
+            wraplength=700,
+        ).pack(anchor="w", pady=(0, 5))
+        mapping_frame = ttk.Frame(bone_mapping)
+        mapping_frame.pack(fill="x")
+        mapping_canvas = tk.Canvas(
+            mapping_frame,
+            height=190,
+            borderwidth=0,
+            highlightthickness=0,
         )
-        self._action(rig, "Buat template bone map", self._workflow_make_map)
+        mapping_scrollbar = ttk.Scrollbar(
+            mapping_frame,
+            orient="vertical",
+            command=mapping_canvas.yview,
+        )
+        mapping_canvas.configure(yscrollcommand=mapping_scrollbar.set)
+        mapping_canvas.pack(side="left", fill="both", expand=True)
+        mapping_scrollbar.pack(side="right", fill="y")
+        self.workflow_bone_mapping_container = ttk.Frame(mapping_canvas)
+        mapping_canvas.create_window(
+            (0, 0),
+            window=self.workflow_bone_mapping_container,
+            anchor="nw",
+            tags="bone_mapping_rows",
+        )
+        self.workflow_bone_mapping_container.bind(
+            "<Configure>",
+            lambda _event: mapping_canvas.configure(
+                scrollregion=mapping_canvas.bbox("all")
+            ),
+        )
+        mapping_canvas.bind(
+            "<Configure>",
+            lambda event: mapping_canvas.itemconfigure(
+                "bone_mapping_rows",
+                width=event.width,
+            ),
+        )
+        self._action(
+            bone_mapping,
+            "Simpan pilihan mapping bone",
+            self._workflow_save_bone_mapping,
+        )
         self._choice_row(
             rig,
             "Mode skala",
@@ -631,7 +1460,7 @@ class WeaponModGUI:
             "G/R/S sebelum ekspor posisi.",
         )
 
-        texture_step = self._scrollable_step(steps, "3. Tekstur")
+        texture_step = self._workflow_group(content, "Tekstur")
         texture_target = self._section(
             texture_step, "Pilih TEX pada folder weapon yang dipilih"
         )
@@ -803,7 +1632,94 @@ class WeaponModGUI:
             "adalah batas sisi terpanjang dan rasio aspek tetap dijaga.",
         )
 
-        build_step = self._scrollable_step(steps, "4. MOD & ekspor ARC")
+        sound_step = self._workflow_group(content, "Suara")
+        sound_section = self._section(
+            sound_step,
+            "Slot suara pada weapon SND ARC",
+        )
+        self.workflow_sound_status = tk.StringVar(
+            value="Buka project untuk memindai SND ARC."
+        )
+        ttk.Label(
+            sound_section,
+            textvariable=self.workflow_sound_status,
+            wraplength=700,
+        ).pack(anchor="w", pady=(0, 4))
+        self.workflow_selected_sound_label = tk.StringVar(value="Belum memilih slot suara.")
+        ttk.Label(
+            sound_section,
+            textvariable=self.workflow_selected_sound_label,
+            wraplength=700,
+        ).pack(anchor="w", pady=(0, 4))
+        sound_frame = ttk.Frame(sound_section)
+        sound_frame.pack(fill="both", expand=True)
+        sound_scroll = ttk.Scrollbar(sound_frame, orient="vertical")
+        self.workflow_sound_list = tk.Listbox(
+            sound_frame,
+            height=6,
+            exportselection=False,
+            yscrollcommand=sound_scroll.set,
+        )
+        self._style_listbox(self.workflow_sound_list)
+        self.workflow_sound_list.pack(side="left", fill="both", expand=True)
+        sound_scroll.configure(command=self.workflow_sound_list.yview)
+        sound_scroll.pack(side="right", fill="y")
+        self.workflow_sound_list.bind(
+            "<<ListboxSelect>>",
+            self._select_workflow_sound,
+        )
+        self._path_row(
+            sound_section,
+            "Suara pengganti",
+            "workflow_sound_input",
+            "open",
+            AUDIO_TYPES,
+        )
+        sound_actions = ttk.Frame(sound_section)
+        sound_actions.pack(fill="x", pady=(4, 0))
+        for label, callback in (
+            ("Putar suara asli", self._workflow_play_original_sound),
+            ("Putar pengganti", self._workflow_play_replacement_sound),
+            ("Stop", self._workflow_stop_sound_preview),
+            ("Antrekan penggantian", self._workflow_queue_sound_override),
+        ):
+            button = ttk.Button(
+                sound_actions,
+                text=label,
+                command=lambda operation=callback: self._invoke(operation),
+            )
+            button.pack(side="left", padx=(0, 6))
+            self.action_buttons.append(button)
+        sound_queue = self._section(sound_step, "Suara yang akan diganti saat ekspor")
+        sound_queue_frame = ttk.Frame(sound_queue)
+        sound_queue_frame.pack(fill="both", expand=True)
+        sound_queue_scroll = ttk.Scrollbar(sound_queue_frame, orient="vertical")
+        self.workflow_sound_override_list = tk.Listbox(
+            sound_queue_frame,
+            height=4,
+            exportselection=False,
+            yscrollcommand=sound_queue_scroll.set,
+        )
+        self._style_listbox(self.workflow_sound_override_list)
+        self.workflow_sound_override_list.pack(side="left", fill="both", expand=True)
+        sound_queue_scroll.configure(command=self.workflow_sound_override_list.yview)
+        sound_queue_scroll.pack(side="right", fill="y")
+        self._action(
+            sound_queue,
+            "Hapus penggantian terpilih dari antrean",
+            self._workflow_remove_sound_override,
+        )
+        self._help_section(
+            sound_step,
+            "Slot dibaca dari arc/<kategori>/snd/<ID>.arc. Pilih slot dan file WAV, MP3, "
+            "atau OGG, lalu antrekan penggantian. File otomatis dikonversi ke WAV PCM "
+            "mono 48 kHz di generated/sound_input dan dipakai saat ekspor. Preview "
+            "suara asli maupun pengganti diputar sebagai WAV sementara. MP3/OGG dan "
+            "WAV selain PCM 8/16-bit memerlukan ffmpeg di PATH. WAV PCM itu kemudian "
+            "dikodekan ke format SND ARC; suara asli tidak diubah.",
+        )
+
+        build_step = self._workflow_group(content, "Build & ekspor")
         build = self._section(build_step, "Bangun atau nonaktifkan MOD terpilih")
         self._path_row(
             build, "Simpan MOD custom", "workflow_built_mod", "save", MOD_TYPES, ".mod"
@@ -834,12 +1750,15 @@ class WeaponModGUI:
             self._workflow_remove_built_mod,
         )
         export = self._section(build_step, "Kemas ARC baru dengan MOD pengganti")
-        self._path_row(
-            export, "Simpan ARC baru", "workflow_output_arc", "save", ARC_TYPES, ".arc"
-        )
+        ttk.Label(
+            export,
+            text="ARC memakai nama ID aslinya; ZIP dibuat di finish/<nama proyek>.zip "
+                 "dengan struktur romfs/nativeNX/arc/weapon/<tipe>/<ID>.arc.",
+            wraplength=700,
+        ).pack(anchor="w")
         self._action(
             export,
-            "Ekspor ARC baru",
+            "Ekspor ARC + ZIP",
             self._workflow_pack_arc,
             primary=True,
         )
@@ -853,6 +1772,85 @@ class WeaponModGUI:
             "folder weapon yang sama, tool otomatis menggabungkan tekstur menjadi satu "
             "atlas, memetakan ulang UV, dan mengecilkan atlas bila sisinya melebihi 2480 px.",
         )
+        log_section = self._section(content, "Aktivitas")
+        self.log = scrolledtext.ScrolledText(
+            log_section,
+            height=6,
+            state="disabled",
+            wrap="word",
+            font=("Consolas", 9),
+            background="#FFFFFF",
+            foreground="#233044",
+            insertbackground="#233044",
+            selectbackground="#2D67B2",
+            selectforeground="#FFFFFF",
+            relief="flat",
+            borderwidth=0,
+            highlightthickness=1,
+            highlightbackground="#D9E2EF",
+            highlightcolor="#2D67B2",
+        )
+        self.log.pack(fill="x", expand=False)
+
+    def _workflow_weapon_type_changed(self, _event=None) -> None:
+        variant = self.workflow_weapon_type_labels.get(
+            self.workflow_weapon_type_var.get()
+        )
+        self.choice_vars["workflow_variant"].set(variant or "")
+        options = (
+            list_weapon_arc_options(
+                self.arc_directory,
+                variant,
+                self.workflow_weapon_catalog,
+            )
+            if variant is not None else []
+        )
+        self.workflow_arc_paths = dict(options)
+        if self.workflow_arc_combobox is not None:
+            labels = list(self.workflow_arc_paths)
+            self.workflow_arc_combobox.configure(
+                values=labels,
+                state="readonly" if labels else "disabled",
+            )
+            self.workflow_arc_var.set(labels[0] if labels else "")
+        selected_path = (
+            self.workflow_arc_paths.get(self.workflow_arc_var.get())
+            if self.workflow_arc_var.get() else None
+        )
+        self.path_vars["workflow_arc"].set(
+            str(selected_path) if selected_path is not None else ""
+        )
+        self.path_vars["workflow_output_arc"].set("")
+
+    def _workflow_arc_changed(self, _event=None) -> None:
+        selected_path = self.workflow_arc_paths.get(self.workflow_arc_var.get())
+        self.path_vars["workflow_arc"].set(
+            str(selected_path) if selected_path is not None else ""
+        )
+        if selected_path is not None and self.workflow_work_dir is not None:
+            output = self.workflow_work_dir / "generated" / f"{selected_path.stem}.arc"
+            self.path_vars["workflow_output_arc"].set(str(output))
+
+    def _workflow_selected_variant(self) -> str:
+        variant = self.choice_vars["workflow_variant"].get()
+        if variant not in self.workflow_weapon_catalog:
+            raise ValueError("Pilih tipe senjata terlebih dahulu.")
+        return variant
+
+    def _workflow_selected_arc(self) -> Path:
+        source = self.workflow_arc_paths.get(self.workflow_arc_var.get())
+        if source is None or not source.is_file():
+            raise ValueError("Pilih ARC dari daftar untuk tipe senjata tersebut.")
+        self.path_vars["workflow_arc"].set(str(source))
+        return source
+
+    def _workflow_project_directory(self) -> Path:
+        project_name = validate_project_name(
+            self._required_text("workflow_project_name", "nama proyek")
+        )
+        work_dir = (ROOT / "work" / project_name).resolve()
+        self.path_vars["workflow_workdir"].set(str(work_dir))
+        return work_dir
 
     def _build_arc_tab(self, notebook: ttk.Notebook) -> None:
         tab = ttk.Frame(notebook, padding=8)
@@ -1175,6 +2173,8 @@ class WeaponModGUI:
         self.status.set(f"Menjalankan: {label}...")
         for button in self.action_buttons:
             button.configure(state="disabled")
+        for button in self.home_navigation_buttons:
+            button.configure(state="disabled")
         self.root.after(100, self._poll_process, label)
 
     def _poll_process(self, label: str) -> None:
@@ -1209,6 +2209,9 @@ class WeaponModGUI:
         self.busy = False
         for button in self.action_buttons:
             button.configure(state="normal")
+        for button in self.home_navigation_buttons:
+            button.configure(state="normal")
+        self._project_selection_changed()
         if return_code == 0:
             self.status.set(f"Selesai: {label}.")
             callback = self.process_success_callback
@@ -1245,6 +2248,7 @@ class WeaponModGUI:
                 parent=self.root,
             )
             return
+        self._workflow_stop_sound_preview()
         self.root.destroy()
 
     def _invoke(self, operation) -> None:
@@ -1254,21 +2258,16 @@ class WeaponModGUI:
             messagebox.showerror("Operasi tidak dapat dilanjutkan", str(error), parent=self.root)
 
     def _workflow_unpack_arc(self) -> None:
-        variant = self.choice_vars["workflow_variant"].get()
-        if variant not in WEAPON_VARIANTS:
-            raise ValueError("Pilih kode kategori weapon dari w00 sampai w14.")
-        source = Path(self._required_path("workflow_arc", "file ARC"))
-        work_dir = Path(self._required_path("workflow_workdir", "folder proyek"))
-        if not source.is_file():
-            raise ValueError(f"File ARC tidak ditemukan: {source}")
+        variant = self._workflow_selected_variant()
+        source = self._workflow_selected_arc()
+        work_dir = self._workflow_project_directory()
         if work_dir.exists():
             if not work_dir.is_dir():
                 raise ValueError(f"Folder proyek bukan direktori: {work_dir}")
             if next(work_dir.iterdir(), None) is not None:
                 raise ValueError(
-                    "Folder proyek sudah berisi file. Untuk melanjutkan proyek ini, "
-                    "gunakan 'Buka / scan proyek yang sudah diekstrak'; ekstrak ulang "
-                    "hanya ke folder baru atau kosong."
+                    "Folder project sudah berisi file. Gunakan 'Buka / scan project "
+                    "yang sudah ada' untuk melanjutkan."
                 )
         self.workflow_source_arc = source.resolve()
         self.workflow_work_dir = work_dir.resolve()
@@ -1277,6 +2276,11 @@ class WeaponModGUI:
         self.workflow_mod_entries = []
         self.workflow_texture_entries = []
         self.workflow_texture_overrides = []
+        self.workflow_sound_archive_path = None
+        self.workflow_sound_output_path = None
+        self.workflow_sound_slots = []
+        self.workflow_sound_overrides = {}
+        self.workflow_selected_sound = None
         self.workflow_mrl_entries = []
         self.workflow_mrl_overrides = []
         self.workflow_selected_texture = None
@@ -1285,8 +2289,11 @@ class WeaponModGUI:
         self.workflow_built_output = None
         self.workflow_built_mods = {}
         self._workflow_refresh_built_mod_list()
-        if self.workflow_mod_list is not None:
-            self.workflow_mod_list.delete(0, "end")
+        self.workflow_selected_entry = None
+        self.workflow_mod_options = {}
+        self.workflow_mod_var.set("")
+        if self.workflow_mod_combobox is not None:
+            self.workflow_mod_combobox.configure(values=(), state="disabled")
         if self.workflow_selected_label is not None:
             self.workflow_selected_label.set("Belum memilih MOD.")
         if self.workflow_texture_list is not None:
@@ -1295,26 +2302,38 @@ class WeaponModGUI:
             self.workflow_selected_texture_label.set("Belum memilih TEX.")
         if self.workflow_texture_override_list is not None:
             self.workflow_texture_override_list.delete(0, "end")
+        if self.workflow_sound_list is not None:
+            self.workflow_sound_list.delete(0, "end")
+        if self.workflow_sound_override_list is not None:
+            self.workflow_sound_override_list.delete(0, "end")
         if self.workflow_mrl_override_list is not None:
             self.workflow_mrl_override_list.delete(0, "end")
+        if self.workflow_sound_status is not None:
+            self.workflow_sound_status.set("Memindai sound ARC...")
+        if self.workflow_selected_sound_label is not None:
+            self.workflow_selected_sound_label.set("Belum memilih slot suara.")
+        self.path_vars["workflow_sound_input"].set("")
         self._submit(
-            "Ekstrak ARC dan cari MOD",
+            "Buat project dan ekstrak ARC",
             "arc-unpack",
             str(source),
             str(work_dir),
-            on_success=self._scan_workflow_mods,
+            on_success=self._workflow_project_created,
         )
 
+    def _workflow_project_created(self) -> None:
+        self._scan_workflow_mods()
+        self._workflow_scan_sound_archive()
+        self._workflow_save_state()
+        self._refresh_project_list()
+        self._show_workflow()
+
     def _workflow_scan_existing(self) -> None:
-        variant = self.choice_vars["workflow_variant"].get()
-        if variant not in WEAPON_VARIANTS:
-            raise ValueError("Pilih kode kategori weapon dari w00 sampai w14.")
-        source = Path(self._required_path("workflow_arc", "file ARC"))
-        work_dir = Path(self._required_path("workflow_workdir", "folder proyek"))
-        if not source.is_file():
-            raise ValueError(f"File ARC tidak ditemukan: {source}")
+        variant = self._workflow_selected_variant()
+        source = self._workflow_selected_arc()
+        work_dir = self._workflow_project_directory()
         if not work_dir.is_dir() or not (work_dir / "_weaponmod_manifest.json").is_file():
-            raise ValueError("Folder proyek tidak memiliki manifest ARC hasil ekstraksi.")
+            raise ValueError("Folder project tidak memiliki manifest ARC hasil ekstraksi.")
         self.workflow_source_arc = source.resolve()
         self.workflow_work_dir = work_dir.resolve()
         self.workflow_variant = variant
@@ -1324,21 +2343,35 @@ class WeaponModGUI:
         self.workflow_built_output = None
         self.workflow_built_mods = {}
         self.workflow_texture_overrides = []
+        self.workflow_sound_overrides = {}
+        self.workflow_sound_output_path = None
         self.workflow_mrl_overrides = []
         self._workflow_refresh_built_mod_list()
-        if self.workflow_mod_list is not None:
-            self.workflow_mod_list.delete(0, "end")
+        self.workflow_mod_options = {}
+        self.workflow_mod_var.set("")
+        if self.workflow_mod_combobox is not None:
+            self.workflow_mod_combobox.configure(values=(), state="disabled")
         if self.workflow_texture_list is not None:
             self.workflow_texture_list.delete(0, "end")
         if self.workflow_texture_override_list is not None:
             self.workflow_texture_override_list.delete(0, "end")
+        if self.workflow_sound_list is not None:
+            self.workflow_sound_list.delete(0, "end")
+        if self.workflow_sound_override_list is not None:
+            self.workflow_sound_override_list.delete(0, "end")
         if self.workflow_mrl_override_list is not None:
             self.workflow_mrl_override_list.delete(0, "end")
         if self.workflow_selected_label is not None:
             self.workflow_selected_label.set("Belum memilih MOD.")
         if self.workflow_selected_texture_label is not None:
             self.workflow_selected_texture_label.set("Belum memilih TEX.")
+        if self.workflow_sound_status is not None:
+            self.workflow_sound_status.set("Memindai sound ARC...")
+        if self.workflow_selected_sound_label is not None:
+            self.workflow_selected_sound_label.set("Belum memilih slot suara.")
+        self.path_vars["workflow_sound_input"].set("")
         self._scan_workflow_mods()
+        self._workflow_scan_sound_archive()
         self._workflow_load_state()
 
     def _scan_workflow_mods(self) -> None:
@@ -1399,11 +2432,18 @@ class WeaponModGUI:
             else:
                 self.workflow_mrl_entries.append(target)
 
-        if self.workflow_mod_list is None:
+        if self.workflow_mod_combobox is None:
             raise ValueError("Daftar MOD proyek belum siap.")
-        self.workflow_mod_list.delete(0, "end")
+        self.workflow_mod_options = {}
         for entry in self.workflow_mod_entries:
-            self.workflow_mod_list.insert("end", entry["file"])
+            self.workflow_mod_options[self._workflow_mod_label(entry)] = entry
+        labels = list(self.workflow_mod_options)
+        self.workflow_mod_combobox.configure(
+            values=labels,
+            state="readonly" if labels else "disabled",
+        )
+        self.workflow_mod_var.set("")
+        self.workflow_selected_entry = None
         if not self.workflow_mod_entries:
             self.status.set(f"Tidak ada file MOD untuk varian {self.workflow_variant}.")
             messagebox.showwarning(
@@ -1416,6 +2456,222 @@ class WeaponModGUI:
                 f"Ditemukan {len(self.workflow_mod_entries)} file MOD untuk "
                 f"{self.workflow_variant}; pilih file yang akan diganti."
             )
+
+    def _workflow_scan_sound_archive(self) -> None:
+        self._workflow_stop_sound_preview()
+        self.workflow_sound_slots = []
+        self.workflow_sound_overrides = {}
+        self.workflow_selected_sound = None
+        self.workflow_sound_output_path = None
+        if self.workflow_source_arc is None or self.workflow_variant is None:
+            raise ValueError("Informasi ARC untuk memindai suara tidak tersedia.")
+
+        source = (
+            self.arc_directory
+            / self.workflow_variant
+            / "snd"
+            / f"{self.workflow_source_arc.stem}.arc"
+        )
+        self.workflow_sound_archive_path = source.resolve()
+        self.path_vars["workflow_sound_input"].set("")
+        if self.workflow_sound_list is not None:
+            self.workflow_sound_list.delete(0, "end")
+        if self.workflow_sound_override_list is not None:
+            self.workflow_sound_override_list.delete(0, "end")
+        if self.workflow_selected_sound_label is not None:
+            self.workflow_selected_sound_label.set("Belum memilih slot suara.")
+
+        if not source.is_file():
+            if self.workflow_sound_status is not None:
+                self.workflow_sound_status.set(f"Sound ARC tidak ditemukan: {source}")
+            self._append_log(f"Sound ARC tidak ditemukan untuk weapon ini: {source}")
+            return
+
+        try:
+            _, entries = voice.load_arc(str(source))
+        except (SystemExit, struct.error, zlib.error, OSError) as error:
+            raise ValueError(f"Sound ARC tidak valid: {source}") from error
+
+        seen_slots: set[str] = set()
+        for name, extension, payload in entries:
+            if extension != voice.WAV_EXT:
+                continue
+            slot = voice.slot_of(name)
+            if slot in seen_slots:
+                raise ValueError(f"Nama slot suara duplikat di {source}: {slot}")
+            seen_slots.add(slot)
+            try:
+                duration = len(voice.decode(payload)) / voice.RATE
+            except (IndexError, ValueError, struct.error, zlib.error) as error:
+                raise ValueError(f"Data suara rusak di {source}: {name}") from error
+            self.workflow_sound_slots.append({
+                "entry_name": name,
+                "slot": slot,
+                "payload": payload,
+                "duration": duration,
+            })
+
+        if self.workflow_sound_status is not None:
+            self.workflow_sound_status.set(
+                f"{source} — {len(self.workflow_sound_slots)} slot suara"
+            )
+        self._workflow_refresh_sound_list()
+
+    def _workflow_refresh_sound_list(self) -> None:
+        if self.workflow_sound_list is None:
+            return
+        self.workflow_sound_list.delete(0, "end")
+        for item in self.workflow_sound_slots:
+            self.workflow_sound_list.insert(
+                "end",
+                f"{item['slot']}  |  {float(item['duration']):.3f} dtk",
+            )
+
+    def _workflow_refresh_sound_override_list(self) -> None:
+        if self.workflow_sound_override_list is None:
+            return
+        self.workflow_sound_override_list.delete(0, "end")
+        for item in self.workflow_sound_overrides.values():
+            self.workflow_sound_override_list.insert(
+                "end",
+                f"{item['entry_name']} <= "
+                f"{Path(item['source_file']).name} (WAV)",
+            )
+
+    def _select_workflow_sound(self, _event=None) -> None:
+        if self.workflow_sound_list is None:
+            return
+        selection = self.workflow_sound_list.curselection()
+        if not selection:
+            return
+        self._workflow_stop_sound_preview()
+        item = self.workflow_sound_slots[int(selection[0])]
+        entry_name = str(item["entry_name"])
+        self.workflow_selected_sound = entry_name
+        if self.workflow_selected_sound_label is not None:
+            self.workflow_selected_sound_label.set(
+                f"{item['slot']} — {float(item['duration']):.3f} detik"
+            )
+        queued = self.workflow_sound_overrides.get(entry_name)
+        queued_source = (
+            Path(queued["source_file"])
+            if queued is not None
+            else None
+        )
+        queued_audio = queued["audio_file"] if queued is not None else ""
+        if queued_source is not None and queued_source.is_file():
+            queued_audio = str(queued_source)
+        self.path_vars["workflow_sound_input"].set(queued_audio)
+
+    def _workflow_selected_sound_clip(self) -> WorkflowSoundSlot:
+        if self.workflow_selected_sound is None:
+            raise ValueError("Pilih slot suara terlebih dahulu.")
+        for item in self.workflow_sound_slots:
+            if item["entry_name"] == self.workflow_selected_sound:
+                return item
+        raise ValueError("Slot suara terpilih tidak tersedia.")
+
+    def _workflow_read_sound_replacement(self) -> np.ndarray:
+        source = Path(
+            self._required_path("workflow_sound_input", "file audio pengganti")
+        )
+        return read_replacement_audio(source)
+
+    def _workflow_converted_sound_path(self, entry_name: str) -> Path:
+        if self.workflow_work_dir is None:
+            raise ValueError("Folder project untuk menyimpan WAV hasil konversi tidak tersedia.")
+        name_hash = hashlib.sha256(entry_name.encode("utf-8")).hexdigest()
+        return (
+            self.workflow_work_dir
+            / "generated"
+            / "sound_input"
+            / f"{name_hash}.wav"
+        )
+
+    def _workflow_start_sound_preview(self, samples: np.ndarray, label: str) -> None:
+        self._workflow_stop_sound_preview()
+        try:
+            import winsound
+        except ImportError as error:
+            raise ValueError("Preview suara GUI hanya tersedia di Windows.") from error
+
+        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as temporary:
+            preview_path = Path(temporary.name)
+        try:
+            voice.save_wav(str(preview_path), samples)
+            winsound.PlaySound(
+                str(preview_path),
+                winsound.SND_FILENAME | winsound.SND_ASYNC,
+            )
+        except (OSError, RuntimeError) as error:
+            try:
+                preview_path.unlink()
+            except OSError as cleanup_error:
+                self._append_log(f"Gagal menghapus WAV preview: {cleanup_error}")
+            raise ValueError(f"Tidak dapat memutar preview suara: {error}") from error
+        self.workflow_sound_preview_path = preview_path
+        self.status.set(f"Memutar {label}.")
+
+    def _workflow_stop_sound_preview(self) -> None:
+        preview_path = self.workflow_sound_preview_path
+        if preview_path is None:
+            return
+        try:
+            import winsound
+        except ImportError:
+            winsound = None
+        if winsound is not None:
+            try:
+                winsound.PlaySound(None, 0)
+            except RuntimeError as error:
+                self._append_log(f"Gagal menghentikan preview suara: {error}")
+        try:
+            preview_path.unlink(missing_ok=True)
+        except OSError as error:
+            self._append_log(f"Gagal menghapus WAV preview: {error}")
+        self.workflow_sound_preview_path = None
+
+    def _workflow_play_original_sound(self) -> None:
+        item = self._workflow_selected_sound_clip()
+        samples = voice.decode(bytes(item["payload"]))
+        self._workflow_start_sound_preview(samples, str(item["slot"]))
+
+    def _workflow_play_replacement_sound(self) -> None:
+        item = self._workflow_selected_sound_clip()
+        samples = voice.loudness(self._workflow_read_sound_replacement())
+        self._workflow_start_sound_preview(samples, f"pengganti {item['slot']}")
+
+    def _workflow_queue_sound_override(self) -> None:
+        item = self._workflow_selected_sound_clip()
+        source = Path(
+            self._required_path("workflow_sound_input", "file audio pengganti")
+        )
+        samples = read_replacement_audio(source)
+        entry_name = str(item["entry_name"])
+        converted_audio = convert_audio_to_wav(
+            samples,
+            self._workflow_converted_sound_path(entry_name),
+        )
+        self.workflow_sound_overrides[entry_name] = {
+            "entry_name": entry_name,
+            "slot": str(item["slot"]),
+            "audio_file": str(converted_audio),
+            "source_file": str(source.resolve()),
+        }
+        self._workflow_refresh_sound_override_list()
+        self._workflow_save_state()
+
+    def _workflow_remove_sound_override(self) -> None:
+        if self.workflow_sound_override_list is None:
+            return
+        selection = self.workflow_sound_override_list.curselection()
+        if not selection:
+            raise ValueError("Pilih penggantian suara yang akan dikeluarkan.")
+        entry_names = list(self.workflow_sound_overrides)
+        entry_name = entry_names[int(selection[0])]
+        del self.workflow_sound_overrides[entry_name]
+        self._workflow_refresh_sound_override_list()
+        self._workflow_save_state()
 
     def _workflow_save_state(self) -> None:
         if (
@@ -1443,6 +2699,7 @@ class WeaponModGUI:
             } if self.workflow_built_template and self.workflow_built_output else None,
             "built_mods": list(self.workflow_built_mods.values()),
             "texture_overrides": self.workflow_texture_overrides,
+            "sound_overrides": list(self.workflow_sound_overrides.values()),
             "mrl_overrides": self.workflow_mrl_overrides,
         }
         state_path = self.workflow_work_dir / "_weaponmod_workflow.json"
@@ -1465,8 +2722,9 @@ class WeaponModGUI:
         state = json.loads(state_path.read_text(encoding="utf-8"))
         if not isinstance(state, dict) or state.get("schema_version") != 1:
             raise ValueError("File status workflow memiliki format yang tidak didukung.")
+        saved_source = Path(str(state.get("source_arc", "")))
         if (
-            Path(str(state.get("source_arc", ""))).resolve() != self.workflow_source_arc
+            saved_source.name != self.workflow_source_arc.name
             or state.get("variant") != self.workflow_variant
         ):
             messagebox.showwarning(
@@ -1546,8 +2804,10 @@ class WeaponModGUI:
                 ),
                 None,
             )
-            if selected_index is not None and self.workflow_mod_list is not None:
-                self.workflow_mod_list.selection_set(selected_index)
+            if selected_index is not None and self.workflow_mod_combobox is not None:
+                self.workflow_mod_var.set(
+                    self._workflow_mod_label(self.workflow_mod_entries[selected_index])
+                )
                 self.workflow_loading_state = True
                 try:
                     self._select_workflow_mod()
@@ -1601,6 +2861,44 @@ class WeaponModGUI:
             })
         self._workflow_refresh_mrl_override_list()
 
+        sound_slots_by_name = {
+            str(item["entry_name"]): item for item in self.workflow_sound_slots
+        }
+        saved_sound_overrides = state.get("sound_overrides", [])
+        if not isinstance(saved_sound_overrides, list):
+            raise ValueError("Daftar penggantian suara di status workflow tidak valid.")
+        for item in saved_sound_overrides:
+            if not isinstance(item, dict):
+                continue
+            entry_name = item.get("entry_name")
+            audio_file = item.get("audio_file")
+            if not isinstance(entry_name, str) or not isinstance(audio_file, str):
+                continue
+            slot = sound_slots_by_name.get(entry_name)
+            source_audio = Path(audio_file)
+            if (
+                slot is None
+                or source_audio.suffix.lower() not in {".wav", ".mp3", ".ogg"}
+                or not source_audio.is_file()
+            ):
+                continue
+            source_file = item.get("source_file")
+            if not isinstance(source_file, str):
+                source_file = audio_file
+            converted_audio = self._workflow_converted_sound_path(entry_name)
+            if source_audio.resolve() != converted_audio.resolve():
+                converted_audio = convert_audio_to_wav(
+                    read_replacement_audio(source_audio),
+                    converted_audio,
+                )
+            self.workflow_sound_overrides[entry_name] = {
+                "entry_name": entry_name,
+                "slot": str(slot["slot"]),
+                "audio_file": str(converted_audio),
+                "source_file": source_file,
+            }
+        self._workflow_refresh_sound_override_list()
+
         self._workflow_refresh_built_mod_list()
         self._workflow_sync_selected_build()
         self._workflow_save_state()
@@ -1632,13 +2930,16 @@ class WeaponModGUI:
             raise ValueError(f"File manifest tidak ditemukan: {absolute}")
         return absolute, relative
 
+    @staticmethod
+    def _workflow_mod_label(entry: dict[str, str]) -> str:
+        return f"{entry['file']}  |  {entry['archive_path']}"
+
     def _select_workflow_mod(self, _event=None) -> None:
-        if self.workflow_mod_list is None or self.workflow_work_dir is None:
+        if self.workflow_mod_combobox is None or self.workflow_work_dir is None:
             return
-        selection = self.workflow_mod_list.curselection()
-        if not selection:
+        entry = self.workflow_mod_options.get(self.workflow_mod_var.get())
+        if entry is None:
             return
-        entry = self.workflow_mod_entries[int(selection[0])]
         changed_selection = (
             self.workflow_selected_entry is None
             or self.workflow_selected_entry["archive_path"] != entry["archive_path"]
@@ -1668,6 +2969,7 @@ class WeaponModGUI:
         self.path_vars["workflow_map_output"].set(
             str(generated / f"{stem}_bone_map.json")
         )
+        self._workflow_refresh_bone_mapping()
         self.path_vars["workflow_retarget_json"].set(
             str(generated / f"{stem}_retargeted.json")
         )
@@ -1686,11 +2988,13 @@ class WeaponModGUI:
             self.path_vars["workflow_transparency_mrl_output"].set(
                 str(generated / f"{Path(matching_mrl['file']).stem}_transparent.mrl")
             )
-        if self.workflow_source_arc is not None:
+        if self.workflow_source_arc is not None and self.workflow_work_dir is not None:
             self.path_vars["workflow_output_arc"].set(
-                str(self.workflow_source_arc.with_name(
-                    f"{self.workflow_source_arc.stem}_custom.arc"
-                ))
+                str(
+                    self.workflow_work_dir
+                    / "generated"
+                    / f"{self.workflow_source_arc.stem}.arc"
+                )
             )
         self._workflow_save_state()
 
@@ -1743,15 +3047,13 @@ class WeaponModGUI:
         entry = self.workflow_selected_entry
         if entry is None or self.workflow_work_dir is None:
             raise ValueError("Ekstrak ARC, lalu pilih file MOD yang akan diganti.")
-        if self.choice_vars["workflow_variant"].get() != self.workflow_variant:
+        if self._workflow_selected_variant() != self.workflow_variant:
             raise ValueError("Varian berubah; ekstrak dan scan ARC kembali.")
         if (
-            Path(self._required_path("workflow_arc", "file ARC")).resolve()
-            != self.workflow_source_arc
-            or Path(self._required_path("workflow_workdir", "folder proyek")).resolve()
-            != self.workflow_work_dir
+            self._workflow_selected_arc().resolve() != self.workflow_source_arc
+            or self._workflow_project_directory() != self.workflow_work_dir
         ):
-            raise ValueError("ARC atau folder proyek berubah; ekstrak dan scan kembali.")
+            raise ValueError("ARC atau nama project berubah; ekstrak dan scan kembali.")
         if self.workflow_variant not in entry["archive_path"].split("/"):
             raise ValueError("MOD terpilih tidak cocok dengan varian; scan ARC kembali.")
         template = Path(entry["full_path"])
@@ -1908,9 +3210,472 @@ class WeaponModGUI:
         self.workflow_saved_aura_meshes = self._workflow_selected_aura_meshes()
         self.workflow_saved_aura_offsets = self._workflow_current_aura_offsets()
 
+    @staticmethod
+    def _target_bone_label(index: int, bone: dict[str, object]) -> str:
+        parent = bone.get("parent")
+        parent_label = "root" if parent is None else str(parent)
+        return f"Bone {index} (ID {bone.get('id', index)}, parent {parent_label})"
+
+    def _workflow_refresh_bone_mapping(self) -> None:
+        container = self.workflow_bone_mapping_container
+        status = self.workflow_bone_mapping_status
+        if container is None or status is None:
+            return
+        for child in container.winfo_children():
+            child.destroy()
+        self.workflow_bone_mapping_vars.clear()
+        self.workflow_bone_mapping_source = []
+        self.workflow_target_bone_indices = {}
+
+        source_text = self.path_vars["workflow_source_json"].get().strip()
+        source_path = Path(source_text) if source_text else None
+        if (
+            source_path is None
+            or not source_path.is_file()
+            or self.workflow_selected_entry is None
+        ):
+            status.set("Impor model custom untuk menampilkan daftar bone.")
+            return
+
+        try:
+            template = self._workflow_require_template()
+            self._workflow_validate_json_template(source_path, "Source JSON", template)
+            payload = json.loads(source_path.read_text(encoding="utf-8"))
+            source_skeleton = payload.get("source_skeleton")
+            source_bones = (
+                source_skeleton.get("bones")
+                if isinstance(source_skeleton, dict) else None
+            )
+            target_skeleton = payload.get("target_skeleton")
+            target_bones = (
+                target_skeleton.get("bones")
+                if isinstance(target_skeleton, dict) else None
+            )
+            if not isinstance(source_bones, list) or not source_bones:
+                raise ValueError("Source JSON tidak memiliki bone sumber.")
+            if not isinstance(target_bones, list) or not target_bones:
+                raise ValueError("Source JSON tidak memiliki bone target dari MOD.")
+            if any(not isinstance(bone, dict) for bone in source_bones + target_bones):
+                raise ValueError("Daftar bone pada source JSON tidak valid.")
+
+            target_labels = []
+            for index, bone in enumerate(target_bones):
+                label = self._target_bone_label(index, bone)
+                self.workflow_target_bone_indices[label] = index
+                target_labels.append(label)
+
+            saved_mapping: dict[int, int] = {}
+            map_text = self.path_vars["workflow_map_output"].get().strip()
+            map_path = Path(map_text) if map_text else None
+            if map_path is not None and map_path.is_file():
+                mapping_payload = json.loads(map_path.read_text(encoding="utf-8"))
+                if (
+                    isinstance(mapping_payload, dict)
+                    and mapping_payload.get("schema_version") == 1
+                    and Path(str(mapping_payload.get("source_json", ""))).resolve()
+                    == source_path.resolve()
+                    and Path(str(mapping_payload.get("target_template", ""))).resolve()
+                    == template.resolve()
+                    and mapping_payload.get("source_sha256")
+                    in (None, self._file_sha256(source_path))
+                    and isinstance(mapping_payload.get("mapping"), list)
+                ):
+                    for entry in mapping_payload["mapping"]:
+                        if not isinstance(entry, dict):
+                            continue
+                        source_index = entry.get("source_index")
+                        target_index = entry.get("target_index")
+                        if (
+                            isinstance(source_index, int)
+                            and not isinstance(source_index, bool)
+                            and isinstance(target_index, int)
+                            and not isinstance(target_index, bool)
+                            and 0 <= target_index < len(target_bones)
+                        ):
+                            saved_mapping[source_index] = target_index
+
+            self.workflow_bone_mapping_source = source_bones
+            for bone in source_bones:
+                source_index = bone.get("index")
+                source_name = bone.get("name")
+                if (
+                    isinstance(source_index, bool)
+                    or not isinstance(source_index, int)
+                    or not isinstance(source_name, str)
+                ):
+                    raise ValueError("Index atau nama bone sumber tidak valid.")
+                parent = bone.get("parent")
+                parent_label = "root" if parent is None else str(parent)
+                row = ttk.Frame(container)
+                row.pack(fill="x", pady=2)
+                ttk.Label(
+                    row,
+                    text=f"{source_index}: {source_name} (parent {parent_label})",
+                    width=34,
+                ).pack(side="left", anchor="w")
+                variable = tk.StringVar(master=self.root)
+                target_index = saved_mapping.get(source_index)
+                if target_index is not None:
+                    variable.set(target_labels[target_index])
+                else:
+                    variable.set("Pilih bone MOD...")
+                self.workflow_bone_mapping_vars[source_index] = variable
+                combo = ttk.Combobox(
+                    row,
+                    textvariable=variable,
+                    values=["Pilih bone MOD...", *target_labels],
+                    state="readonly",
+                )
+                combo.pack(side="left", fill="x", expand=True)
+                combo.bind(
+                    "<<ComboboxSelected>>",
+                    lambda _event: self.choice_vars["workflow_bone_mode"].set("manual"),
+                )
+            status.set(
+                f"{len(source_bones)} bone sumber; {len(target_bones)} bone asli di MOD. "
+                "Pilih bone target untuk setiap bone sumber."
+            )
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            status.set("Daftar bone gagal dimuat.")
+            self._append_log(f"Gagal memuat daftar bone: {error}")
+            messagebox.showerror("Gagal memuat daftar bone", str(error), parent=self.root)
+
+    def _workflow_save_bone_mapping(self) -> None:
+        source = Path(self._required_path("workflow_source_json", "source JSON"))
+        template = self._workflow_require_template()
+        self._workflow_validate_json_template(source, "Source JSON", template)
+        if not self.workflow_bone_mapping_source:
+            raise ValueError("Impor model custom sebelum menyimpan mapping bone.")
+        mapping = []
+        for bone in self.workflow_bone_mapping_source:
+            source_index = int(bone["index"])
+            source_name = str(bone["name"])
+            selected = self.workflow_bone_mapping_vars[source_index].get()
+            target_index = self.workflow_target_bone_indices.get(selected)
+            if target_index is None:
+                raise ValueError(
+                    f"Pilih bone MOD untuk bone sumber {source_index}: {source_name}."
+                )
+            mapping.append({
+                "source_index": source_index,
+                "source_name": source_name,
+                "target_index": target_index,
+            })
+
+        output = Path(self._required_path("workflow_map_output", "output mapping bone"))
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "source_json": str(source.resolve()),
+                    "target_template": str(template.resolve()),
+                    "source_sha256": self._file_sha256(source),
+                    "mapping": mapping,
+                },
+                ensure_ascii=False,
+                indent=2,
+            ) + "\n",
+            encoding="utf-8",
+        )
+        self.path_vars["workflow_bone_map"].set(str(output.resolve()))
+        self.choice_vars["workflow_bone_mode"].set("manual")
+        if self.workflow_bone_mapping_status is not None:
+            self.workflow_bone_mapping_status.set(
+                f"Mapping disimpan: {len(mapping)} bone."
+            )
+
     def _workflow_source_exported(self) -> None:
         self._workflow_refresh_aura_meshes()
+        self._workflow_refresh_bone_mapping()
         self._workflow_save_state()
+
+    def _workflow_inspect_structure(self) -> None:
+        template = self._workflow_require_template()
+        info = converter.parse_mod(template.read_bytes())
+        dialog = tk.Toplevel(self.root)
+        dialog.title(f"Struktur MOD asli - {template.name}")
+        dialog.geometry("900x560")
+        dialog.minsize(700, 420)
+        dialog.transient(self.root)
+
+        content = ttk.Frame(dialog, padding=14)
+        content.pack(fill="both", expand=True)
+        ttk.Label(
+            content,
+            text=template.name,
+            font=("Segoe UI", 13, "bold"),
+        ).pack(anchor="w")
+        ttk.Label(
+            content,
+            text=(
+                f"Bone: {info['bones']}  |  Mesh: {info['meshes']}  |  "
+                f"Material: {info['materials']}  |  Vertex: {info['vertices']}  |  "
+                f"Index: {info['indices']}"
+            ),
+            style="Subtitle.TLabel",
+        ).pack(anchor="w", pady=(2, 10))
+
+        table_frame = ttk.Frame(content)
+        table_frame.pack(fill="both", expand=True)
+        columns = ("kind", "index", "bone_id", "parent", "vertices", "details")
+        tree = ttk.Treeview(table_frame, columns=columns, show="headings")
+        headings = {
+            "kind": ("Jenis", 90),
+            "index": ("Index", 65),
+            "bone_id": ("Bone ID / Material", 135),
+            "parent": ("Parent / Group", 125),
+            "vertices": ("Vertex", 85),
+            "details": ("Detail", 300),
+        }
+        for column, (heading, width) in headings.items():
+            tree.heading(column, text=heading)
+            tree.column(column, width=width, minwidth=55, stretch=column == "details")
+        vertical = ttk.Scrollbar(
+            table_frame,
+            orient="vertical",
+            command=tree.yview,
+        )
+        horizontal = ttk.Scrollbar(
+            table_frame,
+            orient="horizontal",
+            command=tree.xview,
+        )
+        tree.configure(yscrollcommand=vertical.set, xscrollcommand=horizontal.set)
+        tree.grid(row=0, column=0, sticky="nsew")
+        vertical.grid(row=0, column=1, sticky="ns")
+        horizontal.grid(row=1, column=0, sticky="ew")
+        table_frame.rowconfigure(0, weight=1)
+        table_frame.columnconfigure(0, weight=1)
+
+        for index, bone in enumerate(info["bone_table"]):
+            parent = bone["parent"]
+            tree.insert(
+                "",
+                "end",
+                values=(
+                    "Bone",
+                    index,
+                    bone["id"],
+                    "root" if parent is None else parent,
+                    "-",
+                    f"Flags 0x{int(bone['flags']):04X}; nama bone tidak disimpan di MOD",
+                ),
+            )
+        for mesh in info["mesh_table"]:
+            tree.insert(
+                "",
+                "end",
+                values=(
+                    "Mesh",
+                    mesh["id"],
+                    mesh["material"],
+                    mesh["group"],
+                    mesh["vertex_count"],
+                    (
+                        f"Index {mesh['index_count']}; format 0x{mesh['format']:08X}; "
+                        f"stride {mesh['stride']}; weights {mesh['weights']}; "
+                        f"draw mode {mesh['draw_mode']}"
+                    ),
+                ),
+            )
+        ttk.Button(content, text="Tutup", command=dialog.destroy).pack(
+            anchor="e", pady=(10, 0)
+        )
+        dialog.deiconify()
+        dialog.focus_set()
+
+    def _workflow_open_original_blender(self) -> None:
+        template = self._workflow_require_template()
+        blender = Path(self._required_path("workflow_blender", "program Blender"))
+        if not blender.is_file():
+            raise FileNotFoundError(f"Program Blender tidak ditemukan: {blender}")
+        if not BLENDER_INSPECTOR.is_file():
+            raise FileNotFoundError(
+                f"Script inspector Blender tidak ditemukan: {BLENDER_INSPECTOR}"
+            )
+        if self.workflow_work_dir is None:
+            raise ValueError("Folder project tidak tersedia.")
+
+        generated = self.workflow_work_dir / "generated"
+        stem = "_".join(
+            PurePosixPath(self.workflow_selected_entry["archive_path"]).parts[-2:]
+        )
+        structure_json = generated / f"{stem}_original_structure.json"
+        inspection_blend = generated / f"{stem}_original_structure.blend"
+        if inspection_blend.exists() and not messagebox.askyesno(
+            "Bangun ulang inspector?",
+            "Scene inspector sudah ada. Blender akan membuat ulang file tersebut. "
+            "Lanjutkan?",
+            parent=self.root,
+        ):
+            return
+
+        data = template.read_bytes()
+        info = converter.parse_mod(data)
+        bones = info["bone_table"]
+        world_matrices = converter._target_bone_world_matrices(bones)
+        material_bindings = self._workflow_original_material_bindings(
+            data,
+            generated,
+            stem,
+        )
+        payload = {
+            "schema_version": 1,
+            "template": str(template.resolve()),
+            "bones": bones,
+            "world_matrices": [matrix.tolist() for matrix in world_matrices],
+            "meshes": converter.decode_mod_preview(data),
+            "material_bindings": material_bindings,
+        }
+        generated.mkdir(parents=True, exist_ok=True)
+        structure_json.write_text(
+            json.dumps(payload, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        self._submit_command(
+            "Siapkan inspector model asli",
+            [
+                str(blender),
+                "--background",
+                "--python-exit-code",
+                "1",
+                "--python",
+                str(BLENDER_INSPECTOR),
+                "--",
+                "--input-json",
+                str(structure_json),
+                "--output-blend",
+                str(inspection_blend),
+            ],
+            on_success=lambda: self._launch_original_inspection(
+                blender,
+                inspection_blend,
+            ),
+        )
+
+    def _workflow_original_material_bindings(
+        self,
+        mod_data: bytes,
+        generated: Path,
+        stem: str,
+    ) -> list[dict[str, object]]:
+        if self.workflow_work_dir is None or self.workflow_selected_entry is None:
+            raise ValueError("MOD atau folder project tidak tersedia.")
+        mod_path = self.workflow_selected_entry["archive_path"]
+        mrl_entry = next(
+            (
+                entry for entry in self.workflow_mrl_entries
+                if entry["archive_path"] == mod_path
+            ),
+            None,
+        )
+        if mrl_entry is None:
+            self._append_log(
+                f"MRL tidak ditemukan untuk {mod_path}; inspector memakai warna fallback."
+            )
+            return []
+
+        mrl_data = Path(mrl_entry["full_path"]).read_bytes()
+        mrl_info = converter.parse_mrl(mrl_data)
+        texture_paths = [str(path) for path in mrl_info["texture_paths"]]
+        material_map = converter.mod_to_mrl_material_map(mod_data, mrl_data)
+        if material_map is None:
+            self._append_log(
+                f"Material MOD/MRL tidak dapat dipetakan dengan nama untuk {mod_path}; "
+                "inspector memakai warna fallback."
+            )
+            return []
+        material_states = converter.read_mrl_material_states(mrl_data)
+        manifest_path = self.workflow_work_dir / "_weaponmod_manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        texture_files = {}
+        for record in manifest.get("entries", []):
+            if (
+                not isinstance(record, dict)
+                or int(record.get("type_hash", -1)) != converter.EXTENSION_TYPES[".tex"]
+            ):
+                continue
+            archive_path = str(record.get("path", "")).replace("\\", "/")
+            texture_file, _ = self._workflow_resolve_manifest_file(
+                self.workflow_work_dir,
+                str(record.get("file", "")),
+                ".tex",
+            )
+            texture_files[archive_path] = texture_file
+
+        material_names = converter.mod_material_names(mod_data)
+        if len(material_map) != len(material_names):
+            raise ValueError("Jumlah material MOD dan nama material tidak cocok.")
+        texture_outputs: dict[int, Path] = {}
+        bindings = []
+        texture_dir = generated / f"{stem}_original_textures"
+        for mod_index, mrl_index in enumerate(material_map):
+            state = material_states[mrl_index]
+            slot = state.get("albedo_slot")
+            if slot is None:
+                slot = next(
+                    (
+                        index + 1
+                        for index, path in enumerate(texture_paths)
+                        if PurePosixPath(path.replace("\\", "/"))
+                        .name.casefold()
+                        .endswith("_bm")
+                    ),
+                    0,
+                )
+            if isinstance(slot, bool) or not isinstance(slot, int):
+                raise ValueError(f"Slot albedo MRL tidak valid pada material {mrl_index}.")
+            if slot == 0:
+                continue
+            if not 1 <= slot <= len(texture_paths):
+                raise ValueError(
+                    f"Slot albedo {slot} di luar tabel tekstur MRL pada material {mrl_index}."
+                )
+
+            archive_texture_path = texture_paths[slot - 1].replace("\\", "/")
+            texture_file = texture_files.get(archive_texture_path)
+            if texture_file is None:
+                raise FileNotFoundError(
+                    f"TEX albedo MRL tidak ditemukan di ARC project: "
+                    f"{texture_paths[slot - 1]}"
+                )
+            png_path = texture_outputs.get(slot)
+            if png_path is None:
+                texture_info = converter.parse_tex(texture_file.read_bytes())
+                image = converter.decode_tex_mip(texture_info)
+                png_path = texture_dir / f"slot_{slot:02d}.png"
+                png_path.parent.mkdir(parents=True, exist_ok=True)
+                converter.Image.fromarray(image).save(png_path)
+                texture_outputs[slot] = png_path
+
+            bindings.append({
+                "material_index": mod_index,
+                "mrl_material_index": mrl_index,
+                "albedo_slot": slot,
+                "name": material_names[mod_index].decode("ascii", "replace"),
+                "texture": str(png_path.resolve()),
+            })
+        return bindings
+
+    def _launch_original_inspection(self, blender: Path, blend_file: Path) -> None:
+        environment = os.environ.copy()
+        environment["PYTHONUTF8"] = "1"
+        try:
+            subprocess.Popen(
+                [str(blender), str(blend_file)],
+                cwd=ROOT,
+                stdin=subprocess.DEVNULL,
+                env=environment,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+        except OSError as error:
+            self.status.set("Gagal membuka inspector Blender.")
+            self._append_log(f"Gagal membuka scene inspector: {error}")
+            messagebox.showerror("Gagal membuka Blender", str(error), parent=self.root)
+            return
+        self.status.set("Model asli dan rig dibuka di Blender.")
+        self._append_log(f"Scene inspector: {blend_file}")
 
     def _workflow_export_source(self) -> None:
         template = self._workflow_require_template()
@@ -2159,6 +3924,8 @@ class WeaponModGUI:
         ):
             return
         bone_mode = self.choice_vars["workflow_bone_mode"].get()
+        if bone_mode == "manual":
+            self._workflow_save_bone_mapping()
         scale_mode = self.choice_vars["workflow_scale_mode"].get()
         arguments = [
             "mod-retarget-json",
@@ -2767,16 +4534,19 @@ class WeaponModGUI:
     def _workflow_pack_arc(self) -> None:
         if self.workflow_source_arc is None or self.workflow_work_dir is None:
             raise ValueError("Informasi ARC proyek tidak tersedia; ekstrak ulang ARC.")
+        if self._workflow_selected_variant() != self.workflow_variant:
+            raise ValueError("Tipe senjata berubah; scan ulang project.")
         if (
-            Path(self._required_path("workflow_arc", "file ARC")).resolve()
-            != self.workflow_source_arc
-            or Path(self._required_path("workflow_workdir", "folder proyek")).resolve()
-            != self.workflow_work_dir
+            self._workflow_selected_arc().resolve() != self.workflow_source_arc
+            or self._workflow_project_directory() != self.workflow_work_dir
         ):
-            raise ValueError("ARC atau folder proyek berubah; scan proyek kembali.")
-        output = Path(self._required_path("workflow_output_arc", "ARC output"))
-        if output.suffix.lower() != ".arc":
-            raise ValueError("ARC output harus menggunakan ekstensi .arc.")
+            raise ValueError("ARC atau nama project berubah; scan project kembali.")
+        output = (
+            self.workflow_work_dir
+            / "generated"
+            / f"{self.workflow_source_arc.stem}.arc"
+        )
+        self.path_vars["workflow_output_arc"].set(str(output))
         entries_by_path = {
             entry["archive_path"]: entry for entry in self.workflow_mod_entries
         }
@@ -2857,9 +4627,10 @@ class WeaponModGUI:
             not self.workflow_built_mods
             and not self.workflow_texture_overrides
             and not self.workflow_mrl_overrides
+            and not self.workflow_sound_overrides
         ):
             raise ValueError(
-                "Bangun/nonaktifkan MOD atau antrekan penggantian TEX/MRL sebelum ekspor."
+                "Bangun/nonaktifkan MOD atau antrekan penggantian TEX/MRL/suara sebelum ekspor."
             )
         for texture in self.workflow_texture_overrides:
             if not Path(texture["output"]).is_file():
@@ -2867,6 +4638,37 @@ class WeaponModGUI:
         for material in self.workflow_mrl_overrides:
             if not Path(material["output"]).is_file():
                 raise ValueError(f"MRL hasil transparansi tidak ditemukan: {material['output']}")
+
+        sound_output = None
+        if self.workflow_sound_overrides:
+            if (
+                self.workflow_sound_archive_path is None
+                or not self.workflow_sound_archive_path.is_file()
+                or not VOICE_TOOL.is_file()
+            ):
+                raise ValueError("Sound ARC sumber atau tool penggantian suara tidak ditemukan.")
+            sound_slots_by_name = {
+                str(item["entry_name"]): item for item in self.workflow_sound_slots
+            }
+            for entry_name, replacement in self.workflow_sound_overrides.items():
+                slot = sound_slots_by_name.get(entry_name)
+                audio_file = Path(replacement["audio_file"])
+                if (
+                    slot is None
+                    or replacement["slot"] != str(slot["slot"])
+                    or not audio_file.is_file()
+                    or audio_file.suffix.lower() != ".wav"
+                ):
+                    raise ValueError(
+                        f"Antrean WAV suara tidak cocok atau file hasil konversi hilang: "
+                        f"{entry_name}"
+                    )
+            sound_output = (
+                self.workflow_work_dir
+                / "generated"
+                / "snd"
+                / f"{self.workflow_source_arc.stem}.arc"
+            )
 
         for texture in self.workflow_texture_overrides:
             queue_payload(replacements, texture["archive_path"], texture["output"])
@@ -2916,15 +4718,33 @@ class WeaponModGUI:
             raise ValueError(
                 f"Entry {archive_path} tidak dapat sekaligus diganti dan ditambahkan."
             )
-        if output.resolve() == self.workflow_source_arc.resolve():
-            raise ValueError("Pilih file output berbeda; ARC asli tidak akan ditimpa.")
-        if output.exists():
-            raise ValueError(f"File ARC output sudah ada; pilih nama baru: {output}")
+        zip_output = ROOT / "finish" / f"{self.workflow_work_dir.name}.zip"
+        if output.exists() and not output.is_file():
+            raise ValueError(f"Path ARC output bukan file: {output}")
+        if sound_output is not None and sound_output.exists() and not sound_output.is_file():
+            raise ValueError(f"Path SND output bukan file: {sound_output}")
+        if zip_output.exists() and not zip_output.is_file():
+            raise ValueError(f"Path ZIP output bukan file: {zip_output}")
+        existing_outputs = [
+            path
+            for path in (output, sound_output, zip_output)
+            if path is not None and path.exists()
+        ]
+        if existing_outputs:
+            output_names = "\n".join(str(path) for path in existing_outputs)
+            if not messagebox.askyesno(
+                "Timpa hasil ekspor?",
+                f"Hasil ekspor berikut sudah ada:\n{output_names}\n\nGanti?",
+                parent=self.root,
+            ):
+                return
         arguments = [
             "arc-pack",
             str(self.workflow_work_dir),
             str(output),
         ]
+        if output.exists():
+            arguments.append("--force")
         for archive_path, file_path in replacements.values():
             arguments.extend(["--replace-file", archive_path, file_path])
         for archive_path, file_path in additions.values():
@@ -2936,7 +4756,66 @@ class WeaponModGUI:
                 str(mod_file),
                 str(assets_path),
             ])
-        self._submit("Ekspor ARC baru", *arguments)
+        self.workflow_sound_output_path = sound_output
+        if sound_output is not None:
+            sound_output.parent.mkdir(parents=True, exist_ok=True)
+            voice_command = [
+                sys.executable,
+                str(VOICE_TOOL),
+                str(self.workflow_sound_archive_path),
+                str(sound_output),
+            ]
+            voice_command.extend(
+                f"{item['slot']}={item['audio_file']}"
+                for item in self.workflow_sound_overrides.values()
+            )
+            self._submit_command(
+                "Ganti suara pada SND ARC",
+                voice_command,
+                on_success=lambda: self._submit(
+                    "Ekspor ARC + ZIP",
+                    *arguments,
+                    on_success=self._workflow_export_zip,
+                ),
+            )
+            return
+        self._submit(
+            "Ekspor ARC + ZIP",
+            *arguments,
+            on_success=self._workflow_export_zip,
+        )
+
+    def _workflow_export_zip(self) -> None:
+        if (
+            self.workflow_source_arc is None
+            or self.workflow_work_dir is None
+            or self.workflow_variant is None
+        ):
+            raise ValueError("Informasi project untuk membuat ZIP tidak tersedia.")
+        arc_output = (
+            self.workflow_work_dir
+            / "generated"
+            / f"{self.workflow_source_arc.stem}.arc"
+        )
+        sound_output = (
+            self.workflow_sound_output_path
+            if self.workflow_sound_overrides
+            else None
+        )
+        zip_output = create_project_zip(
+            arc_output,
+            ROOT / "finish",
+            self.workflow_work_dir.name,
+            self.workflow_variant,
+            sound_arc=sound_output,
+        )
+        self.status.set("Selesai: Ekspor ARC + ZIP.")
+        self._append_log(f"ZIP mod dibuat: {zip_output}")
+        messagebox.showinfo(
+            "Ekspor selesai",
+            f"ZIP mod dibuat:\n{zip_output}",
+            parent=self.root,
+        )
 
     def _unpack_arc(self) -> None:
         source = self._required_path("unpack_input", "file ARC")
@@ -3126,7 +5005,42 @@ class WeaponModGUI:
 
 def main() -> None:
     root = tk.Tk()
-    WeaponModGUI(root)
+    root.withdraw()
+    try:
+        weapon_catalog = load_weapon_catalog(ROOT)
+    except (OSError, ValueError) as error:
+        messagebox.showerror("Data senjata tidak siap", str(error), parent=root)
+        root.destroy()
+        return
+
+    setup_error = None
+    try:
+        setup = load_app_setup(SETUP_PATH, weapon_catalog)
+    except (OSError, ValueError) as error:
+        setup = None
+        setup_error = str(error)
+    if setup is None:
+        initial_arc_directory = ROOT / "arc"
+        root.title("WeaponMod - Setup awal")
+        root.geometry("480x160")
+        root.deiconify()
+        dialog = SetupDialog(
+            root,
+            weapon_catalog,
+            initial_arc_directory=(
+                str(initial_arc_directory)
+                if initial_arc_directory.is_dir() else ""
+            ),
+            error_message=setup_error,
+        )
+        root.wait_window(dialog)
+        setup = dialog.result
+    if setup is None:
+        root.destroy()
+        return
+
+    root.deiconify()
+    WeaponModGUI(root, setup, weapon_catalog)
     root.mainloop()
 
 

@@ -1,0 +1,622 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Long Sword",
+    "english_name": "Reaver 'Cruelty'"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Long Sword",
+    "english_name": "Guardian Sword"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Long Sword",
+    "english_name": "Eager Cleaver"
+  },
+  {
+    "id": "004",
+    "weapon_type": "Long Sword",
+    "english_name": "Bone"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Long Sword",
+    "english_name": "Barbarian Blade"
+  },
+  {
+    "id": "007",
+    "weapon_type": "Long Sword",
+    "english_name": "Demon Halberd"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Long Sword",
+    "english_name": "Daito Crow"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Long Sword",
+    "english_name": "Icesteel Blade"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Long Sword",
+    "english_name": "Black Scythe"
+  },
+  {
+    "id": "011",
+    "weapon_type": "Long Sword",
+    "english_name": "Tigrine Edge"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Long Sword",
+    "english_name": "Usurper's Boltslicer"
+  },
+  {
+    "id": "013",
+    "weapon_type": "Long Sword",
+    "english_name": "Curviscera"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Long Sword",
+    "english_name": "Aikuchi"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Long Sword",
+    "english_name": "Rusty Claymore"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Long Sword",
+    "english_name": "Blood Cry"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Long Sword",
+    "english_name": "Coiled Nail"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Long Sword",
+    "english_name": "Wailing Ghost"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Long Sword",
+    "english_name": "Stahlfakt"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Long Sword",
+    "english_name": "Bicurviscera"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Long Sword",
+    "english_name": "Windeater"
+  },
+  {
+    "id": "024",
+    "weapon_type": "Long Sword",
+    "english_name": "Canine Katana"
+  },
+  {
+    "id": "025",
+    "weapon_type": "Long Sword",
+    "english_name": "Rimeblossom"
+  },
+  {
+    "id": "026",
+    "weapon_type": "Long Sword",
+    "english_name": "Iron Katana"
+  },
+  {
+    "id": "027",
+    "weapon_type": "Long Sword",
+    "english_name": "Hairtail's Hairblade"
+  },
+  {
+    "id": "028",
+    "weapon_type": "Long Sword",
+    "english_name": "Dios Katana"
+  },
+  {
+    "id": "029",
+    "weapon_type": "Long Sword",
+    "english_name": "Wyvern Blade 'Blood'"
+  },
+  {
+    "id": "030",
+    "weapon_type": "Long Sword",
+    "english_name": "Worn Long Sword"
+  },
+  {
+    "id": "031",
+    "weapon_type": "Long Sword",
+    "english_name": "Noble Blood Cry"
+  },
+  {
+    "id": "032",
+    "weapon_type": "Long Sword",
+    "english_name": "Akantor Katana"
+  },
+  {
+    "id": "033",
+    "weapon_type": "Long Sword",
+    "english_name": "La Justiciere"
+  },
+  {
+    "id": "034",
+    "weapon_type": "Long Sword",
+    "english_name": "Toad Abetter"
+  },
+  {
+    "id": "035",
+    "weapon_type": "Long Sword",
+    "english_name": "Daito Bane"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Long Sword",
+    "english_name": "Demolition Katana"
+  },
+  {
+    "id": "039",
+    "weapon_type": "Long Sword",
+    "english_name": "Notos"
+  },
+  {
+    "id": "041",
+    "weapon_type": "Long Sword",
+    "english_name": "Consummate Katana"
+  },
+  {
+    "id": "044",
+    "weapon_type": "Long Sword",
+    "english_name": "Coiled Saber"
+  },
+  {
+    "id": "045",
+    "weapon_type": "Long Sword",
+    "english_name": "Wyvern Blade 'Pale'"
+  },
+  {
+    "id": "046",
+    "weapon_type": "Long Sword",
+    "english_name": "Oblivion"
+  },
+  {
+    "id": "073",
+    "weapon_type": "Long Sword",
+    "english_name": "Fox Select"
+  },
+  {
+    "id": "078",
+    "weapon_type": "Long Sword",
+    "english_name": "Khanga Edge"
+  },
+  {
+    "id": "080",
+    "weapon_type": "Long Sword",
+    "english_name": "Seditious Edge"
+  },
+  {
+    "id": "081",
+    "weapon_type": "Long Sword",
+    "english_name": "Mal/Justice"
+  },
+  {
+    "id": "083",
+    "weapon_type": "Long Sword",
+    "english_name": "Lightbreak Edge"
+  },
+  {
+    "id": "084",
+    "weapon_type": "Long Sword",
+    "english_name": "Demonlord Katana"
+  },
+  {
+    "id": "088",
+    "weapon_type": "Long Sword",
+    "english_name": "Imperial Saber"
+  },
+  {
+    "id": "092",
+    "weapon_type": "Long Sword",
+    "english_name": "Fatalis Ascencia"
+  },
+  {
+    "id": "093",
+    "weapon_type": "Long Sword",
+    "english_name": "Ukanlos Slicer"
+  },
+  {
+    "id": "094",
+    "weapon_type": "Long Sword",
+    "english_name": "Mirage Finsword"
+  },
+  {
+    "id": "095",
+    "weapon_type": "Long Sword",
+    "english_name": "Crab Cutter"
+  },
+  {
+    "id": "099",
+    "weapon_type": "Long Sword",
+    "english_name": "Aqua Guardian"
+  },
+  {
+    "id": "100",
+    "weapon_type": "Long Sword",
+    "english_name": "Centenarian Dagger"
+  },
+  {
+    "id": "101",
+    "weapon_type": "Long Sword",
+    "english_name": "Hidden Saber"
+  },
+  {
+    "id": "105",
+    "weapon_type": "Long Sword",
+    "english_name": "Yuki Ichimonji"
+  },
+  {
+    "id": "116",
+    "weapon_type": "Long Sword",
+    "english_name": "Thunderclap"
+  },
+  {
+    "id": "117",
+    "weapon_type": "Long Sword",
+    "english_name": "Chainslaughter"
+  },
+  {
+    "id": "118",
+    "weapon_type": "Long Sword",
+    "english_name": "Despot Nitorus"
+  },
+  {
+    "id": "119",
+    "weapon_type": "Long Sword",
+    "english_name": "Fan Club Bamboo Rod"
+  },
+  {
+    "id": "120",
+    "weapon_type": "Long Sword",
+    "english_name": "Petrified Saber"
+  },
+  {
+    "id": "121",
+    "weapon_type": "Long Sword",
+    "english_name": "Obsidian Saber"
+  },
+  {
+    "id": "122",
+    "weapon_type": "Long Sword",
+    "english_name": "Plume Sword"
+  },
+  {
+    "id": "123",
+    "weapon_type": "Long Sword",
+    "english_name": "Billowing Luger"
+  },
+  {
+    "id": "124",
+    "weapon_type": "Long Sword",
+    "english_name": "Skeletal Sword"
+  },
+  {
+    "id": "125",
+    "weapon_type": "Long Sword",
+    "english_name": "Astral Pisces"
+  },
+  {
+    "id": "126",
+    "weapon_type": "Long Sword",
+    "english_name": "Wyvern Blade 'Beryl'"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Long Sword",
+    "english_name": "Giant's Tower"
+  },
+  {
+    "id": "128",
+    "weapon_type": "Long Sword",
+    "english_name": "Kakaru Kumo Naki"
+  },
+  {
+    "id": "129",
+    "weapon_type": "Long Sword",
+    "english_name": "Crimson Maw"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Long Sword",
+    "english_name": "Ebon Rabbit"
+  },
+  {
+    "id": "131",
+    "weapon_type": "Long Sword",
+    "english_name": "Demon Swirl"
+  },
+  {
+    "id": "132",
+    "weapon_type": "Long Sword",
+    "english_name": "Stonefist Cutter"
+  },
+  {
+    "id": "133",
+    "weapon_type": "Long Sword",
+    "english_name": "Daito Calamity"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Long Sword",
+    "english_name": "Tomb Saber"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Long Sword",
+    "english_name": "Seize Cutter"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Long Sword",
+    "english_name": "Nightfall Saber"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Long Sword",
+    "english_name": "Thunderlord Raikiri"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Long Sword",
+    "english_name": "Blazing Ognar"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Long Sword",
+    "english_name": "Geode Saber"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Long Sword",
+    "english_name": "Anteka Blade"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Long Sword",
+    "english_name": "Ivory Rabbit"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Long Sword",
+    "english_name": "Serrated Jaw"
+  },
+  {
+    "id": "143",
+    "weapon_type": "Long Sword",
+    "english_name": "Moofah Staff"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Long Sword",
+    "english_name": "Cheese Knife"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Long Sword",
+    "english_name": "Cawscythe"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Long Sword",
+    "english_name": "Shogun Splitter"
+  },
+  {
+    "id": "147",
+    "weapon_type": "Long Sword",
+    "english_name": "Dark Scythe"
+  },
+  {
+    "id": "148",
+    "weapon_type": "Long Sword",
+    "english_name": "Scythe of Menace"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Long Sword",
+    "english_name": "Yukumo Long Sword"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Long Sword",
+    "english_name": "Yukumo Puresword"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Long Sword",
+    "english_name": "Great Hornfly Saber"
+  },
+  {
+    "id": "151",
+    "weapon_type": "Long Sword",
+    "english_name": "Bone Katana 'Wolf'"
+  },
+  {
+    "id": "152",
+    "weapon_type": "Long Sword",
+    "english_name": "Blango Destroyer"
+  },
+  {
+    "id": "153",
+    "weapon_type": "Long Sword",
+    "english_name": "Black Katana Mk.I"
+  },
+  {
+    "id": "154",
+    "weapon_type": "Long Sword",
+    "english_name": "Arzuros Naginata"
+  },
+  {
+    "id": "155",
+    "weapon_type": "Long Sword",
+    "english_name": "Drowning Shaft"
+  },
+  {
+    "id": "156",
+    "weapon_type": "Long Sword",
+    "english_name": "Wyvern Blade 'Verde'"
+  },
+  {
+    "id": "157",
+    "weapon_type": "Long Sword",
+    "english_name": "Shogun Cutter"
+  },
+  {
+    "id": "158",
+    "weapon_type": "Long Sword",
+    "english_name": "Blango Decimator"
+  },
+  {
+    "id": "159",
+    "weapon_type": "Long Sword",
+    "english_name": "Diapason"
+  },
+  {
+    "id": "160",
+    "weapon_type": "Long Sword",
+    "english_name": "Wyvern Blade 'Flame'"
+  },
+  {
+    "id": "161",
+    "weapon_type": "Long Sword",
+    "english_name": "Liquid Fire Blade"
+  },
+  {
+    "id": "162",
+    "weapon_type": "Long Sword",
+    "english_name": "Plesioth Splasher"
+  },
+  {
+    "id": "163",
+    "weapon_type": "Long Sword",
+    "english_name": "Mountain Reaper"
+  },
+  {
+    "id": "164",
+    "weapon_type": "Long Sword",
+    "english_name": "Dancing Flames"
+  },
+  {
+    "id": "165",
+    "weapon_type": "Long Sword",
+    "english_name": "Dark Claw"
+  },
+  {
+    "id": "166",
+    "weapon_type": "Long Sword",
+    "english_name": "Ominous Spring"
+  },
+  {
+    "id": "167",
+    "weapon_type": "Long Sword",
+    "english_name": "Light Works"
+  },
+  {
+    "id": "168",
+    "weapon_type": "Long Sword",
+    "english_name": "Pirate Sword J"
+  },
+  {
+    "id": "169",
+    "weapon_type": "Long Sword",
+    "english_name": "Wing of Judgment"
+  },
+  {
+    "id": "170",
+    "weapon_type": "Long Sword",
+    "english_name": "Silverwing Katana"
+  },
+  {
+    "id": "171",
+    "weapon_type": "Long Sword",
+    "english_name": "Jewelled Sickle"
+  },
+  {
+    "id": "172",
+    "weapon_type": "Long Sword",
+    "english_name": "Wyvern Blade 'Corundum'"
+  },
+  {
+    "id": "173",
+    "weapon_type": "Long Sword",
+    "english_name": "Unsanmusho"
+  },
+  {
+    "id": "174",
+    "weapon_type": "Long Sword",
+    "english_name": "Frostpeak Katana"
+  },
+  {
+    "id": "175",
+    "weapon_type": "Long Sword",
+    "english_name": "Shredclaw Cutter"
+  },
+  {
+    "id": "176",
+    "weapon_type": "Long Sword",
+    "english_name": "Wolvermaran"
+  },
+  {
+    "id": "177",
+    "weapon_type": "Long Sword",
+    "english_name": "Fatalis Scythe"
+  },
+  {
+    "id": "178",
+    "weapon_type": "Long Sword",
+    "english_name": "Giant Makaera"
+  },
+  {
+    "id": "179",
+    "weapon_type": "Long Sword",
+    "english_name": "Busting Edge"
+  },
+  {
+    "id": "180",
+    "weapon_type": "Long Sword",
+    "english_name": "Rogue Boss"
+  },
+  {
+    "id": "181",
+    "weapon_type": "Long Sword",
+    "english_name": "Unsolved Katana"
+  },
+  {
+    "id": "182",
+    "weapon_type": "Long Sword",
+    "english_name": "Brunyaf"
+  },
+  {
+    "id": "183",
+    "weapon_type": "Long Sword",
+    "english_name": "Fire Dragonsword"
+  },
+  {
+    "id": "184",
+    "weapon_type": "Long Sword",
+    "english_name": "Elder Saber"
+  },
+  {
+    "id": "185",
+    "weapon_type": "Long Sword",
+    "english_name": "Urano Meteoria"
+  }
+]

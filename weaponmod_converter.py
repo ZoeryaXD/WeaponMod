@@ -56,6 +56,7 @@ MRL_MASK_IMAGE_SUFFIXES = (".png", ".tga", ".jpg", ".jpeg", ".bmp", ".tif", ".ti
 MASK_FLAT_TEXTURE_SIZE = 64
 TEXTURE_ATLAS_MAX_DIMENSION = 2480
 TEXTURE_ATLAS_PADDING = 4
+MOD_MAX_MESH_VERTICES = 0xFFFF
 MRL_SPECULAR_COLOR_OFFSETS = (368, 372, 376)
 MRL_REFLECTION_COLOR_OFFSETS = (656, 660, 664)
 TYPE_EXTENSIONS = {
@@ -83,10 +84,28 @@ MOD_VERTEX_FORMATS = {
     0xB0983013: 12,
     0xD877801B: 32,
     0xA8FAB018: 20,
+    0x0CB68015: 20,
+    0x14D40022: 28,
     0xCBF6C01A: 24,
     0xC31F201D: 24,
+    0xA013501F: 28,
+    0x64593025: 40,
+    0x707FB01C: 36,
+    0x1B9A2021: 40,
     0xDB7DA014: 16,
     0xB3921020: 36,
+}
+MOD_PREVIEW_UV_OFFSETS = {
+    0xD877801B: 16,
+    0xA8FAB018: 16,
+    0x14D40022: 20,
+    0xCBF6C01A: 16,
+    0xC31F201D: 16,
+    0xA013501F: 16,
+    0x64593025: 20,
+    0x707FB01C: 16,
+    0x1B9A2021: 20,
+    0xB3921020: 20,
 }
 MANIFEST_NAME = "_weaponmod_manifest.json"
 
@@ -2172,12 +2191,63 @@ def decode_mod_preview(data: bytes) -> list[dict[str, object]]:
                     triangles.append(list(triangle))
         if not triangles:
             continue
+        format_id = int(mesh["format"])
+        stride = int(mesh["stride"])
+        uvs = None
+        normals = None
+        if stride >= 11:
+            vertex_start_offset = (
+                int(info["vertex_buffer_offset"])
+                + int(mesh["stream_offset"])
+                + vertex_start * stride
+            )
+            decoded_normals = []
+            for vertex_index in range(vertex_count):
+                packed_normal = np.asarray(
+                    struct.unpack_from(
+                        "<3b",
+                        data,
+                        vertex_start_offset + vertex_index * stride + 8,
+                    ),
+                    dtype=np.float64,
+                )
+                normal = packed_normal[[0, 2, 1]] * (1.0, -1.0, 1.0)
+                normal_length = float(np.linalg.norm(normal))
+                if normal_length <= 1e-12 or not math.isfinite(normal_length):
+                    decoded_normals = []
+                    break
+                decoded_normals.append((normal / normal_length).tolist())
+            if decoded_normals:
+                normals = decoded_normals
+        uv_offset = MOD_PREVIEW_UV_OFFSETS.get(format_id)
+        if uv_offset is not None:
+            if stride < uv_offset + 4:
+                raise ValueError(
+                    f"Mesh_{mesh_id:03d}: format UV memiliki stride {stride} yang tidak valid."
+                )
+            vertex_start_offset = (
+                int(info["vertex_buffer_offset"])
+                + int(mesh["stream_offset"])
+                + vertex_start * stride
+            )
+            uvs = []
+            for vertex_index in range(vertex_count):
+                u, v = struct.unpack_from(
+                    "<2e",
+                    data,
+                    vertex_start_offset + vertex_index * stride + uv_offset,
+                )
+                if not math.isfinite(u) or not math.isfinite(v):
+                    raise ValueError(f"Mesh_{mesh_id:03d}: UV tidak valid.")
+                uvs.append([float(u), 1.0 - float(v)])
         output.append({
             "name": f"Mesh_{mesh_id:03d}",
             "positions": positions[f"Mesh_{mesh_id:03d}"],
             "triangles": triangles,
             "material": int(mesh["material"]),
             "draw_mode": int(mesh["draw_mode"]),
+            "normals": normals,
+            "uvs": uvs,
         })
     return output
 
@@ -3469,6 +3539,96 @@ def _split_source_mesh_by_material(
     return result
 
 
+def _split_source_mesh_by_vertex_limit(
+    mesh: dict[str, object],
+    vertex_limit: int = MOD_MAX_MESH_VERTICES,
+) -> list[dict[str, object]]:
+    positions = mesh.get("positions")
+    if not isinstance(positions, list) or len(positions) <= vertex_limit:
+        return [mesh]
+    if vertex_limit < 3:
+        raise ValueError("Batas vertex per mesh harus cukup untuk satu triangle.")
+
+    name = str(mesh.get("name", "Mesh"))
+    normals = mesh.get("normals")
+    uv_values = mesh.get("uv")
+    weights = mesh.get("bone_weights")
+    triangles = mesh.get("triangles")
+    if not (
+        isinstance(normals, list)
+        and len(normals) == len(positions)
+        and isinstance(uv_values, list)
+        and len(uv_values) == len(positions)
+        and isinstance(weights, list)
+        and len(weights) == len(positions)
+        and isinstance(triangles, list)
+        and triangles
+    ):
+        raise ValueError(f"{name}: posisi, normal, UV, weight, atau triangle tidak valid.")
+
+    chunks: list[dict[str, object]] = []
+    vertex_map: dict[int, int] = {}
+    chunk_positions = []
+    chunk_normals = []
+    chunk_uvs = []
+    chunk_weights = []
+    chunk_triangles = []
+
+    def finish_chunk() -> None:
+        if not chunk_triangles:
+            return
+        chunk = dict(mesh)
+        chunk["positions"] = list(chunk_positions)
+        chunk["normals"] = list(chunk_normals)
+        chunk["uv"] = list(chunk_uvs)
+        chunk["bone_weights"] = list(chunk_weights)
+        chunk["triangles"] = list(chunk_triangles)
+        chunks.append(chunk)
+
+    for triangle in triangles:
+        if (
+            not isinstance(triangle, list)
+            or len(triangle) != 3
+            or any(
+                isinstance(index, bool)
+                or not isinstance(index, int)
+                or index < 0
+                or index >= len(positions)
+                for index in triangle
+            )
+        ):
+            raise ValueError(f"{name}: indeks triangle di luar rentang.")
+        new_vertices = {index for index in triangle if index not in vertex_map}
+        if chunk_triangles and len(vertex_map) + len(new_vertices) > vertex_limit:
+            finish_chunk()
+            vertex_map = {}
+            chunk_positions = []
+            chunk_normals = []
+            chunk_uvs = []
+            chunk_weights = []
+            chunk_triangles = []
+
+        remapped_triangle = []
+        for source_index in triangle:
+            target_index = vertex_map.get(source_index)
+            if target_index is None:
+                target_index = len(chunk_positions)
+                vertex_map[source_index] = target_index
+                chunk_positions.append(positions[source_index])
+                chunk_normals.append(normals[source_index])
+                chunk_uvs.append(uv_values[source_index])
+                chunk_weights.append(weights[source_index])
+            remapped_triangle.append(target_index)
+        chunk_triangles.append(remapped_triangle)
+    finish_chunk()
+
+    base_name = name
+    for index, chunk in enumerate(chunks, 1):
+        if len(chunks) > 1:
+            chunk["name"] = f"{base_name}_part_{index:03d}"
+    return chunks
+
+
 def _select_writer_basis_mesh(
     template_info: dict[str, object],
 ) -> tuple[dict[str, object], bool]:
@@ -3583,7 +3743,10 @@ def build_weapon_mod_from_json(
         for mesh_part, target_index in parts:
             if target_index < 0 or target_index >= int(template_info["materials"]):
                 raise ValueError(f"Indeks material target di luar rentang: {target_index}.")
-            meshes_to_write.append((mesh_part, target_index))
+            meshes_to_write.extend(
+                (limited_part, target_index)
+                for limited_part in _split_source_mesh_by_vertex_limit(mesh_part)
+            )
     if len(meshes_to_write) > 0xFFFF:
         raise ValueError("Jumlah mesh setelah pemisahan material melampaui batas MOD.")
 
@@ -3593,7 +3756,8 @@ def build_weapon_mod_from_json(
         meshes_to_write,
     )
     template_info = parse_mod(template_data)
-    target_bone_id = int(template_info["bone_table"][0]["id"])
+    target_bones = template_info["bone_table"]
+    target_bone_id = int(target_bones[0]["id"])
     vertex_buffer = bytearray()
     index_values: list[int] = []
     mesh_records = []
@@ -3651,7 +3815,7 @@ def build_weapon_mod_from_json(
             raise ValueError(f"{name}: posisi, normal, UV, weight, atau triangle tidak valid.")
         # Tangent dan handedness dihitung dari UV yang benar-benar disimpan.
         uv_values = _to_game_uvs(uv_values, flip_v)
-        if len(positions) > 0xFFFF:
+        if len(positions) > MOD_MAX_MESH_VERTICES:
             raise ValueError(f"{name}: vertex count melampaui batas MOD.")
         for triangle in triangles:
             if (
@@ -3671,24 +3835,40 @@ def build_weapon_mod_from_json(
         for vertex_index, influences in enumerate(weights):
             if not isinstance(influences, list):
                 raise ValueError(f"{name} vertex {vertex_index}: weight tidak valid.")
-            active = [
-                (int(influence[0]), float(influence[1]))
-                for influence in influences
-                if isinstance(influence, list)
-                and len(influence) == 2
-                and float(influence[1]) > 1e-6
-            ]
-            if (
-                len(active) != 1
-                or active[0][0] != 0
-                or not np.isfinite(active[0][1])
-                or abs(active[0][1] - 1.0) > 1e-4
-            ):
+            active = []
+            for influence in influences:
+                if not isinstance(influence, list) or len(influence) != 2:
+                    raise ValueError(
+                        f"{name} vertex {vertex_index}: weight tidak valid."
+                    )
+                target_index, raw_weight = influence
+                if isinstance(target_index, bool) or not isinstance(target_index, int):
+                    raise ValueError(
+                        f"{name} vertex {vertex_index}: indeks bone target tidak valid."
+                    )
+                weight = float(raw_weight)
+                if not np.isfinite(weight) or weight < 0:
+                    raise ValueError(
+                        f"{name} vertex {vertex_index}: nilai weight tidak valid."
+                    )
+                if weight > 1e-6:
+                    active.append((target_index, weight))
+            if len(active) != 1 or abs(active[0][1] - 1.0) > 1e-4:
                 raise ValueError(
                     f"{name} vertex {vertex_index}: proof-of-concept writer hanya "
-                    "mendukung satu influence penuh ke bone target 0."
+                    "mendukung satu influence penuh per vertex."
                 )
-            vertex_bones.append(active[0][0])
+            target_index = active[0][0]
+            if target_index < 0 or target_index >= len(target_bones):
+                raise ValueError(
+                    f"{name} vertex {vertex_index}: indeks bone target di luar rentang."
+                )
+            target_bone_id_for_vertex = int(target_bones[target_index]["id"])
+            if not 0 <= target_bone_id_for_vertex <= 0xFFFF:
+                raise ValueError(
+                    f"{name} vertex {vertex_index}: ID bone target di luar rentang."
+                )
+            vertex_bones.append(target_bone_id_for_vertex)
 
         tangents = _pack_weapon_tangents(positions, normals, uv_values, triangles)
         sample_mesh = mesh_template

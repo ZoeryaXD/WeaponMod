@@ -1,0 +1,637 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Hunter's Knife"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Hunter's Dagger"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Soldier's Dagger"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Bone Kris"
+  },
+  {
+    "id": "006",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Ludroth's Nail"
+  },
+  {
+    "id": "007",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Poison Axe"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Flame Syphos"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Icesteel Dagger"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Lagia Sword"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Velocidrome Bite"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Djinn"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Chak Chak"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Catspaw"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Tusk Gear"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Storm Sword"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Hydra Bite"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Rusted Sword"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Worn Sword"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Eternal Strife"
+  },
+  {
+    "id": "024",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Princess Rapier"
+  },
+  {
+    "id": "025",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Royal Claw"
+  },
+  {
+    "id": "026",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Divine Exodus"
+  },
+  {
+    "id": "027",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Rex Talon"
+  },
+  {
+    "id": "028",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Hero's Blade"
+  },
+  {
+    "id": "029",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Hidden Edge"
+  },
+  {
+    "id": "030",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Usurper's Firebolt"
+  },
+  {
+    "id": "031",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Viper Bite"
+  },
+  {
+    "id": "033",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Weary Finsword"
+  },
+  {
+    "id": "034",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Dios Edge"
+  },
+  {
+    "id": "035",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Black Sword"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Heavy Bang"
+  },
+  {
+    "id": "039",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Scaly Sword"
+  },
+  {
+    "id": "040",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Celestial Sword"
+  },
+  {
+    "id": "041",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Sharkutter"
+  },
+  {
+    "id": "043",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Cross Sword"
+  },
+  {
+    "id": "044",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Sharfin Sword"
+  },
+  {
+    "id": "045",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Demolition Cutter"
+  },
+  {
+    "id": "046",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Sucher-Ankh"
+  },
+  {
+    "id": "048",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Bloodscale Sword"
+  },
+  {
+    "id": "049",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Platinum Dawn"
+  },
+  {
+    "id": "050",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Drome Rush Dagger"
+  },
+  {
+    "id": "052",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Odyssey Blade"
+  },
+  {
+    "id": "053",
+    "weapon_type": "Sword & Shield",
+    "english_name": "W. Fatalis Sword"
+  },
+  {
+    "id": "054",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Le Detecteur"
+  },
+  {
+    "id": "056",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Ruiner Sword"
+  },
+  {
+    "id": "057",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Golden Falchion"
+  },
+  {
+    "id": "058",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Spiked Circle"
+  },
+  {
+    "id": "060",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Frost Edge"
+  },
+  {
+    "id": "093",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Hero's Sword"
+  },
+  {
+    "id": "094",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Levindicator"
+  },
+  {
+    "id": "095",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Teostra's Spada"
+  },
+  {
+    "id": "096",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Naab Sword"
+  },
+  {
+    "id": "098",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Seditious Fang"
+  },
+  {
+    "id": "099",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Cacher/Chercher"
+  },
+  {
+    "id": "100",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Lightbreak Sword"
+  },
+  {
+    "id": "107",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Lunatic Rose"
+  },
+  {
+    "id": "114",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Ukanlos Soul Hatchet"
+  },
+  {
+    "id": "116",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Studded Club"
+  },
+  {
+    "id": "117",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Rajang Club"
+  },
+  {
+    "id": "129",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Black Belt Sword"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Inazuma Works"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Petrified Sword"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Obsidian Sword"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Shura Fan"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Burning Prominar"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Skeletal Blade"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Astral Taurus"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Verdant Rapier"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Giant's Tusk"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Hana no Nagoriwo"
+  },
+  {
+    "id": "143",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Drilltusk Truncheon"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Dreadqueen Rapier"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Hardened Edge"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Tomb Edge"
+  },
+  {
+    "id": "147",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Grimclaw Barb"
+  },
+  {
+    "id": "148",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Nightfall Edge"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Thunderlord Firebolt"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Fiery Prominar"
+  },
+  {
+    "id": "151",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Geode Mace"
+  },
+  {
+    "id": "152",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Brash Buddies"
+  },
+  {
+    "id": "153",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Lava Pick"
+  },
+  {
+    "id": "154",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Khezu Razor"
+  },
+  {
+    "id": "155",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Akantor Duo"
+  },
+  {
+    "id": "156",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Bone Tabar"
+  },
+  {
+    "id": "157",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Moofah Sword"
+  },
+  {
+    "id": "158",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Floral Seif"
+  },
+  {
+    "id": "159",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Eldora Closure"
+  },
+  {
+    "id": "160",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Demonlord Mace"
+  },
+  {
+    "id": "161",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Ninja Sword"
+  },
+  {
+    "id": "162",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Kukri"
+  },
+  {
+    "id": "163",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Bone Pick"
+  },
+  {
+    "id": "164",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Yukumo Cutter"
+  },
+  {
+    "id": "164",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Yukumo Pure Cutter"
+  },
+  {
+    "id": "165",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Dragonseal Sword"
+  },
+  {
+    "id": "166",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Kitchen Knife"
+  },
+  {
+    "id": "167",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Shining Wyvern Blade"
+  },
+  {
+    "id": "168",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Melynx Tool"
+  },
+  {
+    "id": "169",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Secta Nulo"
+  },
+  {
+    "id": "169",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Secta Nulo (G)"
+  },
+  {
+    "id": "169",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Secta Nulo (R)"
+  },
+  {
+    "id": "170",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Serpent Bite"
+  },
+  {
+    "id": "171",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Snake Bite"
+  },
+  {
+    "id": "172",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Thunderbane"
+  },
+  {
+    "id": "173",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Dual Carapace"
+  },
+  {
+    "id": "174",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Raven Blade"
+  },
+  {
+    "id": "175",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Gigas Club"
+  },
+  {
+    "id": "176",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Corona"
+  },
+  {
+    "id": "177",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Kirin Bolt Ultimus"
+  },
+  {
+    "id": "178",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Baumfaller"
+  },
+  {
+    "id": "179",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Alatreon Sword"
+  },
+  {
+    "id": "180",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Ominous Treasure"
+  },
+  {
+    "id": "181",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Falchion"
+  },
+  {
+    "id": "182",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Silverwing Sword"
+  },
+  {
+    "id": "183",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Jewelled Knife"
+  },
+  {
+    "id": "184",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Zephyr Estoc"
+  },
+  {
+    "id": "185",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Kyoka Fugetsu"
+  },
+  {
+    "id": "186",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Frostpeak Sword"
+  },
+  {
+    "id": "187",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Massacre Club"
+  },
+  {
+    "id": "188",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Shredclaw Carapace"
+  },
+  {
+    "id": "189",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Wolverfang"
+  },
+  {
+    "id": "190",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Unsolved Knife"
+  },
+  {
+    "id": "191",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Wyverian Dagger"
+  },
+  {
+    "id": "192",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Icicle Spike"
+  },
+  {
+    "id": "193",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Cyro Cross"
+  },
+  {
+    "id": "194",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Carapace Mace"
+  },
+  {
+    "id": "195",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Elder Sword"
+  },
+  {
+    "id": "196",
+    "weapon_type": "Sword & Shield",
+    "english_name": "Shin's Sword"
+  }
+]

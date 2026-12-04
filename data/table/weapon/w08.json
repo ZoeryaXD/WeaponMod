@@ -1,0 +1,547 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Switch Axe",
+    "english_name": "Bone Axe"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Switch Axe",
+    "english_name": "Assault Axe"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Switch Axe",
+    "english_name": "Rough Edge"
+  },
+  {
+    "id": "006",
+    "weapon_type": "Switch Axe",
+    "english_name": "Rath Flame Splitter"
+  },
+  {
+    "id": "007",
+    "weapon_type": "Switch Axe",
+    "english_name": "Grim Cat"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Switch Axe",
+    "english_name": "Amber Slash"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Switch Axe",
+    "english_name": "Naval Task"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Switch Axe",
+    "english_name": "Mundus Altus"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Switch Axe",
+    "english_name": "Binding Roller"
+  },
+  {
+    "id": "013",
+    "weapon_type": "Switch Axe",
+    "english_name": "Usurper's Downpour"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Switch Axe",
+    "english_name": "Elite Switch Axe"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Switch Axe",
+    "english_name": "Power Gasher"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Switch Axe",
+    "english_name": "Hidden Axe"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Switch Axe",
+    "english_name": "Dragonmaiden Axe"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Switch Axe",
+    "english_name": "Akantor Switch Axe"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Switch Axe",
+    "english_name": "Wild Axe"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Switch Axe",
+    "english_name": "Rathsplicer"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Switch Axe",
+    "english_name": "Peal"
+  },
+  {
+    "id": "024",
+    "weapon_type": "Switch Axe",
+    "english_name": "Rex Slasher"
+  },
+  {
+    "id": "025",
+    "weapon_type": "Switch Axe",
+    "english_name": "Dios Axe"
+  },
+  {
+    "id": "026",
+    "weapon_type": "Switch Axe",
+    "english_name": "Vavoom Axe"
+  },
+  {
+    "id": "027",
+    "weapon_type": "Switch Axe",
+    "english_name": "Tyrannos"
+  },
+  {
+    "id": "028",
+    "weapon_type": "Switch Axe",
+    "english_name": "Volt Axe"
+  },
+  {
+    "id": "029",
+    "weapon_type": "Switch Axe",
+    "english_name": "Flickaxe"
+  },
+  {
+    "id": "030",
+    "weapon_type": "Switch Axe",
+    "english_name": "Notched Doom"
+  },
+  {
+    "id": "031",
+    "weapon_type": "Switch Axe",
+    "english_name": "Eisenleib"
+  },
+  {
+    "id": "032",
+    "weapon_type": "Switch Axe",
+    "english_name": "Saligia Vileaxe"
+  },
+  {
+    "id": "034",
+    "weapon_type": "Switch Axe",
+    "english_name": "La Guillotine"
+  },
+  {
+    "id": "035",
+    "weapon_type": "Switch Axe",
+    "english_name": "Notched Tyrant"
+  },
+  {
+    "id": "036",
+    "weapon_type": "Switch Axe",
+    "english_name": "Demolition Axe"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Switch Axe",
+    "english_name": "Galefrost"
+  },
+  {
+    "id": "040",
+    "weapon_type": "Switch Axe",
+    "english_name": "Flicker Axe"
+  },
+  {
+    "id": "041",
+    "weapon_type": "Switch Axe",
+    "english_name": "Vavoom Vengeance"
+  },
+  {
+    "id": "042",
+    "weapon_type": "Switch Axe",
+    "english_name": "Worn Switch Axe"
+  },
+  {
+    "id": "044",
+    "weapon_type": "Switch Axe",
+    "english_name": "Black Axe"
+  },
+  {
+    "id": "045",
+    "weapon_type": "Switch Axe",
+    "english_name": "Ruiner's Bane"
+  },
+  {
+    "id": "071",
+    "weapon_type": "Switch Axe",
+    "english_name": "Pirate Axe J"
+  },
+  {
+    "id": "072",
+    "weapon_type": "Switch Axe",
+    "english_name": "Switch Fox"
+  },
+  {
+    "id": "073",
+    "weapon_type": "Switch Axe",
+    "english_name": "Daora's Farasa"
+  },
+  {
+    "id": "074",
+    "weapon_type": "Switch Axe",
+    "english_name": "Waxglare Wand"
+  },
+  {
+    "id": "075",
+    "weapon_type": "Switch Axe",
+    "english_name": "Teostra's Arx"
+  },
+  {
+    "id": "076",
+    "weapon_type": "Switch Axe",
+    "english_name": "Aksa Switch"
+  },
+  {
+    "id": "078",
+    "weapon_type": "Switch Axe",
+    "english_name": "Seditious Axe"
+  },
+  {
+    "id": "079",
+    "weapon_type": "Switch Axe",
+    "english_name": "Corps/Esprit"
+  },
+  {
+    "id": "080",
+    "weapon_type": "Switch Axe",
+    "english_name": "Lightbreak Axe"
+  },
+  {
+    "id": "086",
+    "weapon_type": "Switch Axe",
+    "english_name": "Bruiser Axe"
+  },
+  {
+    "id": "087",
+    "weapon_type": "Switch Axe",
+    "english_name": "Fatalis Force"
+  },
+  {
+    "id": "088",
+    "weapon_type": "Switch Axe",
+    "english_name": "General's Strongaxe"
+  },
+  {
+    "id": "089",
+    "weapon_type": "Switch Axe",
+    "english_name": "Fire Tempest"
+  },
+  {
+    "id": "090",
+    "weapon_type": "Switch Axe",
+    "english_name": "Axe Semper Tyrannis"
+  },
+  {
+    "id": "104",
+    "weapon_type": "Switch Axe",
+    "english_name": "Petrified Axe"
+  },
+  {
+    "id": "105",
+    "weapon_type": "Switch Axe",
+    "english_name": "Obsidian Axe"
+  },
+  {
+    "id": "106",
+    "weapon_type": "Switch Axe",
+    "english_name": "Dream Captor"
+  },
+  {
+    "id": "107",
+    "weapon_type": "Switch Axe",
+    "english_name": "Scorching Drafa"
+  },
+  {
+    "id": "108",
+    "weapon_type": "Switch Axe",
+    "english_name": "Skeletal Axe"
+  },
+  {
+    "id": "109",
+    "weapon_type": "Switch Axe",
+    "english_name": "Polaris Skalvia"
+  },
+  {
+    "id": "110",
+    "weapon_type": "Switch Axe",
+    "english_name": "Voltaic Axe"
+  },
+  {
+    "id": "111",
+    "weapon_type": "Switch Axe",
+    "english_name": "Giant's Axe"
+  },
+  {
+    "id": "112",
+    "weapon_type": "Switch Axe",
+    "english_name": "Fond Farewell"
+  },
+  {
+    "id": "113",
+    "weapon_type": "Switch Axe",
+    "english_name": "Crimson Axe"
+  },
+  {
+    "id": "114",
+    "weapon_type": "Switch Axe",
+    "english_name": "Blackhare Axe"
+  },
+  {
+    "id": "115",
+    "weapon_type": "Switch Axe",
+    "english_name": "Pincher Axe"
+  },
+  {
+    "id": "116",
+    "weapon_type": "Switch Axe",
+    "english_name": "Pierce Axe"
+  },
+  {
+    "id": "117",
+    "weapon_type": "Switch Axe",
+    "english_name": "Royal Axe"
+  },
+  {
+    "id": "118",
+    "weapon_type": "Switch Axe",
+    "english_name": "Tomb Axe"
+  },
+  {
+    "id": "119",
+    "weapon_type": "Switch Axe",
+    "english_name": "Seize Axe"
+  },
+  {
+    "id": "120",
+    "weapon_type": "Switch Axe",
+    "english_name": "Nightfall Axe"
+  },
+  {
+    "id": "121",
+    "weapon_type": "Switch Axe",
+    "english_name": "Raiden Axe"
+  },
+  {
+    "id": "122",
+    "weapon_type": "Switch Axe",
+    "english_name": "Magma Axe"
+  },
+  {
+    "id": "123",
+    "weapon_type": "Switch Axe",
+    "english_name": "Geode Axe"
+  },
+  {
+    "id": "124",
+    "weapon_type": "Switch Axe",
+    "english_name": "Scissor Axe"
+  },
+  {
+    "id": "125",
+    "weapon_type": "Switch Axe",
+    "english_name": "Undying Axe"
+  },
+  {
+    "id": "126",
+    "weapon_type": "Switch Axe",
+    "english_name": "Demonlord Axe"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Switch Axe",
+    "english_name": "The Shredder"
+  },
+  {
+    "id": "128",
+    "weapon_type": "Switch Axe",
+    "english_name": "Gouda Axe"
+  },
+  {
+    "id": "129",
+    "weapon_type": "Switch Axe",
+    "english_name": "Wycademy Axe"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Switch Axe",
+    "english_name": "Infernal Axe"
+  },
+  {
+    "id": "131",
+    "weapon_type": "Switch Axe",
+    "english_name": "Reckless Hatchet"
+  },
+  {
+    "id": "132",
+    "weapon_type": "Switch Axe",
+    "english_name": "Exoskeleton Axe"
+  },
+  {
+    "id": "133",
+    "weapon_type": "Switch Axe",
+    "english_name": "Golden Crescent"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Switch Axe",
+    "english_name": "Iron Axe"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Switch Axe",
+    "english_name": "Murkham Axe"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Switch Axe",
+    "english_name": "Yukumo Switch Axe"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Switch Axe",
+    "english_name": "Yukumo Pure Axe"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Switch Axe",
+    "english_name": "Arzuros Axe"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Switch Axe",
+    "english_name": "Ludroth Axe"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Switch Axe",
+    "english_name": "Bolt Axe"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Switch Axe",
+    "english_name": "Motor Burst"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Switch Axe",
+    "english_name": "Finslash"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Switch Axe",
+    "english_name": "Heavy Divider"
+  },
+  {
+    "id": "143",
+    "weapon_type": "Switch Axe",
+    "english_name": "Dark Switch Axe"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Switch Axe",
+    "english_name": "Cloudburst Axe"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Switch Axe",
+    "english_name": "Black Belt Axe"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Switch Axe",
+    "english_name": "Arctic Ledge"
+  },
+  {
+    "id": "147",
+    "weapon_type": "Switch Axe",
+    "english_name": "Raikou Works"
+  },
+  {
+    "id": "148",
+    "weapon_type": "Switch Axe",
+    "english_name": "Silverwing Axe"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Switch Axe",
+    "english_name": "Jewelled Axe"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Switch Axe",
+    "english_name": "Zephyr Glaive"
+  },
+  {
+    "id": "151",
+    "weapon_type": "Switch Axe",
+    "english_name": "Aibetsuriku"
+  },
+  {
+    "id": "152",
+    "weapon_type": "Switch Axe",
+    "english_name": "Frostpeak Axe"
+  },
+  {
+    "id": "153",
+    "weapon_type": "Switch Axe",
+    "english_name": "Massacre Axe"
+  },
+  {
+    "id": "154",
+    "weapon_type": "Switch Axe",
+    "english_name": "Wolverakaleid"
+  },
+  {
+    "id": "155",
+    "weapon_type": "Switch Axe",
+    "english_name": "Dragon Ripper"
+  },
+  {
+    "id": "156",
+    "weapon_type": "Switch Axe",
+    "english_name": "Golba Bandar"
+  },
+  {
+    "id": "157",
+    "weapon_type": "Switch Axe",
+    "english_name": "Beak Axe"
+  },
+  {
+    "id": "158",
+    "weapon_type": "Switch Axe",
+    "english_name": "Unsolved Axe"
+  },
+  {
+    "id": "159",
+    "weapon_type": "Switch Axe",
+    "english_name": "Zola Axe"
+  },
+  {
+    "id": "160",
+    "weapon_type": "Switch Axe",
+    "english_name": "Elder Axe"
+  },
+  {
+    "id": "161",
+    "weapon_type": "Switch Axe",
+    "english_name": "Red Tomahawk"
+  }
+]

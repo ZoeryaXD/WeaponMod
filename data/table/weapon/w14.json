@@ -1,0 +1,397 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Charge Blade",
+    "english_name": "Elite Blade"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Charge Blade",
+    "english_name": "Dear Lutemis"
+  },
+  {
+    "id": "004",
+    "weapon_type": "Charge Blade",
+    "english_name": "Elendskraft"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Charge Blade",
+    "english_name": "L'Oppresseur"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Charge Blade",
+    "english_name": "Blackguard"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Charge Blade",
+    "english_name": "Sentinel Blade"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Charge Blade",
+    "english_name": "Axelion Blade"
+  },
+  {
+    "id": "011",
+    "weapon_type": "Charge Blade",
+    "english_name": "Hellsire Blade"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Charge Blade",
+    "english_name": "Guardsqual"
+  },
+  {
+    "id": "013",
+    "weapon_type": "Charge Blade",
+    "english_name": "Black Strongarm"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Charge Blade",
+    "english_name": "Ruiner Reaver"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Charge Blade",
+    "english_name": "Legendary Anchor J"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Charge Blade",
+    "english_name": "Teostra's Striker"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Charge Blade",
+    "english_name": "Akantor C. Blade"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Charge Blade",
+    "english_name": "Daora's Casca"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Charge Blade",
+    "english_name": "Arachnoscale"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Charge Blade",
+    "english_name": "Dios Strongarm"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Charge Blade",
+    "english_name": "Demonlord Blade"
+  },
+  {
+    "id": "024",
+    "weapon_type": "Charge Blade",
+    "english_name": "Schildsect"
+  },
+  {
+    "id": "025",
+    "weapon_type": "Charge Blade",
+    "english_name": "Diablos Strongarm"
+  },
+  {
+    "id": "026",
+    "weapon_type": "Charge Blade",
+    "english_name": "Aslat Charger"
+  },
+  {
+    "id": "028",
+    "weapon_type": "Charge Blade",
+    "english_name": "Seditious Blade"
+  },
+  {
+    "id": "029",
+    "weapon_type": "Charge Blade",
+    "english_name": "Dominisect"
+  },
+  {
+    "id": "030",
+    "weapon_type": "Charge Blade",
+    "english_name": "Elends/Essor"
+  },
+  {
+    "id": "031",
+    "weapon_type": "Charge Blade",
+    "english_name": "Serrated Glace"
+  },
+  {
+    "id": "032",
+    "weapon_type": "Charge Blade",
+    "english_name": "Lightbreak C. Blade"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Charge Blade",
+    "english_name": "Fatalis Mien"
+  },
+  {
+    "id": "039",
+    "weapon_type": "Charge Blade",
+    "english_name": "Luna Eostre"
+  },
+  {
+    "id": "040",
+    "weapon_type": "Charge Blade",
+    "english_name": "Blossomauler"
+  },
+  {
+    "id": "041",
+    "weapon_type": "Charge Blade",
+    "english_name": "K. Captain's Blade"
+  },
+  {
+    "id": "042",
+    "weapon_type": "Charge Blade",
+    "english_name": "Demolition Blade"
+  },
+  {
+    "id": "063",
+    "weapon_type": "Charge Blade",
+    "english_name": "Charge Fox"
+  },
+  {
+    "id": "064",
+    "weapon_type": "Charge Blade",
+    "english_name": "Petrified Strongarm"
+  },
+  {
+    "id": "065",
+    "weapon_type": "Charge Blade",
+    "english_name": "Obsidian Strongarm"
+  },
+  {
+    "id": "066",
+    "weapon_type": "Charge Blade",
+    "english_name": "Rogue Axe"
+  },
+  {
+    "id": "067",
+    "weapon_type": "Charge Blade",
+    "english_name": "Horror Zofar"
+  },
+  {
+    "id": "068",
+    "weapon_type": "Charge Blade",
+    "english_name": "Scorching Demander"
+  },
+  {
+    "id": "069",
+    "weapon_type": "Charge Blade",
+    "english_name": "Wicked Edge"
+  },
+  {
+    "id": "070",
+    "weapon_type": "Charge Blade",
+    "english_name": "Gant Blade"
+  },
+  {
+    "id": "071",
+    "weapon_type": "Charge Blade",
+    "english_name": "Axela Blade"
+  },
+  {
+    "id": "072",
+    "weapon_type": "Charge Blade",
+    "english_name": "Giant's Edge"
+  },
+  {
+    "id": "073",
+    "weapon_type": "Charge Blade",
+    "english_name": "Mizuniya Drill"
+  },
+  {
+    "id": "074",
+    "weapon_type": "Charge Blade",
+    "english_name": "Snowy Veil"
+  },
+  {
+    "id": "075",
+    "weapon_type": "Charge Blade",
+    "english_name": "Desertfall"
+  },
+  {
+    "id": "076",
+    "weapon_type": "Charge Blade",
+    "english_name": "Poison Blade"
+  },
+  {
+    "id": "077",
+    "weapon_type": "Charge Blade",
+    "english_name": "Guardian Blade"
+  },
+  {
+    "id": "078",
+    "weapon_type": "Charge Blade",
+    "english_name": "Type 31 Wyvernslayer"
+  },
+  {
+    "id": "079",
+    "weapon_type": "Charge Blade",
+    "english_name": "Lagia Storm"
+  },
+  {
+    "id": "080",
+    "weapon_type": "Charge Blade",
+    "english_name": "Lava's Veil"
+  },
+  {
+    "id": "081",
+    "weapon_type": "Charge Blade",
+    "english_name": "Altostratus Blade"
+  },
+  {
+    "id": "082",
+    "weapon_type": "Charge Blade",
+    "english_name": "Bone Blade"
+  },
+  {
+    "id": "083",
+    "weapon_type": "Charge Blade",
+    "english_name": "Poisonous Veil"
+  },
+  {
+    "id": "084",
+    "weapon_type": "Charge Blade",
+    "english_name": "Worn C. Blade"
+  },
+  {
+    "id": "085",
+    "weapon_type": "Charge Blade",
+    "english_name": "Chrono Gear"
+  },
+  {
+    "id": "086",
+    "weapon_type": "Charge Blade",
+    "english_name": "Chameleos C. Blade"
+  },
+  {
+    "id": "087",
+    "weapon_type": "Charge Blade",
+    "english_name": "Tigrex Divide"
+  },
+  {
+    "id": "088",
+    "weapon_type": "Charge Blade",
+    "english_name": "Rudra Divide"
+  },
+  {
+    "id": "089",
+    "weapon_type": "Charge Blade",
+    "english_name": "Dear Regina"
+  },
+  {
+    "id": "090",
+    "weapon_type": "Charge Blade",
+    "english_name": "Ashen Demander"
+  },
+  {
+    "id": "091",
+    "weapon_type": "Charge Blade",
+    "english_name": "Dreaded Blade"
+  },
+  {
+    "id": "092",
+    "weapon_type": "Charge Blade",
+    "english_name": "Hero Strongarm"
+  },
+  {
+    "id": "093",
+    "weapon_type": "Charge Blade",
+    "english_name": "Cuddly Cat"
+  },
+  {
+    "id": "094",
+    "weapon_type": "Charge Blade",
+    "english_name": "Vaik Veil"
+  },
+  {
+    "id": "095",
+    "weapon_type": "Charge Blade",
+    "english_name": "Mandible Blade"
+  },
+  {
+    "id": "096",
+    "weapon_type": "Charge Blade",
+    "english_name": "Pizzaxe"
+  },
+  {
+    "id": "097",
+    "weapon_type": "Charge Blade",
+    "english_name": "Silverwing C.Blade"
+  },
+  {
+    "id": "098",
+    "weapon_type": "Charge Blade",
+    "english_name": "Jewelled Guard"
+  },
+  {
+    "id": "099",
+    "weapon_type": "Charge Blade",
+    "english_name": "Zephyr Volt"
+  },
+  {
+    "id": "100",
+    "weapon_type": "Charge Blade",
+    "english_name": "Koinryusui"
+  },
+  {
+    "id": "101",
+    "weapon_type": "Charge Blade",
+    "english_name": "Frostpeak Guard"
+  },
+  {
+    "id": "102",
+    "weapon_type": "Charge Blade",
+    "english_name": "Massacre Arms"
+  },
+  {
+    "id": "103",
+    "weapon_type": "Charge Blade",
+    "english_name": "Shredclaw C.Blade"
+  },
+  {
+    "id": "104",
+    "weapon_type": "Charge Blade",
+    "english_name": "Wolversofer"
+  },
+  {
+    "id": "105",
+    "weapon_type": "Charge Blade",
+    "english_name": "Vermillion Veil"
+  },
+  {
+    "id": "106",
+    "weapon_type": "Charge Blade",
+    "english_name": "Barroth Guard"
+  },
+  {
+    "id": "107",
+    "weapon_type": "Charge Blade",
+    "english_name": "Alatreon C.Blade"
+  },
+  {
+    "id": "108",
+    "weapon_type": "Charge Blade",
+    "english_name": "Unsolved C.Blade"
+  },
+  {
+    "id": "109",
+    "weapon_type": "Charge Blade",
+    "english_name": "Penyoax"
+  },
+  {
+    "id": "110",
+    "weapon_type": "Charge Blade",
+    "english_name": "Elder Arms"
+  }
+]

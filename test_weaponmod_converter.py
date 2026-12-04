@@ -379,12 +379,15 @@ class WeaponModConverterTests(unittest.TestCase):
 
     def test_mod_preview_json_contains_reconstructed_triangles(self):
         template = ROOT / "work" / "025" / "weapon" / "w07" / "swo025" / "ken025.mod"
-        meshes = converter.decode_mod_preview(template.read_bytes())
-        self.assertEqual(len(meshes), len(converter.parse_mod(template.read_bytes())["mesh_table"]))
+        data = template.read_bytes()
+        info = converter.parse_mod(data)
+        meshes = converter.decode_mod_preview(data)
+        self.assertEqual(len(meshes), len(info["mesh_table"]))
         self.assertEqual(
             sum(len(mesh["triangles"]) for mesh in meshes),
-            converter.parse_mod(template.read_bytes())["edges"],
+            info["edges"],
         )
+        preview_names = {mesh["name"] for mesh in meshes}
         for mesh in meshes:
             self.assertTrue(mesh["triangles"])
             self.assertTrue(all(
@@ -392,12 +395,116 @@ class WeaponModConverterTests(unittest.TestCase):
                 for triangle in mesh["triangles"]
                 for index in triangle
             ))
+            self.assertEqual(len(mesh["normals"]), len(mesh["positions"]))
+            self.assertTrue(all(
+                np.isclose(np.linalg.norm(normal), 1.0, atol=1e-5)
+                for normal in mesh["normals"]
+            ))
+            self.assertIn("uvs", mesh)
+            if mesh["uvs"] is not None:
+                self.assertEqual(len(mesh["uvs"]), len(mesh["positions"]))
+                self.assertTrue(all(
+                    len(uv) == 2 and all(np.isfinite(value) for value in uv)
+                    for uv in mesh["uvs"]
+                ))
+                mesh_info = info["mesh_table"][int(mesh["name"].split("_")[1])]
+                uv_offset = converter.MOD_PREVIEW_UV_OFFSETS[int(mesh_info["format"])]
+                vertex_offset = (
+                    int(info["vertex_buffer_offset"])
+                    + int(mesh_info["stream_offset"])
+                    + int(mesh_info["vertex_start"]) * int(mesh_info["stride"])
+                )
+                first_uv = struct.unpack_from("<2e", data, vertex_offset + uv_offset)
+                np.testing.assert_allclose(
+                    mesh["uvs"][0],
+                    [first_uv[0], 1.0 - first_uv[1]],
+                    atol=1e-6,
+                )
+        preview_formats = {
+            int(mesh_info["format"])
+            for mesh_info in info["mesh_table"]
+            if f"Mesh_{int(mesh_info['id']):03d}" in preview_names
+        }
+        self.assertIn(0xB3921020, preview_formats)
+        self.assertIn(0xCBF6C01A, preview_formats)
         with tempfile.TemporaryDirectory() as temp_dir:
             output = Path(temp_dir) / "reference.json"
             converter.export_mod_preview_json(template, output)
             payload = json.loads(output.read_text(encoding="utf-8"))
         self.assertEqual(payload["coordinate_space"], "target_blender_rest")
         self.assertEqual(len(payload["meshes"]), len(meshes))
+
+    def test_two027_preview_decodes_c31f_uvs_when_arc_fixture_is_available(self):
+        source = ROOT / "arc" / "w00" / "027.arc"
+        if not source.is_file():
+            self.skipTest("Fixture ARC w00/027 tidak tersedia.")
+        _, entries = converter.read_arc(source)
+        mod_entry = next(
+            entry for entry in entries
+            if converter.TYPE_EXTENSIONS.get(int(entry["type_hash"])) == ".mod"
+            and str(entry["path"]).replace("\\", "/").endswith("/two027")
+        )
+        data = bytes(mod_entry["data"])
+        info = converter.parse_mod(data)
+        previews = converter.decode_mod_preview(data)
+        previews_by_name = {mesh["name"]: mesh for mesh in previews}
+        c31f_meshes = [
+            mesh for mesh in info["mesh_table"]
+            if int(mesh["format"]) == 0xC31F201D
+        ]
+        self.assertTrue(c31f_meshes)
+        self.assertTrue(all(
+            previews_by_name[f"Mesh_{int(mesh['id']):03d}"]["uvs"] is not None
+            for mesh in c31f_meshes
+        ))
+
+    def test_preview_decodes_additional_weapon_vertex_formats(self):
+        samples = (
+            ("w00/176.arc", "two176", {0x0CB68015: None, 0x14D40022: 20}),
+            ("w00/100.arc", "two100", {0xA013501F: 16}),
+            ("w02/054.arc", "ham054", {0x64593025: 20}),
+            ("w03/034.arc", "lan034", {0x1B9A2021: 20}),
+            ("w07/033.arc", "saya033", {0x707FB01C: 16}),
+        )
+        for arc_path, mod_stem, expected_offsets in samples:
+            source = ROOT / "arc" / Path(arc_path)
+            with self.subTest(arc=arc_path):
+                if not source.is_file():
+                    self.skipTest(f"Fixture ARC {arc_path} tidak tersedia.")
+                _, entries = converter.read_arc(source)
+                mod_entry = next(
+                    entry for entry in entries
+                    if converter.TYPE_EXTENSIONS.get(int(entry["type_hash"])) == ".mod"
+                    and str(entry["path"]).replace("\\", "/").endswith(f"/{mod_stem}")
+                )
+                data = bytes(mod_entry["data"])
+                info = converter.parse_mod(data)
+                previews = {
+                    mesh["name"]: mesh for mesh in converter.decode_mod_preview(data)
+                }
+                found_formats = set()
+                for mesh_info in info["mesh_table"]:
+                    format_id = int(mesh_info["format"])
+                    if format_id not in expected_offsets:
+                        continue
+                    found_formats.add(format_id)
+                    preview = previews[f"Mesh_{int(mesh_info['id']):03d}"]
+                    uv_offset = expected_offsets[format_id]
+                    if uv_offset is None:
+                        self.assertIsNone(preview["uvs"])
+                        continue
+                    vertex_offset = (
+                        int(info["vertex_buffer_offset"])
+                        + int(mesh_info["stream_offset"])
+                        + int(mesh_info["vertex_start"]) * int(mesh_info["stride"])
+                    )
+                    first_uv = struct.unpack_from("<2e", data, vertex_offset + uv_offset)
+                    np.testing.assert_allclose(
+                        preview["uvs"][0],
+                        [first_uv[0], 1.0 - first_uv[1]],
+                        atol=1e-6,
+                    )
+                self.assertEqual(found_formats, set(expected_offsets))
 
     def test_025_weapon_models_roundtrip_and_patch_supported_vertex_formats(self):
         _, entries = converter.read_arc(ROOT / "025.arc")
@@ -549,6 +656,151 @@ class WeaponModConverterTests(unittest.TestCase):
                     hierarchy,
                 )
                 self.assertTrue(all(len(bone["absolute_matrix"]) == 16 for bone in info["bone_table"]))
+
+    def test_writer_preserves_rigid_assignments_to_three_target_bones(self):
+        _, entries = converter.read_arc(ROOT / "arc" / "w14" / "001.arc")
+        shield_data = next(
+            bytes(entry["data"])
+            for entry in entries
+            if converter.TYPE_EXTENSIONS.get(int(entry["type_hash"])) == ".mod"
+            and str(entry["path"]).replace("\\", "/").endswith("/sld001")
+        )
+        shield_info = converter.parse_mod(shield_data)
+        self.assertEqual(shield_info["bones"], 3)
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp = Path(temp_dir)
+            template_data = bytearray(shield_data)
+            bones_offset = int(shield_info["bones_offset"])
+            template_data[bones_offset + 24], template_data[bones_offset + 48] = 2, 1
+            template = temp / "three_bone_template.mod"
+            template.write_bytes(template_data)
+            template_info = converter.parse_mod(template_data)
+            target_bones = [
+                {
+                    "index": index,
+                    "id": bone["id"],
+                    "parent": bone["parent"],
+                    "local_matrix": list(bone["local_matrix"]),
+                    "absolute_matrix": list(bone["absolute_matrix"]),
+                }
+                for index, bone in enumerate(template_info["bone_table"])
+            ]
+            bind_matrices = converter._target_bone_world_matrices(
+                template_info["bone_table"]
+            )
+            source_bones = []
+            for index, (bone, bind_matrix) in enumerate(
+                zip(template_info["bone_table"], bind_matrices)
+            ):
+                source_bones.append({
+                    "index": index,
+                    "name": f"SourceBone_{index}",
+                    "parent": bone["parent"],
+                    "bind_world": bind_matrix.tolist(),
+                    "inverse_bind": np.linalg.inv(bind_matrix).tolist(),
+                })
+            positions = []
+            bone_weights = []
+            triangles = []
+            for index in range(3):
+                offset = index * 0.3
+                vertex_start = len(positions)
+                positions.extend([
+                    [offset, 0.0, 0.0],
+                    [offset + 0.2, 0.0, 0.0],
+                    [offset, 0.2, 0.0],
+                ])
+                bone_weights.extend([[[index, 1.0]]] * 3)
+                triangles.append([
+                    vertex_start,
+                    vertex_start + 1,
+                    vertex_start + 2,
+                ])
+            source_payload = {
+                "schema_version": 1,
+                "coordinate_space": "blender_world_rest",
+                "source": "synthetic-three-bone-source",
+                "source_format": "synthetic",
+                "template": str(template),
+                "source_skeleton": {"name": "SourceRig", "bones": source_bones},
+                "target_skeleton": {
+                    "bone_count": len(target_bones),
+                    "bones": target_bones,
+                },
+                "meshes": [{
+                    "name": "RigidParts",
+                    "positions": positions,
+                    "normals": [[0.0, 0.0, 1.0]] * len(positions),
+                    "uv": [
+                        [0.0, 0.0], [1.0, 0.0], [0.0, 1.0],
+                    ] * 3,
+                    "bone_weights": bone_weights,
+                    "triangles": triangles,
+                }],
+            }
+            source = temp / "three_bone_source.json"
+            source.write_text(json.dumps(source_payload), encoding="utf-8")
+            bone_map_path = temp / "three_bone_map.json"
+            converter.create_bone_map_template(source, bone_map_path)
+            bone_map = json.loads(bone_map_path.read_text(encoding="utf-8"))
+            for mapping in bone_map["mapping"]:
+                mapping["target_index"] = mapping["source_index"]
+            bone_map_path.write_text(json.dumps(bone_map), encoding="utf-8")
+            retargeted = temp / "three_bone_retargeted.json"
+            converter.retarget_weapon_source_json(
+                source,
+                retargeted,
+                bone_mode="manual",
+                bone_map_path=bone_map_path,
+                scale_mode="factor",
+            )
+            output = temp / "three_bone_output.mod"
+            converter.build_weapon_mod_from_json(retargeted, output)
+
+            output_data = output.read_bytes()
+            output_info = converter.parse_mod(output_data)
+            self.assertEqual(
+                [bone["id"] for bone in output_info["bone_table"]],
+                [0, 2, 1],
+            )
+            self.assertEqual(output_info["meshes"], 1)
+            mesh = output_info["mesh_table"][0]
+            vertex_start = (
+                int(output_info["vertex_buffer_offset"])
+                + int(mesh["stream_offset"])
+                + int(mesh["vertex_start"]) * int(mesh["stride"])
+            )
+            encoded_bones = [
+                struct.unpack_from(
+                    "<H",
+                    output_data,
+                    vertex_start + vertex_index * int(mesh["stride"]) + 6,
+                )[0]
+                for vertex_index in range(int(mesh["vertex_count"]))
+            ]
+            self.assertEqual(encoded_bones, [0] * 3 + [2] * 3 + [1] * 3)
+            envelope_offset = (
+                int(output_info["meshes_offset"])
+                + int(output_info["meshes"]) * 48
+            )
+            self.assertEqual(
+                struct.unpack_from("<I", output_data, envelope_offset)[0],
+                0,
+            )
+
+            mixed_payload = json.loads(retargeted.read_text(encoding="utf-8"))
+            mixed_payload["meshes"][0]["bone_weights"][0] = [
+                [0, 0.5],
+                [1, 0.5],
+            ]
+            mixed_json = temp / "mixed_weight_retargeted.json"
+            mixed_json.write_text(json.dumps(mixed_payload), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "satu influence penuh per vertex"):
+                converter.build_weapon_mod_from_json(
+                    mixed_json,
+                    temp / "unsupported_mixed_weight.mod",
+                )
 
     def test_retarget_json_auto_root_fit_and_manual_mapping(self):
         template = ROOT / "work" / "002" / "weapon" / "w01" / "one002" / "one002.mod"

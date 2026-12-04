@@ -1,0 +1,412 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Bone Staff"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Indigo Flash"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Leumundslist"
+  },
+  {
+    "id": "004",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Heaven's Rath Glaive"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Stealth Glaive"
+  },
+  {
+    "id": "007",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Metal Mauler"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Sturdy Glaive"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Assault Glaive"
+  },
+  {
+    "id": "011",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Le Traqueur"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Black Rod"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Dios Rod"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Sect Happa"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Ukanlos Staff"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Caster's Rod"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Daora's Entom"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Needle Ivy"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Neve Rod"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Shell Intoner"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Diablos Rod"
+  },
+  {
+    "id": "024",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Altair"
+  },
+  {
+    "id": "026",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Seditious Breaker"
+  },
+  {
+    "id": "027",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Trim Happa"
+  },
+  {
+    "id": "028",
+    "weapon_type": "Insect Glaive",
+    "english_name": "List/Confiance"
+  },
+  {
+    "id": "029",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Lightbreak Press"
+  },
+  {
+    "id": "030",
+    "weapon_type": "Insect Glaive",
+    "english_name": "True Fatalis Providence"
+  },
+  {
+    "id": "031",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Demonlord Cudgel"
+  },
+  {
+    "id": "032",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Blossomajesty"
+  },
+  {
+    "id": "033",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Boltbrute"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Mind Stick"
+  },
+  {
+    "id": "045",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Fatalis Soldier"
+  },
+  {
+    "id": "046",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Sky-high Glaive"
+  },
+  {
+    "id": "047",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Deep Blue Glaive"
+  },
+  {
+    "id": "048",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Demolition Press"
+  },
+  {
+    "id": "069",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Aladdin's Wand"
+  },
+  {
+    "id": "070",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Conviction Glaive J"
+  },
+  {
+    "id": "071",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Petrified Rod"
+  },
+  {
+    "id": "072",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Obsidian Rod"
+  },
+  {
+    "id": "073",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Fader Rod"
+  },
+  {
+    "id": "074",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Flaming Teuza"
+  },
+  {
+    "id": "075",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Skeletal Cudgel"
+  },
+  {
+    "id": "076",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Polaris Zimbal"
+  },
+  {
+    "id": "077",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Astalos Cudgel"
+  },
+  {
+    "id": "078",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Giant's Cudgel"
+  },
+  {
+    "id": "079",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Fox Halberd"
+  },
+  {
+    "id": "080",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Azure Bayonet"
+  },
+  {
+    "id": "081",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Wardance Cudgel"
+  },
+  {
+    "id": "082",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Rage Cudgel"
+  },
+  {
+    "id": "083",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Royal Bloom"
+  },
+  {
+    "id": "084",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Kut-Ku Pike"
+  },
+  {
+    "id": "085",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Bolt Chamber"
+  },
+  {
+    "id": "086",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Fin Harpoon"
+  },
+  {
+    "id": "087",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Crimson Fury"
+  },
+  {
+    "id": "088",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Flaming Halberd"
+  },
+  {
+    "id": "089",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Alatreon Dragonspire"
+  },
+  {
+    "id": "090",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Deathport Staff"
+  },
+  {
+    "id": "091",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Sand Anchor"
+  },
+  {
+    "id": "092",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Hidden Scythe"
+  },
+  {
+    "id": "093",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Nightfall Scythe"
+  },
+  {
+    "id": "094",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Stonefist Caster"
+  },
+  {
+    "id": "095",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Ashen Teuza"
+  },
+  {
+    "id": "096",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Grobo Blow"
+  },
+  {
+    "id": "097",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Iron Bayonet"
+  },
+  {
+    "id": "098",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Arcane Strike"
+  },
+  {
+    "id": "099",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Acorn Rod"
+  },
+  {
+    "id": "100",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Push Broom"
+  },
+  {
+    "id": "101",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Magia Pitareen"
+  },
+  {
+    "id": "102",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Hortadent"
+  },
+  {
+    "id": "103",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Garia Club"
+  },
+  {
+    "id": "104",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Spear of the Beast"
+  },
+  {
+    "id": "105",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Silverwing Glaive"
+  },
+  {
+    "id": "106",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Jewelled Glaive"
+  },
+  {
+    "id": "107",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Zephyr Extreme"
+  },
+  {
+    "id": "108",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Shunshu Shushi"
+  },
+  {
+    "id": "109",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Frostpeak Club"
+  },
+  {
+    "id": "110",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Massacre Rod"
+  },
+  {
+    "id": "111",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Shredclaw Rod"
+  },
+  {
+    "id": "112",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Fatalis Rod"
+  },
+  {
+    "id": "113",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Graviafaren"
+  },
+  {
+    "id": "114",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Misery Cloud"
+  },
+  {
+    "id": "115",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Unsolved Rod"
+  },
+  {
+    "id": "116",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Eldra Glaive"
+  },
+  {
+    "id": "117",
+    "weapon_type": "Insect Glaive",
+    "english_name": "Elder Rod"
+  }
+]

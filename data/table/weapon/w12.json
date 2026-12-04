@@ -1,0 +1,552 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Striped Dragonga"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Usurper's Growl"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Akantor Horn"
+  },
+  {
+    "id": "004",
+    "weapon_type": "Hunting Horn",
+    "english_name": "War Bongo"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Hunting Horn",
+    "english_name": "War Drum"
+  },
+  {
+    "id": "006",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Khezu Horn"
+  },
+  {
+    "id": "007",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Bone Horn"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Velociprey Balloon"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Black Lute"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Basarios Rock"
+  },
+  {
+    "id": "011",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Volcanic Rock"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Vicello Nulo"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Vicello Nulo (G)"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Vicello Nulo (R)"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Vicello Nulo (W)"
+  },
+  {
+    "id": "013",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Raven Shamisen"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Valkyrie Chordmaker"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Metal Bagpipe"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Heavy Bagpipe"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Magia Charm"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Worn Horn"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Avenir's Music Box"
+  },
+  {
+    "id": "025",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Dios Bell"
+  },
+  {
+    "id": "026",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Hunter's Horn"
+  },
+  {
+    "id": "027",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Fatalis Ancient Lied"
+  },
+  {
+    "id": "030",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Kecha Whappa"
+  },
+  {
+    "id": "032",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Danger Call"
+  },
+  {
+    "id": "033",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Demolition Chime"
+  },
+  {
+    "id": "034",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Kummerklang"
+  },
+  {
+    "id": "036",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Swell Shell"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Gold Chordmaker"
+  },
+  {
+    "id": "038",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Kecha Thumpa"
+  },
+  {
+    "id": "039",
+    "weapon_type": "Hunting Horn",
+    "english_name": "La Sépulture"
+  },
+  {
+    "id": "040",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Hazardous Call"
+  },
+  {
+    "id": "063",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Megaphone"
+  },
+  {
+    "id": "065",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Blitz Works"
+  },
+  {
+    "id": "066",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Teostra's Tiple"
+  },
+  {
+    "id": "067",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Poli'ahu Pipe"
+  },
+  {
+    "id": "068",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Denden Daiko"
+  },
+  {
+    "id": "069",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Daora's Taus"
+  },
+  {
+    "id": "070",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Vadya Muse"
+  },
+  {
+    "id": "072",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Seditious Warhorn"
+  },
+  {
+    "id": "073",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Vile Shamisen"
+  },
+  {
+    "id": "074",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Rugueux/Cri"
+  },
+  {
+    "id": "075",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Lightbreak Timbre"
+  },
+  {
+    "id": "080",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Ukanlos Horned Flute"
+  },
+  {
+    "id": "081",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Blessed Ocarina"
+  },
+  {
+    "id": "082",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Shell Castanet"
+  },
+  {
+    "id": "095",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Glass Royale"
+  },
+  {
+    "id": "096",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Handmade Frog"
+  },
+  {
+    "id": "098",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Petrified Horn"
+  },
+  {
+    "id": "099",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Obsidian Horn"
+  },
+  {
+    "id": "100",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Fool's Harp"
+  },
+  {
+    "id": "101",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Hell Horn"
+  },
+  {
+    "id": "102",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Skeletal Melody"
+  },
+  {
+    "id": "103",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Polaris Wraith"
+  },
+  {
+    "id": "104",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Emerald Flap"
+  },
+  {
+    "id": "105",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Giant's Koto"
+  },
+  {
+    "id": "106",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Poetic Bell"
+  },
+  {
+    "id": "107",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Crimson Horn"
+  },
+  {
+    "id": "108",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Pierce Horn"
+  },
+  {
+    "id": "109",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Royal Horn"
+  },
+  {
+    "id": "110",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Hardened Horn"
+  },
+  {
+    "id": "111",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Tomb Horn"
+  },
+  {
+    "id": "112",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Seize Horn"
+  },
+  {
+    "id": "113",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Nightfall Horn"
+  },
+  {
+    "id": "114",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Raiden Horn"
+  },
+  {
+    "id": "115",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Magma Horn"
+  },
+  {
+    "id": "116",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Geode Horn"
+  },
+  {
+    "id": "117",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Bull Grunt"
+  },
+  {
+    "id": "118",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Dodotto Horn"
+  },
+  {
+    "id": "119",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Demon Block"
+  },
+  {
+    "id": "120",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Mountain Crusher"
+  },
+  {
+    "id": "121",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Iron Horn"
+  },
+  {
+    "id": "122",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Azumand Wind"
+  },
+  {
+    "id": "123",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Bherna Chime"
+  },
+  {
+    "id": "124",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Cornupion"
+  },
+  {
+    "id": "125",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Kut-Ku's Song"
+  },
+  {
+    "id": "126",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Poisoned Capri"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Yukumo Flute"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Yukumo Pureflute"
+  },
+  {
+    "id": "128",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Giaprey Balloon"
+  },
+  {
+    "id": "129",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Sonic Glass"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Velocidrome Balloon"
+  },
+  {
+    "id": "131",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Zurogong Primo"
+  },
+  {
+    "id": "132",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Droth Drone"
+  },
+  {
+    "id": "133",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Type 63 Warmonica"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Hidden Harmonic"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Lagia Horn"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Brazengaita"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Lava Alphorn"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Agnakdion"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Autumn Lute"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Airship Horn"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Larinoth Ocarina"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Poison Fungasax"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Silverwing Horn"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Jewelled Horn"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Zephyr Flap"
+  },
+  {
+    "id": "147",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Senri Ketsugen"
+  },
+  {
+    "id": "148",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Frostpeak Chord"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Shredclaw Horn"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Wolverion"
+  },
+  {
+    "id": "151",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Vulcan Lied"
+  },
+  {
+    "id": "152",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Unsolved Horn"
+  },
+  {
+    "id": "153",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Mosca Commemorative"
+  },
+  {
+    "id": "154",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Bariguiro"
+  },
+  {
+    "id": "155",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Sandpipe"
+  },
+  {
+    "id": "156",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Sandsinger"
+  },
+  {
+    "id": "157",
+    "weapon_type": "Hunting Horn",
+    "english_name": "Elder Horn"
+  }
+]

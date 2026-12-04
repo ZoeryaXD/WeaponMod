@@ -1,0 +1,632 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Lance",
+    "english_name": "Iron Lance"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Lance",
+    "english_name": "Thane Lance"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Lance",
+    "english_name": "Paladin Lance"
+  },
+  {
+    "id": "004",
+    "weapon_type": "Lance",
+    "english_name": "Babel Spear"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Lance",
+    "english_name": "Bone Lance"
+  },
+  {
+    "id": "006",
+    "weapon_type": "Lance",
+    "english_name": "Dark Lance"
+  },
+  {
+    "id": "007",
+    "weapon_type": "Lance",
+    "english_name": "Fragrance"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Lance",
+    "english_name": "Tusk Lance"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Lance",
+    "english_name": "Twistcrawl"
+  },
+  {
+    "id": "011",
+    "weapon_type": "Lance",
+    "english_name": "Spiked Spear"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Lance",
+    "english_name": "Venom Lance"
+  },
+  {
+    "id": "013",
+    "weapon_type": "Lance",
+    "english_name": "Diablos Lance"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Lance",
+    "english_name": "Demon Lance"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Lance",
+    "english_name": "Blue Crater"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Lance",
+    "english_name": "Icesteel Spear"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Lance",
+    "english_name": "Grief Lance"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Lance",
+    "english_name": "Rusted Lance"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Lance",
+    "english_name": "Worn Spear"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Lance",
+    "english_name": "Undertaker"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Lance",
+    "english_name": "Skyscraper"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Lance",
+    "english_name": "Incessant Raven"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Lance",
+    "english_name": "Teostra's Howl"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Lance",
+    "english_name": "W. Fatalis Lance"
+  },
+  {
+    "id": "024",
+    "weapon_type": "Lance",
+    "english_name": "Dark"
+  },
+  {
+    "id": "025",
+    "weapon_type": "Lance",
+    "english_name": "Sharq Byte"
+  },
+  {
+    "id": "026",
+    "weapon_type": "Lance",
+    "english_name": "Tiger Stinger"
+  },
+  {
+    "id": "027",
+    "weapon_type": "Lance",
+    "english_name": "Omnivicious"
+  },
+  {
+    "id": "028",
+    "weapon_type": "Lance",
+    "english_name": "Red Tail"
+  },
+  {
+    "id": "029",
+    "weapon_type": "Lance",
+    "english_name": "Usurper's Coming"
+  },
+  {
+    "id": "030",
+    "weapon_type": "Lance",
+    "english_name": "Steel Knight's Pike"
+  },
+  {
+    "id": "031",
+    "weapon_type": "Lance",
+    "english_name": "Expelger"
+  },
+  {
+    "id": "032",
+    "weapon_type": "Lance",
+    "english_name": "Black Lance"
+  },
+  {
+    "id": "033",
+    "weapon_type": "Lance",
+    "english_name": "Aqua Spear"
+  },
+  {
+    "id": "034",
+    "weapon_type": "Lance",
+    "english_name": "Eiferschild"
+  },
+  {
+    "id": "035",
+    "weapon_type": "Lance",
+    "english_name": "Drill Lance"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Lance",
+    "english_name": "Frontrider Lance"
+  },
+  {
+    "id": "038",
+    "weapon_type": "Lance",
+    "english_name": "Dios Stinger"
+  },
+  {
+    "id": "039",
+    "weapon_type": "Lance",
+    "english_name": "Twisting Crawler"
+  },
+  {
+    "id": "040",
+    "weapon_type": "Lance",
+    "english_name": "L'Egide"
+  },
+  {
+    "id": "043",
+    "weapon_type": "Lance",
+    "english_name": "Expelgouger"
+  },
+  {
+    "id": "046",
+    "weapon_type": "Lance",
+    "english_name": "Gravios Spear"
+  },
+  {
+    "id": "048",
+    "weapon_type": "Lance",
+    "english_name": "Silver Prominence"
+  },
+  {
+    "id": "049",
+    "weapon_type": "Lance",
+    "english_name": "Carnivicious"
+  },
+  {
+    "id": "051",
+    "weapon_type": "Lance",
+    "english_name": "Thunderspear"
+  },
+  {
+    "id": "052",
+    "weapon_type": "Lance",
+    "english_name": "Ruiner Lance"
+  },
+  {
+    "id": "053",
+    "weapon_type": "Lance",
+    "english_name": "Demolition Lance"
+  },
+  {
+    "id": "080",
+    "weapon_type": "Lance",
+    "english_name": "Brain Fox"
+  },
+  {
+    "id": "081",
+    "weapon_type": "Lance",
+    "english_name": "Harbah Lance"
+  },
+  {
+    "id": "083",
+    "weapon_type": "Lance",
+    "english_name": "Seditious Lance"
+  },
+  {
+    "id": "084",
+    "weapon_type": "Lance",
+    "english_name": "Incessant Evil"
+  },
+  {
+    "id": "085",
+    "weapon_type": "Lance",
+    "english_name": "Anesto/Falsch"
+  },
+  {
+    "id": "086",
+    "weapon_type": "Lance",
+    "english_name": "Lightbreak Lance"
+  },
+  {
+    "id": "087",
+    "weapon_type": "Lance",
+    "english_name": "Demonlord Spear"
+  },
+  {
+    "id": "094",
+    "weapon_type": "Lance",
+    "english_name": "Ukanlos Calamity"
+  },
+  {
+    "id": "095",
+    "weapon_type": "Lance",
+    "english_name": "Bone Claw Lance"
+  },
+  {
+    "id": "111",
+    "weapon_type": "Lance",
+    "english_name": "Petrified Lance"
+  },
+  {
+    "id": "112",
+    "weapon_type": "Lance",
+    "english_name": "Obsidian Lance"
+  },
+  {
+    "id": "113",
+    "weapon_type": "Lance",
+    "english_name": "Cross Coloris"
+  },
+  {
+    "id": "114",
+    "weapon_type": "Lance",
+    "english_name": "Svarog Blazer"
+  },
+  {
+    "id": "115",
+    "weapon_type": "Lance",
+    "english_name": "Skeletal Lance"
+  },
+  {
+    "id": "116",
+    "weapon_type": "Lance",
+    "english_name": "Astral Capricorn"
+  },
+  {
+    "id": "117",
+    "weapon_type": "Lance",
+    "english_name": "Verdant Tail"
+  },
+  {
+    "id": "118",
+    "weapon_type": "Lance",
+    "english_name": "Giant's Jouster"
+  },
+  {
+    "id": "119",
+    "weapon_type": "Lance",
+    "english_name": "Hana mo Hana Nare"
+  },
+  {
+    "id": "120",
+    "weapon_type": "Lance",
+    "english_name": "Stonefist Lance"
+  },
+  {
+    "id": "121",
+    "weapon_type": "Lance",
+    "english_name": "Dreadqueen Thorn"
+  },
+  {
+    "id": "122",
+    "weapon_type": "Lance",
+    "english_name": "Incessant Calamity"
+  },
+  {
+    "id": "123",
+    "weapon_type": "Lance",
+    "english_name": "Groad Tail"
+  },
+  {
+    "id": "124",
+    "weapon_type": "Lance",
+    "english_name": "Rudra Stinger"
+  },
+  {
+    "id": "125",
+    "weapon_type": "Lance",
+    "english_name": "Gale Stinger"
+  },
+  {
+    "id": "126",
+    "weapon_type": "Lance",
+    "english_name": "Thunderlord Tenrai"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Lance",
+    "english_name": "Svarog Boomer"
+  },
+  {
+    "id": "128",
+    "weapon_type": "Lance",
+    "english_name": "Type 43 Dragonlance"
+  },
+  {
+    "id": "129",
+    "weapon_type": "Lance",
+    "english_name": "Volvi Stroke"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Lance",
+    "english_name": "Fondue Lance"
+  },
+  {
+    "id": "131",
+    "weapon_type": "Lance",
+    "english_name": "Blimp Lance"
+  },
+  {
+    "id": "132",
+    "weapon_type": "Lance",
+    "english_name": "Alacrantze"
+  },
+  {
+    "id": "133",
+    "weapon_type": "Lance",
+    "english_name": "Lava Cone"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Lance",
+    "english_name": "Squire Spear"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Lance",
+    "english_name": "Estoc"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Lance",
+    "english_name": "Dragon Rider Spear"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Lance",
+    "english_name": "Growling Wyvern"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Lance",
+    "english_name": "Longhorn Spear"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Lance",
+    "english_name": "Barbarian Tusk"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Lance",
+    "english_name": "Barbaroi Tusk"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Lance",
+    "english_name": "Giant Tusk"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Lance",
+    "english_name": "Yukumo Lance"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Lance",
+    "english_name": "Yukumo Purelance"
+  },
+  {
+    "id": "143",
+    "weapon_type": "Lance",
+    "english_name": "Native Spear"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Lance",
+    "english_name": "Vacuum Striker"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Lance",
+    "english_name": "Noble Fragrance"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Lance",
+    "english_name": "Plegis Needle"
+  },
+  {
+    "id": "147",
+    "weapon_type": "Lance",
+    "english_name": "Black Belt Lance"
+  },
+  {
+    "id": "148",
+    "weapon_type": "Lance",
+    "english_name": "Expert Lance"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Lance",
+    "english_name": "Ploshasta"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Lance",
+    "english_name": "Wild Boar Lance"
+  },
+  {
+    "id": "151",
+    "weapon_type": "Lance",
+    "english_name": "Ludroth Bone Spear"
+  },
+  {
+    "id": "152",
+    "weapon_type": "Lance",
+    "english_name": "Spiral Lance"
+  },
+  {
+    "id": "153",
+    "weapon_type": "Lance",
+    "english_name": "Naag Serpentblade"
+  },
+  {
+    "id": "154",
+    "weapon_type": "Lance",
+    "english_name": "Hidden Stinger"
+  },
+  {
+    "id": "155",
+    "weapon_type": "Lance",
+    "english_name": "Ceanataur Stinger"
+  },
+  {
+    "id": "156",
+    "weapon_type": "Lance",
+    "english_name": "Acrus Lance"
+  },
+  {
+    "id": "157",
+    "weapon_type": "Lance",
+    "english_name": "Doris Spear"
+  },
+  {
+    "id": "158",
+    "weapon_type": "Lance",
+    "english_name": "Rockabye Spear"
+  },
+  {
+    "id": "159",
+    "weapon_type": "Lance",
+    "english_name": "Boros Spear"
+  },
+  {
+    "id": "160",
+    "weapon_type": "Lance",
+    "english_name": "Spiral Heat"
+  },
+  {
+    "id": "161",
+    "weapon_type": "Lance",
+    "english_name": "Alatreon Lance"
+  },
+  {
+    "id": "162",
+    "weapon_type": "Lance",
+    "english_name": "Ominous Cloud"
+  },
+  {
+    "id": "163",
+    "weapon_type": "Lance",
+    "english_name": "Guardian Lance"
+  },
+  {
+    "id": "164",
+    "weapon_type": "Lance",
+    "english_name": "Silverwing Spear"
+  },
+  {
+    "id": "165",
+    "weapon_type": "Lance",
+    "english_name": "Jewelled Lance"
+  },
+  {
+    "id": "166",
+    "weapon_type": "Lance",
+    "english_name": "Zephyr Tail"
+  },
+  {
+    "id": "167",
+    "weapon_type": "Lance",
+    "english_name": "Hikarakuyo"
+  },
+  {
+    "id": "168",
+    "weapon_type": "Lance",
+    "english_name": "Frostpeak Spear"
+  },
+  {
+    "id": "169",
+    "weapon_type": "Lance",
+    "english_name": "Massacre Horn"
+  },
+  {
+    "id": "170",
+    "weapon_type": "Lance",
+    "english_name": "Shredclaw Stinger"
+  },
+  {
+    "id": "171",
+    "weapon_type": "Lance",
+    "english_name": "Wolver Coloris"
+  },
+  {
+    "id": "172",
+    "weapon_type": "Lance",
+    "english_name": "Unsolved Lance"
+  },
+  {
+    "id": "173",
+    "weapon_type": "Lance",
+    "english_name": "Haiharo"
+  },
+  {
+    "id": "174",
+    "weapon_type": "Lance",
+    "english_name": "Commemorative Baroni"
+  },
+  {
+    "id": "175",
+    "weapon_type": "Lance",
+    "english_name": "Gorgon Lance"
+  },
+  {
+    "id": "176",
+    "weapon_type": "Lance",
+    "english_name": "Vermillion Rim"
+  },
+  {
+    "id": "177",
+    "weapon_type": "Lance",
+    "english_name": "Rugged Lance"
+  },
+  {
+    "id": "178",
+    "weapon_type": "Lance",
+    "english_name": "Spark Plug"
+  },
+  {
+    "id": "179",
+    "weapon_type": "Lance",
+    "english_name": "Stungun Lance"
+  },
+  {
+    "id": "180",
+    "weapon_type": "Lance",
+    "english_name": "Elder Lance"
+  }
+]

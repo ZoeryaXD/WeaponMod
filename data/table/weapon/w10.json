@@ -1,0 +1,537 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Bow",
+    "english_name": "Tigrex Archer"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Bow",
+    "english_name": "Akantor Bow"
+  },
+  {
+    "id": "004",
+    "weapon_type": "Bow",
+    "english_name": "Usurper's Rumble"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Bow",
+    "english_name": "Wild Bow"
+  },
+  {
+    "id": "006",
+    "weapon_type": "Bow",
+    "english_name": "Prominence Bow"
+  },
+  {
+    "id": "007",
+    "weapon_type": "Bow",
+    "english_name": "Queen Blaster"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Bow",
+    "english_name": "Power Wildbow"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Bow",
+    "english_name": "Kut-Ku Stave"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Bow",
+    "english_name": "Khezu Bow"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Bow",
+    "english_name": "Crow Bow"
+  },
+  {
+    "id": "013",
+    "weapon_type": "Bow",
+    "english_name": "Icesteel Bow"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Bow",
+    "english_name": "Beast Thunderbow"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Bow",
+    "english_name": "Bow of Hope & Valor"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Bow",
+    "english_name": "Victory and Glory"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Bow",
+    "english_name": "Kelbi Stingshot"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Bow",
+    "english_name": "Scylla Fist"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Bow",
+    "english_name": "Blue Alighter"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Bow",
+    "english_name": "Bow of Fall & Break"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Bow",
+    "english_name": "Arca Raptora"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Bow",
+    "english_name": "Selene Moonbroken"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Bow",
+    "english_name": "Entbehrung"
+  },
+  {
+    "id": "026",
+    "weapon_type": "Bow",
+    "english_name": "Dios Flier"
+  },
+  {
+    "id": "028",
+    "weapon_type": "Bow",
+    "english_name": "Ala Victoria"
+  },
+  {
+    "id": "029",
+    "weapon_type": "Bow",
+    "english_name": "Le Ravisseur"
+  },
+  {
+    "id": "030",
+    "weapon_type": "Bow",
+    "english_name": "Ice Cold Alighter"
+  },
+  {
+    "id": "031",
+    "weapon_type": "Bow",
+    "english_name": "Scylla Weave"
+  },
+  {
+    "id": "032",
+    "weapon_type": "Bow",
+    "english_name": "Heat Haze"
+  },
+  {
+    "id": "035",
+    "weapon_type": "Bow",
+    "english_name": "Feminine Haze"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Bow",
+    "english_name": "Demolition Bow"
+  },
+  {
+    "id": "038",
+    "weapon_type": "Bow",
+    "english_name": "Hunter's Bow"
+  },
+  {
+    "id": "039",
+    "weapon_type": "Bow",
+    "english_name": "Hunter's Stoutbow"
+  },
+  {
+    "id": "041",
+    "weapon_type": "Bow",
+    "english_name": "Hyperion"
+  },
+  {
+    "id": "042",
+    "weapon_type": "Bow",
+    "english_name": "Morsel Bowfish"
+  },
+  {
+    "id": "072",
+    "weapon_type": "Bow",
+    "english_name": "Hero's Bow"
+  },
+  {
+    "id": "073",
+    "weapon_type": "Bow",
+    "english_name": "Genie's Grimoire"
+  },
+  {
+    "id": "074",
+    "weapon_type": "Bow",
+    "english_name": "Shalya Bow"
+  },
+  {
+    "id": "076",
+    "weapon_type": "Bow",
+    "english_name": "Seditious Arrow"
+  },
+  {
+    "id": "077",
+    "weapon_type": "Bow",
+    "english_name": "Vile Bow"
+  },
+  {
+    "id": "078",
+    "weapon_type": "Bow",
+    "english_name": "Archbeast Thunderbow"
+  },
+  {
+    "id": "079",
+    "weapon_type": "Bow",
+    "english_name": "Obtenir/Perdu"
+  },
+  {
+    "id": "080",
+    "weapon_type": "Bow",
+    "english_name": "Lightbreak Bow"
+  },
+  {
+    "id": "088",
+    "weapon_type": "Bow",
+    "english_name": "Diablos Coilbender"
+  },
+  {
+    "id": "090",
+    "weapon_type": "Bow",
+    "english_name": "Ukanlos Bow"
+  },
+  {
+    "id": "091",
+    "weapon_type": "Bow",
+    "english_name": "Daimyo's Warbow"
+  },
+  {
+    "id": "093",
+    "weapon_type": "Bow",
+    "english_name": "Brazencord"
+  },
+  {
+    "id": "104",
+    "weapon_type": "Bow",
+    "english_name": "Seahorse Harp"
+  },
+  {
+    "id": "105",
+    "weapon_type": "Bow",
+    "english_name": "Bamboo Taketori"
+  },
+  {
+    "id": "106",
+    "weapon_type": "Bow",
+    "english_name": "Despot Sagittus"
+  },
+  {
+    "id": "107",
+    "weapon_type": "Bow",
+    "english_name": "Petrified Bow"
+  },
+  {
+    "id": "108",
+    "weapon_type": "Bow",
+    "english_name": "Obsidian Bow"
+  },
+  {
+    "id": "109",
+    "weapon_type": "Bow",
+    "english_name": "Plume Bow"
+  },
+  {
+    "id": "110",
+    "weapon_type": "Bow",
+    "english_name": "Ashen Wrath"
+  },
+  {
+    "id": "111",
+    "weapon_type": "Bow",
+    "english_name": "Skeletal Bow"
+  },
+  {
+    "id": "112",
+    "weapon_type": "Bow",
+    "english_name": "Polar Avian Bow"
+  },
+  {
+    "id": "113",
+    "weapon_type": "Bow",
+    "english_name": "Lightning Bow"
+  },
+  {
+    "id": "114",
+    "weapon_type": "Bow",
+    "english_name": "Giant's Bow"
+  },
+  {
+    "id": "115",
+    "weapon_type": "Bow",
+    "english_name": "Blessed Rain"
+  },
+  {
+    "id": "116",
+    "weapon_type": "Bow",
+    "english_name": "Crimson Bow"
+  },
+  {
+    "id": "117",
+    "weapon_type": "Bow",
+    "english_name": "Demonic Bow"
+  },
+  {
+    "id": "118",
+    "weapon_type": "Bow",
+    "english_name": "Stonefist Bow"
+  },
+  {
+    "id": "119",
+    "weapon_type": "Bow",
+    "english_name": "Royal Blaster"
+  },
+  {
+    "id": "120",
+    "weapon_type": "Bow",
+    "english_name": "Wicked Bow"
+  },
+  {
+    "id": "121",
+    "weapon_type": "Bow",
+    "english_name": "Dread Bow"
+  },
+  {
+    "id": "122",
+    "weapon_type": "Bow",
+    "english_name": "Rudra Bow"
+  },
+  {
+    "id": "123",
+    "weapon_type": "Bow",
+    "english_name": "Silverwind Bow"
+  },
+  {
+    "id": "124",
+    "weapon_type": "Bow",
+    "english_name": "Rumble Bow"
+  },
+  {
+    "id": "125",
+    "weapon_type": "Bow",
+    "english_name": "Hellish Wrath"
+  },
+  {
+    "id": "126",
+    "weapon_type": "Bow",
+    "english_name": "Grobo Arc"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Bow",
+    "english_name": "Demon Helm Bow"
+  },
+  {
+    "id": "128",
+    "weapon_type": "Bow",
+    "english_name": "Yekla Arc"
+  },
+  {
+    "id": "129",
+    "weapon_type": "Bow",
+    "english_name": "Crystalline Flower"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Bow",
+    "english_name": "Worn Bow"
+  },
+  {
+    "id": "131",
+    "weapon_type": "Bow",
+    "english_name": "Angelbein"
+  },
+  {
+    "id": "132",
+    "weapon_type": "Bow",
+    "english_name": "Felyne Bow"
+  },
+  {
+    "id": "133",
+    "weapon_type": "Bow",
+    "english_name": "Ivory Bow"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Bow",
+    "english_name": "Arachnid Bow"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Bow",
+    "english_name": "Yukumo Bow"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Bow",
+    "english_name": "Yukumo Purebow"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Bow",
+    "english_name": "Arko Nulo (Y)"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Bow",
+    "english_name": "Arko Nulo (W)"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Bow",
+    "english_name": "Blango Fur Bow"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Bow",
+    "english_name": "Sonic Bow"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Bow",
+    "english_name": "Spongia Bow"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Bow",
+    "english_name": "Type 64 Multibow"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Bow",
+    "english_name": "Hidden Bow"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Bow",
+    "english_name": "Bear Blade Bow"
+  },
+  {
+    "id": "143",
+    "weapon_type": "Bow",
+    "english_name": "Abominable Bow"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Bow",
+    "english_name": "Voltsender"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Bow",
+    "english_name": "Alatreon Bow"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Bow",
+    "english_name": "Tempest Nightbow"
+  },
+  {
+    "id": "147",
+    "weapon_type": "Bow",
+    "english_name": "Onyx Bow"
+  },
+  {
+    "id": "148",
+    "weapon_type": "Bow",
+    "english_name": "Chaos Bow"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Bow",
+    "english_name": "Silverwing Greatbow"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Bow",
+    "english_name": "Jewelled Bow"
+  },
+  {
+    "id": "151",
+    "weapon_type": "Bow",
+    "english_name": "Zephyr Bow"
+  },
+  {
+    "id": "152",
+    "weapon_type": "Bow",
+    "english_name": "Rouushorai"
+  },
+  {
+    "id": "153",
+    "weapon_type": "Bow",
+    "english_name": "Frostpeak Bow"
+  },
+  {
+    "id": "154",
+    "weapon_type": "Bow",
+    "english_name": "Massacre Bow"
+  },
+  {
+    "id": "155",
+    "weapon_type": "Bow",
+    "english_name": "Shredclaw Blade Bow"
+  },
+  {
+    "id": "156",
+    "weapon_type": "Bow",
+    "english_name": "Bow of Rage & Disaster"
+  },
+  {
+    "id": "157",
+    "weapon_type": "Bow",
+    "english_name": "Unsolved Bow"
+  },
+  {
+    "id": "158",
+    "weapon_type": "Bow",
+    "english_name": "Kayamba Slinger"
+  },
+  {
+    "id": "159",
+    "weapon_type": "Bow",
+    "english_name": "Dragon Bow Earth"
+  },
+  {
+    "id": "160",
+    "weapon_type": "Bow",
+    "english_name": "Ice Crest"
+  },
+  {
+    "id": "161",
+    "weapon_type": "Bow",
+    "english_name": "Elder Bow"
+  },
+  {
+    "id": "162",
+    "weapon_type": "Bow",
+    "english_name": "Pirate Bow J"
+  },
+  {
+    "id": "163",
+    "weapon_type": "Bow",
+    "english_name": "Ancient Armament"
+  }
+]

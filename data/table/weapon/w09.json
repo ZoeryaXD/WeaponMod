@@ -1,0 +1,572 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Gunlance",
+    "english_name": "Tiger Blast"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Gunlance",
+    "english_name": "Princess Panoply"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Gunlance",
+    "english_name": "Usurper's Roar"
+  },
+  {
+    "id": "004",
+    "weapon_type": "Gunlance",
+    "english_name": "Demon Gunlance"
+  },
+  {
+    "id": "006",
+    "weapon_type": "Gunlance",
+    "english_name": "Iron Gunlance"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Gunlance",
+    "english_name": "White Gunlance"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Gunlance",
+    "english_name": "Akantor Gunlance"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Gunlance",
+    "english_name": "Lagomberator"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Gunlance",
+    "english_name": "Black Smoke Gunlance"
+  },
+  {
+    "id": "013",
+    "weapon_type": "Gunlance",
+    "english_name": "Full Voltage"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Gunlance",
+    "english_name": "Queen's Panoply"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Gunlance",
+    "english_name": "Hard Hitter"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Gunlance",
+    "english_name": "Marine Fisher"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Gunlance",
+    "english_name": "Ravenous Gunlance"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Gunlance",
+    "english_name": "Dios Gunlance"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Gunlance",
+    "english_name": "Shell Gunbird"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Gunlance",
+    "english_name": "Tyrannenarm"
+  },
+  {
+    "id": "024",
+    "weapon_type": "Gunlance",
+    "english_name": "General's Arbalance"
+  },
+  {
+    "id": "025",
+    "weapon_type": "Gunlance",
+    "english_name": "Red Devil Gunlance"
+  },
+  {
+    "id": "028",
+    "weapon_type": "Gunlance",
+    "english_name": "Seadiver"
+  },
+  {
+    "id": "030",
+    "weapon_type": "Gunlance",
+    "english_name": "Icesteel Gunlance"
+  },
+  {
+    "id": "031",
+    "weapon_type": "Gunlance",
+    "english_name": "Demolition Gunlance"
+  },
+  {
+    "id": "033",
+    "weapon_type": "Gunlance",
+    "english_name": "Striker's Gunlance"
+  },
+  {
+    "id": "035",
+    "weapon_type": "Gunlance",
+    "english_name": "Red Rook"
+  },
+  {
+    "id": "036",
+    "weapon_type": "Gunlance",
+    "english_name": "Silver Rook"
+  },
+  {
+    "id": "037",
+    "weapon_type": "Gunlance",
+    "english_name": "Ancient Gyrelance"
+  },
+  {
+    "id": "038",
+    "weapon_type": "Gunlance",
+    "english_name": "Bone Gunlance"
+  },
+  {
+    "id": "039",
+    "weapon_type": "Gunlance",
+    "english_name": "Worn Gunlance"
+  },
+  {
+    "id": "040",
+    "weapon_type": "Gunlance",
+    "english_name": "Obelisk"
+  },
+  {
+    "id": "041",
+    "weapon_type": "Gunlance",
+    "english_name": "Felyoshka"
+  },
+  {
+    "id": "042",
+    "weapon_type": "Gunlance",
+    "english_name": "Noble Gunbird"
+  },
+  {
+    "id": "043",
+    "weapon_type": "Gunlance",
+    "english_name": "Deepbuster"
+  },
+  {
+    "id": "044",
+    "weapon_type": "Gunlance",
+    "english_name": "L'Onde"
+  },
+  {
+    "id": "045",
+    "weapon_type": "Gunlance",
+    "english_name": "Lagomberastrophe"
+  },
+  {
+    "id": "046",
+    "weapon_type": "Gunlance",
+    "english_name": "Blue Devil Uberlance"
+  },
+  {
+    "id": "048",
+    "weapon_type": "Gunlance",
+    "english_name": "Consummate Gunlance"
+  },
+  {
+    "id": "078",
+    "weapon_type": "Gunlance",
+    "english_name": "Platinum Trophy"
+  },
+  {
+    "id": "079",
+    "weapon_type": "Gunlance",
+    "english_name": "Volt Works"
+  },
+  {
+    "id": "080",
+    "weapon_type": "Gunlance",
+    "english_name": "Monsieur Gore"
+  },
+  {
+    "id": "081",
+    "weapon_type": "Gunlance",
+    "english_name": "Jaya Gunlance"
+  },
+  {
+    "id": "083",
+    "weapon_type": "Gunlance",
+    "english_name": "Seditious Gunlance"
+  },
+  {
+    "id": "084",
+    "weapon_type": "Gunlance",
+    "english_name": "Madame Butcher"
+  },
+  {
+    "id": "085",
+    "weapon_type": "Gunlance",
+    "english_name": "Paix/Tyrannie"
+  },
+  {
+    "id": "086",
+    "weapon_type": "Gunlance",
+    "english_name": "Lightbreak Gunlance"
+  },
+  {
+    "id": "087",
+    "weapon_type": "Gunlance",
+    "english_name": "Demonlord Artillery"
+  },
+  {
+    "id": "094",
+    "weapon_type": "Gunlance",
+    "english_name": "W. Fatalis Gunlance"
+  },
+  {
+    "id": "095",
+    "weapon_type": "Gunlance",
+    "english_name": "Eine Wahrheit"
+  },
+  {
+    "id": "096",
+    "weapon_type": "Gunlance",
+    "english_name": "Cornpopper"
+  },
+  {
+    "id": "097",
+    "weapon_type": "Gunlance",
+    "english_name": "Ukanlos Gunlance"
+  },
+  {
+    "id": "098",
+    "weapon_type": "Gunlance",
+    "english_name": "Venomous Cologne"
+  },
+  {
+    "id": "099",
+    "weapon_type": "Gunlance",
+    "english_name": "Scissor Gunlance"
+  },
+  {
+    "id": "101",
+    "weapon_type": "Gunlance",
+    "english_name": "Lagia Burst"
+  },
+  {
+    "id": "114",
+    "weapon_type": "Gunlance",
+    "english_name": "Bamboo Birdsbane"
+  },
+  {
+    "id": "115",
+    "weapon_type": "Gunlance",
+    "english_name": "Petrified Gunlance"
+  },
+  {
+    "id": "116",
+    "weapon_type": "Gunlance",
+    "english_name": "Obsidian Gunlance"
+  },
+  {
+    "id": "117",
+    "weapon_type": "Gunlance",
+    "english_name": "Rogue Gunlance"
+  },
+  {
+    "id": "118",
+    "weapon_type": "Gunlance",
+    "english_name": "Burning Kabeira"
+  },
+  {
+    "id": "119",
+    "weapon_type": "Gunlance",
+    "english_name": "Chasm Gunlance"
+  },
+  {
+    "id": "120",
+    "weapon_type": "Gunlance",
+    "english_name": "Astral Centaurus"
+  },
+  {
+    "id": "121",
+    "weapon_type": "Gunlance",
+    "english_name": "Verdant Rook"
+  },
+  {
+    "id": "122",
+    "weapon_type": "Gunlance",
+    "english_name": "Giant's Artillery"
+  },
+  {
+    "id": "123",
+    "weapon_type": "Gunlance",
+    "english_name": "Ukiyo no Yamiwo"
+  },
+  {
+    "id": "124",
+    "weapon_type": "Gunlance",
+    "english_name": "Blackhare Gunlance"
+  },
+  {
+    "id": "125",
+    "weapon_type": "Gunlance",
+    "english_name": "Pierce Cannon"
+  },
+  {
+    "id": "126",
+    "weapon_type": "Gunlance",
+    "english_name": "Pincher Cannon"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Gunlance",
+    "english_name": "Royal Burst"
+  },
+  {
+    "id": "128",
+    "weapon_type": "Gunlance",
+    "english_name": "Hardened Gunlance"
+  },
+  {
+    "id": "129",
+    "weapon_type": "Gunlance",
+    "english_name": "Tomb Gunlance"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Gunlance",
+    "english_name": "Seize Burst"
+  },
+  {
+    "id": "131",
+    "weapon_type": "Gunlance",
+    "english_name": "Nightfall Burst"
+  },
+  {
+    "id": "132",
+    "weapon_type": "Gunlance",
+    "english_name": "Raiden Cannon"
+  },
+  {
+    "id": "133",
+    "weapon_type": "Gunlance",
+    "english_name": "Explosive Kabeira"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Gunlance",
+    "english_name": "Geode Burst"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Gunlance",
+    "english_name": "Fiore Nulo"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Gunlance",
+    "english_name": "Fiore Nulo (G)"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Gunlance",
+    "english_name": "Fiore Nulo (R)"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Gunlance",
+    "english_name": "Spine Blaster"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Gunlance",
+    "english_name": "Thunder Yell"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Gunlance",
+    "english_name": "Genenam Lance"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Gunlance",
+    "english_name": "Golem Gunlance"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Gunlance",
+    "english_name": "Baa Baa Gunlance"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Gunlance",
+    "english_name": "Wycademy Gunlance"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Gunlance",
+    "english_name": "Teostra Gunlance"
+  },
+  {
+    "id": "143",
+    "weapon_type": "Gunlance",
+    "english_name": "Arya Gadda"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Gunlance",
+    "english_name": "Gerd Sting"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Gunlance",
+    "english_name": "Yukumo Gunlance"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Gunlance",
+    "english_name": "Yukumo Puregunlance"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Gunlance",
+    "english_name": "Type 62 Stormlance"
+  },
+  {
+    "id": "147",
+    "weapon_type": "Gunlance",
+    "english_name": "Hidden Gunlance"
+  },
+  {
+    "id": "148",
+    "weapon_type": "Gunlance",
+    "english_name": "Shattershot"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Gunlance",
+    "english_name": "Hellsting"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Gunlance",
+    "english_name": "Volcano Gunlance"
+  },
+  {
+    "id": "151",
+    "weapon_type": "Gunlance",
+    "english_name": "Flamethrower"
+  },
+  {
+    "id": "152",
+    "weapon_type": "Gunlance",
+    "english_name": "Agna Vulcan"
+  },
+  {
+    "id": "153",
+    "weapon_type": "Gunlance",
+    "english_name": "Ominous Monsoon"
+  },
+  {
+    "id": "154",
+    "weapon_type": "Gunlance",
+    "english_name": "Hero Gunlance"
+  },
+  {
+    "id": "155",
+    "weapon_type": "Gunlance",
+    "english_name": "Kamak Gunlance"
+  },
+  {
+    "id": "156",
+    "weapon_type": "Gunlance",
+    "english_name": "Pirate Gunlance J"
+  },
+  {
+    "id": "157",
+    "weapon_type": "Gunlance",
+    "english_name": "Silverwing Gunlance"
+  },
+  {
+    "id": "158",
+    "weapon_type": "Gunlance",
+    "english_name": "Jewelled Gunlance"
+  },
+  {
+    "id": "159",
+    "weapon_type": "Gunlance",
+    "english_name": "Zephyr Rook"
+  },
+  {
+    "id": "160",
+    "weapon_type": "Gunlance",
+    "english_name": "Mumyodjoya"
+  },
+  {
+    "id": "161",
+    "weapon_type": "Gunlance",
+    "english_name": "Frostpeak Gunlance"
+  },
+  {
+    "id": "162",
+    "weapon_type": "Gunlance",
+    "english_name": "Massacre Glower"
+  },
+  {
+    "id": "163",
+    "weapon_type": "Gunlance",
+    "english_name": "Wolverstone"
+  },
+  {
+    "id": "164",
+    "weapon_type": "Gunlance",
+    "english_name": "Ruiner Gunlance"
+  },
+  {
+    "id": "165",
+    "weapon_type": "Gunlance",
+    "english_name": "Diablos Glower"
+  },
+  {
+    "id": "166",
+    "weapon_type": "Gunlance",
+    "english_name": "Hororabaruto"
+  },
+  {
+    "id": "167",
+    "weapon_type": "Gunlance",
+    "english_name": "Unsolved Gunlance"
+  },
+  {
+    "id": "169",
+    "weapon_type": "Gunlance",
+    "english_name": "Nikuyaki"
+  },
+  {
+    "id": "170",
+    "weapon_type": "Gunlance",
+    "english_name": "Snow Gear"
+  },
+  {
+    "id": "171",
+    "weapon_type": "Gunlance",
+    "english_name": "Barroth Loader"
+  },
+  {
+    "id": "172",
+    "weapon_type": "Gunlance",
+    "english_name": "Roscasludge"
+  },
+  {
+    "id": "173",
+    "weapon_type": "Gunlance",
+    "english_name": "Elder Gunlance"
+  }
+]

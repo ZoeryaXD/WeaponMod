@@ -1,0 +1,547 @@
+[
+  {
+    "id": "001",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Cross Bowgun"
+  },
+  {
+    "id": "002",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Khezu Syringe"
+  },
+  {
+    "id": "003",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Royal Launcher"
+  },
+  {
+    "id": "005",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Grenade Launcher"
+  },
+  {
+    "id": "006",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Rathling Gun"
+  },
+  {
+    "id": "007",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Blizzard Cannon"
+  },
+  {
+    "id": "008",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Rajang Barrage"
+  },
+  {
+    "id": "009",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Barro Barrel"
+  },
+  {
+    "id": "010",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Devil's Grin"
+  },
+  {
+    "id": "011",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Demon's Isle"
+  },
+  {
+    "id": "011",
+    "weapon_type": "Light Bowgun",
+    "english_name": "God's Isle"
+  },
+  {
+    "id": "012",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Kut-Ku Anger"
+  },
+  {
+    "id": "014",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Raven Do"
+  },
+  {
+    "id": "015",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Sawgun"
+  },
+  {
+    "id": "016",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Blossomayhem"
+  },
+  {
+    "id": "017",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Blitz Bowgun"
+  },
+  {
+    "id": "018",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Usurper's Crime"
+  },
+  {
+    "id": "019",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Thundacrus"
+  },
+  {
+    "id": "020",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Faulnisschleuder"
+  },
+  {
+    "id": "021",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Shell Shooter"
+  },
+  {
+    "id": "022",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Shotgun (Azure)"
+  },
+  {
+    "id": "023",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Shotgun (Green)"
+  },
+  {
+    "id": "024",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Shotgun (Blood)"
+  },
+  {
+    "id": "025",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Black Parasol"
+  },
+  {
+    "id": "026",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Felyne Ragdoll"
+  },
+  {
+    "id": "028",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Diregun 'Dementia'"
+  },
+  {
+    "id": "029",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Dios Blaster"
+  },
+  {
+    "id": "032",
+    "weapon_type": "Light Bowgun",
+    "english_name": "La Lumiere"
+  },
+  {
+    "id": "033",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Demolition Gun"
+  },
+  {
+    "id": "044",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Icesteel Wasp"
+  },
+  {
+    "id": "046",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Rasasa Bowgun"
+  },
+  {
+    "id": "048",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Seditious Shot"
+  },
+  {
+    "id": "049",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Vile Do"
+  },
+  {
+    "id": "050",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Machine Strafer"
+  },
+  {
+    "id": "051",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Incanto/Orakel"
+  },
+  {
+    "id": "052",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Lightbreak Gun"
+  },
+  {
+    "id": "053",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Demonlord Blaster"
+  },
+  {
+    "id": "065",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Tigrex Tank"
+  },
+  {
+    "id": "067",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Ukanlos Frost Bow"
+  },
+  {
+    "id": "068",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Blessed Lamp"
+  },
+  {
+    "id": "069",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Absolute Shot"
+  },
+  {
+    "id": "070",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Maelstrom"
+  },
+  {
+    "id": "084",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Kettleblower"
+  },
+  {
+    "id": "085",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Despot Thunder"
+  },
+  {
+    "id": "086",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Arm Cannon"
+  },
+  {
+    "id": "088",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Petrified Shooter"
+  },
+  {
+    "id": "089",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Obsidian Shooter"
+  },
+  {
+    "id": "090",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Quill Burst"
+  },
+  {
+    "id": "091",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Burning Answer"
+  },
+  {
+    "id": "092",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Skeletal Bowgun"
+  },
+  {
+    "id": "093",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Polarstar Shooter"
+  },
+  {
+    "id": "094",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Astalos Gun"
+  },
+  {
+    "id": "095",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Giant's Blaster"
+  },
+  {
+    "id": "096",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Desolate Mist"
+  },
+  {
+    "id": "097",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Rathian Fire"
+  },
+  {
+    "id": "098",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Wicked Do"
+  },
+  {
+    "id": "099",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Dreadking Blaster"
+  },
+  {
+    "id": "100",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Rudra Shot"
+  },
+  {
+    "id": "101",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Squall's Gaze"
+  },
+  {
+    "id": "102",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Thunder Lycan"
+  },
+  {
+    "id": "103",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Infernal Solution"
+  },
+  {
+    "id": "104",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Striped Shell"
+  },
+  {
+    "id": "105",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Scale Tornado"
+  },
+  {
+    "id": "106",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Mandible Blaster"
+  },
+  {
+    "id": "107",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Veiled Bell"
+  },
+  {
+    "id": "108",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Eldra Musket"
+  },
+  {
+    "id": "109",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Tail Blizzard"
+  },
+  {
+    "id": "110",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Yakt Shooter"
+  },
+  {
+    "id": "111",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Fiossidare"
+  },
+  {
+    "id": "112",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Hunter's Rifle"
+  },
+  {
+    "id": "113",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Yukumo Light Bowgun"
+  },
+  {
+    "id": "113",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Yukumo Pureshot"
+  },
+  {
+    "id": "114",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Gourd Shot"
+  },
+  {
+    "id": "115",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Lobster Gun"
+  },
+  {
+    "id": "116",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Melynx Ragdoll"
+  },
+  {
+    "id": "117",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Black Belt Bowgun"
+  },
+  {
+    "id": "118",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Shotgun (White)"
+  },
+  {
+    "id": "119",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Desert Storm"
+  },
+  {
+    "id": "120",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Angel Parasol"
+  },
+  {
+    "id": "121",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Shotgun (Viper)"
+  },
+  {
+    "id": "122",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Hidden Eye"
+  },
+  {
+    "id": "123",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Valkyrie Fire"
+  },
+  {
+    "id": "124",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Tail String"
+  },
+  {
+    "id": "125",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Mythical Three-Horn"
+  },
+  {
+    "id": "126",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Lava Storm"
+  },
+  {
+    "id": "127",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Durambarrel"
+  },
+  {
+    "id": "128",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Silver Spartacus"
+  },
+  {
+    "id": "129",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Gold Valkyrie"
+  },
+  {
+    "id": "130",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Wicked Needle"
+  },
+  {
+    "id": "131",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Airship Gun"
+  },
+  {
+    "id": "132",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Beast Sniper"
+  },
+  {
+    "id": "133",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Springnight Shot"
+  },
+  {
+    "id": "134",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Silverwing Crossbow"
+  },
+  {
+    "id": "135",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Jewelled Bowgun"
+  },
+  {
+    "id": "136",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Zephyr Howl"
+  },
+  {
+    "id": "137",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Ukigumo Asatsuyu"
+  },
+  {
+    "id": "138",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Frostpeak Blaster"
+  },
+  {
+    "id": "139",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Massacre Beretta"
+  },
+  {
+    "id": "140",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Wolvervuaya"
+  },
+  {
+    "id": "141",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Black Wing"
+  },
+  {
+    "id": "142",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Azraqvya"
+  },
+  {
+    "id": "143",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Unsolved Gun"
+  },
+  {
+    "id": "144",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Well"
+  },
+  {
+    "id": "145",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Barbus Commemorative"
+  },
+  {
+    "id": "146",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Titan Launcher"
+  },
+  {
+    "id": "147",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Assault Conga"
+  },
+  {
+    "id": "148",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Fatalis Blaster"
+  },
+  {
+    "id": "149",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Elder Beretta"
+  },
+  {
+    "id": "150",
+    "weapon_type": "Light Bowgun",
+    "english_name": "Fox Baretta"
+  }
+]
